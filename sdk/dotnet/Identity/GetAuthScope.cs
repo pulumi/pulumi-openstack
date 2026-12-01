@@ -52,13 +52,15 @@ namespace Pulumi.OpenStack.Identity
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var objectStoreService = .Where(entry =&gt; entry.Type == "object-store").Select(entry =&gt; 
-        ///     {
+        ///     var objectStoreService = .Where(entry =&gt; {
+        ///         return entry.Type == "object-store";
+        ///     }).Select(entry =&gt; {
         ///         return entry;
         ///     }).ToList()[0];
         /// 
-        ///     var objectStoreEndpoint = .Where(endpoint =&gt; endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1").Select(endpoint =&gt; 
-        ///     {
+        ///     var objectStoreEndpoint = .Where(endpoint =&gt; {
+        ///         return endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1";
+        ///     }).Select(endpoint =&gt; {
         ///         return endpoint;
         ///     }).ToList()[0];
         /// 
@@ -131,13 +133,15 @@ namespace Pulumi.OpenStack.Identity
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var objectStoreService = .Where(entry =&gt; entry.Type == "object-store").Select(entry =&gt; 
-        ///     {
+        ///     var objectStoreService = .Where(entry =&gt; {
+        ///         return entry.Type == "object-store";
+        ///     }).Select(entry =&gt; {
         ///         return entry;
         ///     }).ToList()[0];
         /// 
-        ///     var objectStoreEndpoint = .Where(endpoint =&gt; endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1").Select(endpoint =&gt; 
-        ///     {
+        ///     var objectStoreEndpoint = .Where(endpoint =&gt; {
+        ///         return endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1";
+        ///     }).Select(endpoint =&gt; {
         ///         return endpoint;
         ///     }).ToList()[0];
         /// 
@@ -210,13 +214,15 @@ namespace Pulumi.OpenStack.Identity
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var objectStoreService = .Where(entry =&gt; entry.Type == "object-store").Select(entry =&gt; 
-        ///     {
+        ///     var objectStoreService = .Where(entry =&gt; {
+        ///         return entry.Type == "object-store";
+        ///     }).Select(entry =&gt; {
         ///         return entry;
         ///     }).ToList()[0];
         /// 
-        ///     var objectStoreEndpoint = .Where(endpoint =&gt; endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1").Select(endpoint =&gt; 
-        ///     {
+        ///     var objectStoreEndpoint = .Where(endpoint =&gt; {
+        ///         return endpoint.Interface == "public" &amp;&amp; endpoint.Region == "region1";
+        ///     }).Select(endpoint =&gt; {
         ///         return endpoint;
         ///     }).ToList()[0];
         /// 
