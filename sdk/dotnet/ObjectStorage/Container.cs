@@ -277,6 +277,7 @@ namespace Pulumi.OpenStack.ObjectStorage
         /// structure is described below.
         /// </summary>
         [Output("versioningLegacy")]
+        [Obsolete(@"Use newer ""versioning"" implementation")]
         public Output<Outputs.ContainerVersioningLegacy?> VersioningLegacy { get; private set; } = null!;
 
 
@@ -431,6 +432,7 @@ namespace Pulumi.OpenStack.ObjectStorage
         /// structure is described below.
         /// </summary>
         [Input("versioningLegacy")]
+        [Obsolete(@"Use newer ""versioning"" implementation")]
         public Input<Inputs.ContainerVersioningLegacyArgs>? VersioningLegacy { get; set; }
 
         public ContainerArgs()
@@ -547,6 +549,7 @@ namespace Pulumi.OpenStack.ObjectStorage
         /// structure is described below.
         /// </summary>
         [Input("versioningLegacy")]
+        [Obsolete(@"Use newer ""versioning"" implementation")]
         public Input<Inputs.ContainerVersioningLegacyGetArgs>? VersioningLegacy { get; set; }
 
         public ContainerState()
