@@ -69,6 +69,8 @@ namespace Pulumi.OpenStack.Identity
     /// });
     /// ```
     /// 
+    /// Example with ephemerals using `PasswordWo` attribute
+    /// 
     /// ## Import
     /// 
     /// Users can be imported using the `Id`, e.g.
@@ -161,6 +163,19 @@ namespace Pulumi.OpenStack.Identity
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password using write only semantics in order to not be persisted in the state
+        /// </summary>
+        [Output("passwordWo")]
+        public Output<string?> PasswordWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Used in combination to the `PasswordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        /// </summary>
+        [Output("passwordWoVersion")]
+        public Output<int?> PasswordWoVersion { get; private set; } = null!;
+
+        /// <summary>
         /// The region in which to obtain the V3 Keystone client.
         /// If omitted, the `Region` argument of the provider is used. Changing this
         /// creates a new User.
@@ -194,6 +209,7 @@ namespace Pulumi.OpenStack.Identity
                 AdditionalSecretOutputs =
                 {
                     "password",
+                    "passwordWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -320,6 +336,29 @@ namespace Pulumi.OpenStack.Identity
             }
         }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password using write only semantics in order to not be persisted in the state
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Used in combination to the `PasswordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
+
         /// <summary>
         /// The region in which to obtain the V3 Keystone client.
         /// If omitted, the `Region` argument of the provider is used. Changing this
@@ -437,6 +476,29 @@ namespace Pulumi.OpenStack.Identity
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The password using write only semantics in order to not be persisted in the state
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Used in combination to the `PasswordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        /// </summary>
+        [Input("passwordWoVersion")]
+        public Input<int>? PasswordWoVersion { get; set; }
 
         /// <summary>
         /// The region in which to obtain the V3 Keystone client.

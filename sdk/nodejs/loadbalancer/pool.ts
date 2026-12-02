@@ -153,7 +153,7 @@ export class Pool extends pulumi.CustomResource {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
      * Supported only in **Octavia minor version >= 2.15**.
      */
     declare public readonly tlsCiphers: pulumi.Output<string>;
@@ -321,7 +321,7 @@ export interface PoolState {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
      * Supported only in **Octavia minor version >= 2.15**.
      */
     tlsCiphers?: pulumi.Input<string | undefined>;
@@ -427,7 +427,7 @@ export interface PoolArgs {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
      * Supported only in **Octavia minor version >= 2.15**.
      */
     tlsCiphers?: pulumi.Input<string | undefined>;

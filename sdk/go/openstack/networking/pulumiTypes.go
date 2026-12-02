@@ -1376,6 +1376,106 @@ func (o TrunkSubPortArrayOutput) Index(i pulumi.IntInput) TrunkSubPortOutput {
 	}).(TrunkSubPortOutput)
 }
 
+type GetBgpSpeakerV2AdvertisedRoute struct {
+	Destination string `pulumi:"destination"`
+	NextHop     string `pulumi:"nextHop"`
+}
+
+// GetBgpSpeakerV2AdvertisedRouteInput is an input type that accepts GetBgpSpeakerV2AdvertisedRouteArgs and GetBgpSpeakerV2AdvertisedRouteOutput values.
+// You can construct a concrete instance of `GetBgpSpeakerV2AdvertisedRouteInput` via:
+//
+//	GetBgpSpeakerV2AdvertisedRouteArgs{...}
+type GetBgpSpeakerV2AdvertisedRouteInput interface {
+	pulumi.Input
+
+	ToGetBgpSpeakerV2AdvertisedRouteOutput() GetBgpSpeakerV2AdvertisedRouteOutput
+	ToGetBgpSpeakerV2AdvertisedRouteOutputWithContext(context.Context) GetBgpSpeakerV2AdvertisedRouteOutput
+}
+
+type GetBgpSpeakerV2AdvertisedRouteArgs struct {
+	Destination pulumi.StringInput `pulumi:"destination"`
+	NextHop     pulumi.StringInput `pulumi:"nextHop"`
+}
+
+func (GetBgpSpeakerV2AdvertisedRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBgpSpeakerV2AdvertisedRoute)(nil)).Elem()
+}
+
+func (i GetBgpSpeakerV2AdvertisedRouteArgs) ToGetBgpSpeakerV2AdvertisedRouteOutput() GetBgpSpeakerV2AdvertisedRouteOutput {
+	return i.ToGetBgpSpeakerV2AdvertisedRouteOutputWithContext(context.Background())
+}
+
+func (i GetBgpSpeakerV2AdvertisedRouteArgs) ToGetBgpSpeakerV2AdvertisedRouteOutputWithContext(ctx context.Context) GetBgpSpeakerV2AdvertisedRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBgpSpeakerV2AdvertisedRouteOutput)
+}
+
+// GetBgpSpeakerV2AdvertisedRouteArrayInput is an input type that accepts GetBgpSpeakerV2AdvertisedRouteArray and GetBgpSpeakerV2AdvertisedRouteArrayOutput values.
+// You can construct a concrete instance of `GetBgpSpeakerV2AdvertisedRouteArrayInput` via:
+//
+//	GetBgpSpeakerV2AdvertisedRouteArray{ GetBgpSpeakerV2AdvertisedRouteArgs{...} }
+type GetBgpSpeakerV2AdvertisedRouteArrayInput interface {
+	pulumi.Input
+
+	ToGetBgpSpeakerV2AdvertisedRouteArrayOutput() GetBgpSpeakerV2AdvertisedRouteArrayOutput
+	ToGetBgpSpeakerV2AdvertisedRouteArrayOutputWithContext(context.Context) GetBgpSpeakerV2AdvertisedRouteArrayOutput
+}
+
+type GetBgpSpeakerV2AdvertisedRouteArray []GetBgpSpeakerV2AdvertisedRouteInput
+
+func (GetBgpSpeakerV2AdvertisedRouteArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBgpSpeakerV2AdvertisedRoute)(nil)).Elem()
+}
+
+func (i GetBgpSpeakerV2AdvertisedRouteArray) ToGetBgpSpeakerV2AdvertisedRouteArrayOutput() GetBgpSpeakerV2AdvertisedRouteArrayOutput {
+	return i.ToGetBgpSpeakerV2AdvertisedRouteArrayOutputWithContext(context.Background())
+}
+
+func (i GetBgpSpeakerV2AdvertisedRouteArray) ToGetBgpSpeakerV2AdvertisedRouteArrayOutputWithContext(ctx context.Context) GetBgpSpeakerV2AdvertisedRouteArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBgpSpeakerV2AdvertisedRouteArrayOutput)
+}
+
+type GetBgpSpeakerV2AdvertisedRouteOutput struct{ *pulumi.OutputState }
+
+func (GetBgpSpeakerV2AdvertisedRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBgpSpeakerV2AdvertisedRoute)(nil)).Elem()
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteOutput) ToGetBgpSpeakerV2AdvertisedRouteOutput() GetBgpSpeakerV2AdvertisedRouteOutput {
+	return o
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteOutput) ToGetBgpSpeakerV2AdvertisedRouteOutputWithContext(ctx context.Context) GetBgpSpeakerV2AdvertisedRouteOutput {
+	return o
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteOutput) Destination() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBgpSpeakerV2AdvertisedRoute) string { return v.Destination }).(pulumi.StringOutput)
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteOutput) NextHop() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBgpSpeakerV2AdvertisedRoute) string { return v.NextHop }).(pulumi.StringOutput)
+}
+
+type GetBgpSpeakerV2AdvertisedRouteArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBgpSpeakerV2AdvertisedRouteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBgpSpeakerV2AdvertisedRoute)(nil)).Elem()
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteArrayOutput) ToGetBgpSpeakerV2AdvertisedRouteArrayOutput() GetBgpSpeakerV2AdvertisedRouteArrayOutput {
+	return o
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteArrayOutput) ToGetBgpSpeakerV2AdvertisedRouteArrayOutputWithContext(ctx context.Context) GetBgpSpeakerV2AdvertisedRouteArrayOutput {
+	return o
+}
+
+func (o GetBgpSpeakerV2AdvertisedRouteArrayOutput) Index(i pulumi.IntInput) GetBgpSpeakerV2AdvertisedRouteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBgpSpeakerV2AdvertisedRoute {
+		return vs[0].([]GetBgpSpeakerV2AdvertisedRoute)[vs[1].(int)]
+	}).(GetBgpSpeakerV2AdvertisedRouteOutput)
+}
+
 type GetNetworkSegment struct {
 	NetworkType     string `pulumi:"networkType"`
 	PhysicalNetwork string `pulumi:"physicalNetwork"`
@@ -2383,6 +2483,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SubnetAllocationPoolArrayInput)(nil)).Elem(), SubnetAllocationPoolArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TrunkSubPortInput)(nil)).Elem(), TrunkSubPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TrunkSubPortArrayInput)(nil)).Elem(), TrunkSubPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBgpSpeakerV2AdvertisedRouteInput)(nil)).Elem(), GetBgpSpeakerV2AdvertisedRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBgpSpeakerV2AdvertisedRouteArrayInput)(nil)).Elem(), GetBgpSpeakerV2AdvertisedRouteArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkSegmentInput)(nil)).Elem(), GetNetworkSegmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkSegmentArrayInput)(nil)).Elem(), GetNetworkSegmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPortAllowedAddressPairInput)(nil)).Elem(), GetPortAllowedAddressPairArgs{})
@@ -2423,6 +2525,8 @@ func init() {
 	pulumi.RegisterOutputType(SubnetAllocationPoolArrayOutput{})
 	pulumi.RegisterOutputType(TrunkSubPortOutput{})
 	pulumi.RegisterOutputType(TrunkSubPortArrayOutput{})
+	pulumi.RegisterOutputType(GetBgpSpeakerV2AdvertisedRouteOutput{})
+	pulumi.RegisterOutputType(GetBgpSpeakerV2AdvertisedRouteArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkSegmentOutput{})
 	pulumi.RegisterOutputType(GetNetworkSegmentArrayOutput{})
 	pulumi.RegisterOutputType(GetPortAllowedAddressPairOutput{})

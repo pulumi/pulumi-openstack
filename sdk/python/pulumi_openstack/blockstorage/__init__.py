@@ -9,6 +9,7 @@ import typing
 from .get_availability_zones_v3 import *
 from .get_quotaset_v3 import *
 from .get_snapshot_v3 import *
+from .get_volume_type_v3 import *
 from .get_volume_v3 import *
 from .qos_association_v3 import *
 from .qos_v3 import *

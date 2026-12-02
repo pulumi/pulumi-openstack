@@ -20,6 +20,11 @@ export const getSnapshotV3: typeof import("./getSnapshotV3").getSnapshotV3 = nul
 export const getSnapshotV3Output: typeof import("./getSnapshotV3").getSnapshotV3Output = null as any;
 utilities.lazyLoad(exports, ["getSnapshotV3","getSnapshotV3Output"], () => require("./getSnapshotV3"));
 
+export { GetVolumeTypeV3Args, GetVolumeTypeV3Result, GetVolumeTypeV3OutputArgs } from "./getVolumeTypeV3";
+export const getVolumeTypeV3: typeof import("./getVolumeTypeV3").getVolumeTypeV3 = null as any;
+export const getVolumeTypeV3Output: typeof import("./getVolumeTypeV3").getVolumeTypeV3Output = null as any;
+utilities.lazyLoad(exports, ["getVolumeTypeV3","getVolumeTypeV3Output"], () => require("./getVolumeTypeV3"));
+
 export { GetVolumeV3Args, GetVolumeV3Result, GetVolumeV3OutputArgs } from "./getVolumeV3";
 export const getVolumeV3: typeof import("./getVolumeV3").getVolumeV3 = null as any;
 export const getVolumeV3Output: typeof import("./getVolumeV3").getVolumeV3Output = null as any;

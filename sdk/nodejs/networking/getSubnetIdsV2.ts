@@ -84,9 +84,12 @@ export interface GetSubnetIdsV2Args {
      */
     ipv6RaMode?: string;
     /**
-     * The name of the subnet.
+     * The name of the subnet. If used, then `nameRegex` cannot be used.
      */
     name?: string;
+    /**
+     * Use regex to match subnet names. If used, then `name` cannot be used.
+     */
     nameRegex?: string;
     /**
      * The ID of the network the subnet belongs to.
@@ -234,9 +237,12 @@ export interface GetSubnetIdsV2OutputArgs {
      */
     ipv6RaMode?: pulumi.Input<string | undefined>;
     /**
-     * The name of the subnet.
+     * The name of the subnet. If used, then `nameRegex` cannot be used.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Use regex to match subnet names. If used, then `name` cannot be used.
+     */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
      * The ID of the network the subnet belongs to.

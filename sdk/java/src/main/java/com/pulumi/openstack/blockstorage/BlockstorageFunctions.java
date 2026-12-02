@@ -15,11 +15,14 @@ import com.pulumi.openstack.blockstorage.inputs.GetQuotasetV3Args;
 import com.pulumi.openstack.blockstorage.inputs.GetQuotasetV3PlainArgs;
 import com.pulumi.openstack.blockstorage.inputs.GetSnapshotV3Args;
 import com.pulumi.openstack.blockstorage.inputs.GetSnapshotV3PlainArgs;
+import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3PlainArgs;
 import com.pulumi.openstack.blockstorage.inputs.GetVolumeV3Args;
 import com.pulumi.openstack.blockstorage.inputs.GetVolumeV3PlainArgs;
 import com.pulumi.openstack.blockstorage.outputs.GetAvailabilityZonesV3Result;
 import com.pulumi.openstack.blockstorage.outputs.GetQuotasetV3Result;
 import com.pulumi.openstack.blockstorage.outputs.GetSnapshotV3Result;
+import com.pulumi.openstack.blockstorage.outputs.GetVolumeTypeV3Result;
 import com.pulumi.openstack.blockstorage.outputs.GetVolumeV3Result;
 import java.util.concurrent.CompletableFuture;
 
@@ -783,6 +786,300 @@ public final class BlockstorageFunctions {
      */
     public static CompletableFuture<GetSnapshotV3Result> getSnapshotV3Plain(GetSnapshotV3PlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("openstack:blockstorage/getSnapshotV3:getSnapshotV3", TypeShape.of(GetSnapshotV3Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVolumeTypeV3Result> getVolumeTypeV3() {
+        return getVolumeTypeV3(GetVolumeTypeV3Args.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVolumeTypeV3Result> getVolumeTypeV3Plain() {
+        return getVolumeTypeV3Plain(GetVolumeTypeV3PlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVolumeTypeV3Result> getVolumeTypeV3(GetVolumeTypeV3Args args) {
+        return getVolumeTypeV3(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVolumeTypeV3Result> getVolumeTypeV3Plain(GetVolumeTypeV3PlainArgs args) {
+        return getVolumeTypeV3Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVolumeTypeV3Result> getVolumeTypeV3(GetVolumeTypeV3Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:blockstorage/getVolumeTypeV3:getVolumeTypeV3", TypeShape.of(GetVolumeTypeV3Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetVolumeTypeV3Result> getVolumeTypeV3(GetVolumeTypeV3Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:blockstorage/getVolumeTypeV3:getVolumeTypeV3", TypeShape.of(GetVolumeTypeV3Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get information about an existing volume type.
+     * 
+     * &gt; **Note:** This usually requires admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.blockstorage.BlockstorageFunctions;
+     * import com.pulumi.openstack.blockstorage.inputs.GetVolumeTypeV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var volumeType1 = BlockstorageFunctions.getVolumeTypeV3(GetVolumeTypeV3Args.builder()
+     *             .name("volume_type_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetVolumeTypeV3Result> getVolumeTypeV3Plain(GetVolumeTypeV3PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:blockstorage/getVolumeTypeV3:getVolumeTypeV3", TypeShape.of(GetVolumeTypeV3Result.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to get information about an existing volume.

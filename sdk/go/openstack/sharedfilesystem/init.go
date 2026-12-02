@@ -29,6 +29,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ShareAccess{}
 	case "openstack:sharedfilesystem/shareNetwork:ShareNetwork":
 		r = &ShareNetwork{}
+	case "openstack:sharedfilesystem/sharetypeAccessV2:SharetypeAccessV2":
+		r = &SharetypeAccessV2{}
+	case "openstack:sharedfilesystem/sharetypeV2:SharetypeV2":
+		r = &SharetypeV2{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -60,6 +64,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openstack",
 		"sharedfilesystem/shareNetwork",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openstack",
+		"sharedfilesystem/sharetypeAccessV2",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openstack",
+		"sharedfilesystem/sharetypeV2",
 		&module{version},
 	)
 }

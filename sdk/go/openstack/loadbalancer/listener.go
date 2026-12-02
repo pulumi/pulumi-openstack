@@ -135,6 +135,8 @@ import (
 // ```sh
 // $ pulumi import openstack:loadbalancer/listener:Listener listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a
 // ```
+//
+// [octavia-tls-guide]: https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer
 type Listener struct {
 	pulumi.CustomResourceState
 
@@ -171,10 +173,9 @@ type Listener struct {
 	// Listener is associated.
 	DefaultPoolId pulumi.StringOutput `pulumi:"defaultPoolId"`
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// `TERMINATED_HTTPS`. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// `TERMINATED_HTTPS`. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	DefaultTlsContainerRef pulumi.StringPtrOutput `pulumi:"defaultTlsContainerRef"`
 	// Human-readable description for the Listener.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -220,9 +221,8 @@ type Listener struct {
 	// argument of the provider is used. Changing this creates a new Listener.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	SniContainerRefs pulumi.StringArrayOutput `pulumi:"sniContainerRefs"`
 	// A list of simple strings assigned to the pool. Available
 	// for Octavia **minor version 2.5 or later**.
@@ -245,7 +245,7 @@ type Listener struct {
 	TimeoutTcpInspect pulumi.IntOutput `pulumi:"timeoutTcpInspect"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringOutput `pulumi:"tlsCiphers"`
 	// A list of TLS protocol versions. Available
@@ -326,10 +326,9 @@ type listenerState struct {
 	// Listener is associated.
 	DefaultPoolId *string `pulumi:"defaultPoolId"`
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// `TERMINATED_HTTPS`. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// `TERMINATED_HTTPS`. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	DefaultTlsContainerRef *string `pulumi:"defaultTlsContainerRef"`
 	// Human-readable description for the Listener.
 	Description *string `pulumi:"description"`
@@ -375,9 +374,8 @@ type listenerState struct {
 	// argument of the provider is used. Changing this creates a new Listener.
 	Region *string `pulumi:"region"`
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	SniContainerRefs []string `pulumi:"sniContainerRefs"`
 	// A list of simple strings assigned to the pool. Available
 	// for Octavia **minor version 2.5 or later**.
@@ -400,7 +398,7 @@ type listenerState struct {
 	TimeoutTcpInspect *int `pulumi:"timeoutTcpInspect"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers *string `pulumi:"tlsCiphers"`
 	// A list of TLS protocol versions. Available
@@ -443,10 +441,9 @@ type ListenerState struct {
 	// Listener is associated.
 	DefaultPoolId pulumi.StringPtrInput
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// `TERMINATED_HTTPS`. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// `TERMINATED_HTTPS`. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	DefaultTlsContainerRef pulumi.StringPtrInput
 	// Human-readable description for the Listener.
 	Description pulumi.StringPtrInput
@@ -492,9 +489,8 @@ type ListenerState struct {
 	// argument of the provider is used. Changing this creates a new Listener.
 	Region pulumi.StringPtrInput
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	SniContainerRefs pulumi.StringArrayInput
 	// A list of simple strings assigned to the pool. Available
 	// for Octavia **minor version 2.5 or later**.
@@ -517,7 +513,7 @@ type ListenerState struct {
 	TimeoutTcpInspect pulumi.IntPtrInput
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringPtrInput
 	// A list of TLS protocol versions. Available
@@ -570,10 +566,9 @@ type listenerArgs struct {
 	// Listener is associated.
 	DefaultPoolId *string `pulumi:"defaultPoolId"`
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// `TERMINATED_HTTPS`. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// `TERMINATED_HTTPS`. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	DefaultTlsContainerRef *string `pulumi:"defaultTlsContainerRef"`
 	// Human-readable description for the Listener.
 	Description *string `pulumi:"description"`
@@ -619,9 +614,8 @@ type listenerArgs struct {
 	// argument of the provider is used. Changing this creates a new Listener.
 	Region *string `pulumi:"region"`
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	SniContainerRefs []string `pulumi:"sniContainerRefs"`
 	// A list of simple strings assigned to the pool. Available
 	// for Octavia **minor version 2.5 or later**.
@@ -644,7 +638,7 @@ type listenerArgs struct {
 	TimeoutTcpInspect *int `pulumi:"timeoutTcpInspect"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers *string `pulumi:"tlsCiphers"`
 	// A list of TLS protocol versions. Available
@@ -688,10 +682,9 @@ type ListenerArgs struct {
 	// Listener is associated.
 	DefaultPoolId pulumi.StringPtrInput
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// `TERMINATED_HTTPS`. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// `TERMINATED_HTTPS`. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	DefaultTlsContainerRef pulumi.StringPtrInput
 	// Human-readable description for the Listener.
 	Description pulumi.StringPtrInput
@@ -737,9 +730,8 @@ type ListenerArgs struct {
 	// argument of the provider is used. Changing this creates a new Listener.
 	Region pulumi.StringPtrInput
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 	SniContainerRefs pulumi.StringArrayInput
 	// A list of simple strings assigned to the pool. Available
 	// for Octavia **minor version 2.5 or later**.
@@ -762,7 +754,7 @@ type ListenerArgs struct {
 	TimeoutTcpInspect pulumi.IntPtrInput
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringPtrInput
 	// A list of TLS protocol versions. Available
@@ -915,10 +907,9 @@ func (o ListenerOutput) DefaultPoolId() pulumi.StringOutput {
 }
 
 // A reference to a Barbican Secrets
-// container which stores TLS information. This is required if the protocol is
-// `TERMINATED_HTTPS`. See
-// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-// for more information.
+// container that stores TLS information. This is required when the protocol is
+// `TERMINATED_HTTPS`. For more information, see the
+// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 func (o ListenerOutput) DefaultTlsContainerRef() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringPtrOutput { return v.DefaultTlsContainerRef }).(pulumi.StringPtrOutput)
 }
@@ -997,9 +988,8 @@ func (o ListenerOutput) Region() pulumi.StringOutput {
 }
 
 // A list of references to Barbican Secrets
-// containers which store SNI information. See
-// [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-// for more information.
+// containers that store SNI information. For more information, see the
+// [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
 func (o ListenerOutput) SniContainerRefs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringArrayOutput { return v.SniContainerRefs }).(pulumi.StringArrayOutput)
 }
@@ -1043,7 +1033,7 @@ func (o ListenerOutput) TimeoutTcpInspect() pulumi.IntOutput {
 
 // List of ciphers in OpenSSL format
 // (colon-separated). See
-// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 // Supported only in **Octavia minor version >= 2.15**.
 func (o ListenerOutput) TlsCiphers() pulumi.StringOutput {
 	return o.ApplyT(func(v *Listener) pulumi.StringOutput { return v.TlsCiphers }).(pulumi.StringOutput)

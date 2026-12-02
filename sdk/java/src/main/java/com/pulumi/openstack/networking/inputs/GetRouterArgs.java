@@ -78,6 +78,21 @@ public final class GetRouterArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * The flavor ID of the router.
+     * 
+     */
+    @Import(name="flavorId")
+    private @Nullable Output<String> flavorId;
+
+    /**
+     * @return The flavor ID of the router.
+     * 
+     */
+    public Optional<Output<String>> flavorId() {
+        return Optional.ofNullable(this.flavorId);
+    }
+
+    /**
      * The name of the router.
      * 
      */
@@ -178,6 +193,7 @@ public final class GetRouterArgs extends com.pulumi.resources.InvokeArgs {
         this.description = $.description;
         this.distributed = $.distributed;
         this.enableSnat = $.enableSnat;
+        this.flavorId = $.flavorId;
         this.name = $.name;
         this.region = $.region;
         this.routerId = $.routerId;
@@ -286,6 +302,27 @@ public final class GetRouterArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder enableSnat(Boolean enableSnat) {
             return enableSnat(Output.of(enableSnat));
+        }
+
+        /**
+         * @param flavorId The flavor ID of the router.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flavorId(@Nullable Output<String> flavorId) {
+            $.flavorId = flavorId;
+            return this;
+        }
+
+        /**
+         * @param flavorId The flavor ID of the router.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flavorId(String flavorId) {
+            return flavorId(Output.of(flavorId));
         }
 
         /**

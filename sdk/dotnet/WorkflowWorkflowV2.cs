@@ -9,11 +9,11 @@ using Pulumi.Serialization;
 
 namespace Pulumi.OpenStack
 {
-    [Obsolete(@"openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2")]
+    [Obsolete(@"openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2")]
     public static class WorkflowWorkflowV2
     {
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -25,9 +25,9 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });
@@ -37,7 +37,7 @@ namespace Pulumi.OpenStack
             => global::Pulumi.Deployment.Instance.InvokeAsync<WorkflowWorkflowV2Result>("openstack:index/workflowWorkflowV2:WorkflowWorkflowV2", args ?? new WorkflowWorkflowV2Args(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -49,9 +49,9 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });
@@ -61,7 +61,7 @@ namespace Pulumi.OpenStack
             => global::Pulumi.Deployment.Instance.Invoke<WorkflowWorkflowV2Result>("openstack:index/workflowWorkflowV2:WorkflowWorkflowV2", args ?? new WorkflowWorkflowV2InvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -73,9 +73,9 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });

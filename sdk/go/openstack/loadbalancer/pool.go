@@ -109,7 +109,7 @@ type Pool struct {
 	TenantId pulumi.StringOutput `pulumi:"tenantId"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringOutput `pulumi:"tlsCiphers"`
 	// The reference to the key manager service
@@ -213,7 +213,7 @@ type poolState struct {
 	TenantId *string `pulumi:"tenantId"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers *string `pulumi:"tlsCiphers"`
 	// The reference to the key manager service
@@ -282,7 +282,7 @@ type PoolState struct {
 	TenantId pulumi.StringPtrInput
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringPtrInput
 	// The reference to the key manager service
@@ -361,7 +361,7 @@ type poolArgs struct {
 	TenantId *string `pulumi:"tenantId"`
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers *string `pulumi:"tlsCiphers"`
 	// The reference to the key manager service
@@ -431,7 +431,7 @@ type PoolArgs struct {
 	TenantId pulumi.StringPtrInput
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 	// Supported only in **Octavia minor version >= 2.15**.
 	TlsCiphers pulumi.StringPtrInput
 	// The reference to the key manager service
@@ -628,7 +628,7 @@ func (o PoolOutput) TenantId() pulumi.StringOutput {
 
 // List of ciphers in OpenSSL format
 // (colon-separated). See
-// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+// <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
 // Supported only in **Octavia minor version >= 2.15**.
 func (o PoolOutput) TlsCiphers() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pool) pulumi.StringOutput { return v.TlsCiphers }).(pulumi.StringOutput)

@@ -13,7 +13,9 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerV1SecretRef {
     /**
-     * @return The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+     * @return The name of the secret reference.
+     * The reference name must correspond the container type. See the
+     * [Barbican container reference documentation][barbican-containers].
      * 
      */
     private @Nullable String name;
@@ -25,7 +27,9 @@ public final class ContainerV1SecretRef {
 
     private ContainerV1SecretRef() {}
     /**
-     * @return The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+     * @return The name of the secret reference.
+     * The reference name must correspond the container type. See the
+     * [Barbican container reference documentation][barbican-containers].
      * 
      */
     public Optional<String> name() {

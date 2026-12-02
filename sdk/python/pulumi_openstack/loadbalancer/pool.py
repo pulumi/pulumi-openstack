@@ -78,7 +78,7 @@ class PoolArgs:
                their own. Changing this creates a new pool.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[_builtins.str] tls_container_ref: The reference to the key manager service
                secret containing a PKCS12 format certificate/key bundle for `tls_enabled`
@@ -318,7 +318,7 @@ class PoolArgs:
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")
@@ -431,7 +431,7 @@ class _PoolState:
                their own. Changing this creates a new pool.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[_builtins.str] tls_container_ref: The reference to the key manager service
                secret containing a PKCS12 format certificate/key bundle for `tls_enabled`
@@ -673,7 +673,7 @@ class _PoolState:
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")
@@ -820,7 +820,7 @@ class Pool(pulumi.CustomResource):
                their own. Changing this creates a new pool.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[_builtins.str] tls_container_ref: The reference to the key manager service
                secret containing a PKCS12 format certificate/key bundle for `tls_enabled`
@@ -1005,7 +1005,7 @@ class Pool(pulumi.CustomResource):
                their own. Changing this creates a new pool.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[_builtins.str] tls_container_ref: The reference to the key manager service
                secret containing a PKCS12 format certificate/key bundle for `tls_enabled`
@@ -1220,7 +1220,7 @@ class Pool(pulumi.CustomResource):
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")

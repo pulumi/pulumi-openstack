@@ -142,23 +142,31 @@ public final class GetSubnetIdsV2PlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The name of the subnet.
+     * The name of the subnet. If used, then `nameRegex` cannot be used.
      * 
      */
     @Import(name="name")
     private @Nullable String name;
 
     /**
-     * @return The name of the subnet.
+     * @return The name of the subnet. If used, then `nameRegex` cannot be used.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Use regex to match subnet names. If used, then `name` cannot be used.
+     * 
+     */
     @Import(name="nameRegex")
     private @Nullable String nameRegex;
 
+    /**
+     * @return Use regex to match subnet names. If used, then `name` cannot be used.
+     * 
+     */
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -423,7 +431,7 @@ public final class GetSubnetIdsV2PlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param name The name of the subnet.
+         * @param name The name of the subnet. If used, then `nameRegex` cannot be used.
          * 
          * @return builder
          * 
@@ -433,6 +441,12 @@ public final class GetSubnetIdsV2PlainArgs extends com.pulumi.resources.InvokeAr
             return this;
         }
 
+        /**
+         * @param nameRegex Use regex to match subnet names. If used, then `name` cannot be used.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(@Nullable String nameRegex) {
             $.nameRegex = nameRegex;
             return this;

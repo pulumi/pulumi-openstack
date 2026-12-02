@@ -194,6 +194,22 @@ namespace Pulumi.OpenStack.Identity
         public Output<string> Secret { get; private set; } = null!;
 
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The secret for the application credential using the
+        /// write only semantics in combination with `Ephemeral` resources.
+        /// Changing this creates a new application credential.
+        /// </summary>
+        [Output("secretWo")]
+        public Output<string?> SecretWo { get; private set; } = null!;
+
+        /// <summary>
+        /// The version of the write only secret, update it only if
+        /// you have updated the `SecretWo` or you want to update the secret value on Openstack.
+        /// </summary>
+        [Output("secretWoVersion")]
+        public Output<int?> SecretWoVersion { get; private set; } = null!;
+
+        /// <summary>
         /// A flag indicating whether the application
         /// credential may be used for creation or destruction of other application
         /// credentials or trusts. Changing this creates a new application credential.
@@ -227,6 +243,7 @@ namespace Pulumi.OpenStack.Identity
                 AdditionalSecretOutputs =
                 {
                     "secret",
+                    "secretWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -330,6 +347,32 @@ namespace Pulumi.OpenStack.Identity
             }
         }
 
+        [Input("secretWo")]
+        private Input<string>? _secretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The secret for the application credential using the
+        /// write only semantics in combination with `Ephemeral` resources.
+        /// Changing this creates a new application credential.
+        /// </summary>
+        public Input<string>? SecretWo
+        {
+            get => _secretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write only secret, update it only if
+        /// you have updated the `SecretWo` or you want to update the secret value on Openstack.
+        /// </summary>
+        [Input("secretWoVersion")]
+        public Input<int>? SecretWoVersion { get; set; }
+
         /// <summary>
         /// A flag indicating whether the application
         /// credential may be used for creation or destruction of other application
@@ -432,6 +475,32 @@ namespace Pulumi.OpenStack.Identity
                 _secret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        [Input("secretWo")]
+        private Input<string>? _secretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// The secret for the application credential using the
+        /// write only semantics in combination with `Ephemeral` resources.
+        /// Changing this creates a new application credential.
+        /// </summary>
+        public Input<string>? SecretWo
+        {
+            get => _secretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The version of the write only secret, update it only if
+        /// you have updated the `SecretWo` or you want to update the secret value on Openstack.
+        /// </summary>
+        [Input("secretWoVersion")]
+        public Input<int>? SecretWoVersion { get; set; }
 
         /// <summary>
         /// A flag indicating whether the application

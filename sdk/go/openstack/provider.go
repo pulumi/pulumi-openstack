@@ -164,7 +164,7 @@ type providerArgs struct {
 	Insecure *bool `pulumi:"insecure"`
 	// A client private key to authenticate with.
 	Key *string `pulumi:"key"`
-	// How many times HTTP connection should be retried until giving up.
+	// How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
 	MaxRetries *int `pulumi:"maxRetries"`
 	// Password to login with.
 	Password *string `pulumi:"password"`
@@ -237,7 +237,7 @@ type ProviderArgs struct {
 	Insecure pulumi.BoolPtrInput
 	// A client private key to authenticate with.
 	Key pulumi.StringPtrInput
-	// How many times HTTP connection should be retried until giving up.
+	// How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
 	MaxRetries pulumi.IntPtrInput
 	// Password to login with.
 	Password pulumi.StringPtrInput

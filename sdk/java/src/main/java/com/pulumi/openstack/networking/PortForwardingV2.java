@@ -57,6 +57,43 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Portforwarding with port ranges
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.openstack.networking.PortForwardingV2;
+ * import com.pulumi.openstack.networking.PortForwardingV2Args;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var pf1 = new PortForwardingV2("pf1", PortForwardingV2Args.builder()
+ *             .floatingipId("7a52eb59-7d47-415d-a884-046666a6fbae")
+ *             .externalPortRange("7233:7240")
+ *             .internalPortRange("25:32")
+ *             .internalPortId("b930d7f6-ceb7-40a0-8b81-a425dd994ccf")
+ *             .protocol("tcp")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  */
 @ResourceType(type="openstack:networking/portForwardingV2:PortForwardingV2")
 public class PortForwardingV2 extends com.pulumi.resources.CustomResource {
@@ -77,20 +114,42 @@ public class PortForwardingV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      * 
      */
     @Export(name="externalPort", refs={Integer.class}, tree="[0]")
     private Output<Integer> externalPort;
 
     /**
-     * @return The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * @return The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      * 
      */
     public Output<Integer> externalPort() {
         return this.externalPort;
+    }
+    /**
+     * The TCP/UDP/other protocol port range of the port forwarding, as
+     * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     * 
+     */
+    @Export(name="externalPortRange", refs={String.class}, tree="[0]")
+    private Output<String> externalPortRange;
+
+    /**
+     * @return The TCP/UDP/other protocol port range of the port forwarding, as
+     * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     * 
+     */
+    public Output<String> externalPortRange() {
+        return this.externalPortRange;
     }
     /**
      * The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
@@ -124,7 +183,8 @@ public class PortForwardingV2 extends com.pulumi.resources.CustomResource {
     }
     /**
      * The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      * 
      */
     @Export(name="internalPort", refs={Integer.class}, tree="[0]")
@@ -132,7 +192,8 @@ public class PortForwardingV2 extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      * 
      */
     public Output<Integer> internalPort() {
@@ -153,6 +214,24 @@ public class PortForwardingV2 extends com.pulumi.resources.CustomResource {
      */
     public Output<String> internalPortId() {
         return this.internalPortId;
+    }
+    /**
+     * The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     * 
+     */
+    @Export(name="internalPortRange", refs={String.class}, tree="[0]")
+    private Output<String> internalPortRange;
+
+    /**
+     * @return The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     * 
+     */
+    public Output<String> internalPortRange() {
+        return this.internalPortRange;
     }
     /**
      * The IP protocol used in the port forwarding. Changing this updates the `protocol`

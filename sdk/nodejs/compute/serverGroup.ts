@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
- * ### Compute service API version 2.63 or below:
+ * ### Compute service API version 2.63 or below
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -34,7 +34,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * ### Compute service API version 2.64 or above:
+ * ### Compute service API version 2.64 or above
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";

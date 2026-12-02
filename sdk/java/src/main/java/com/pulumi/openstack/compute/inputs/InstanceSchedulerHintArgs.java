@@ -103,24 +103,24 @@ public final class InstanceSchedulerHintArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * A conditional query that a compute node must pass in
-     * order to host an instance. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-     * At this time, only simple queries are supported. Compound queries using
-     * `and`, `or`, or `not` are not supported. An example of a simple query is:
+     * A conditional query that a compute node must satisfy in
+     * order to host an instance. The query must use the `JsonFilter` syntax, which is
+     * described in the
+     * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+     * At this time, only simple queries are supported. Compound queries using `and`,
+     * `or`, or `not` are not supported. An example of a simple query is:
      * 
      */
     @Import(name="queries")
     private @Nullable Output<List<String>> queries;
 
     /**
-     * @return A conditional query that a compute node must pass in
-     * order to host an instance. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-     * At this time, only simple queries are supported. Compound queries using
-     * `and`, `or`, or `not` are not supported. An example of a simple query is:
+     * @return A conditional query that a compute node must satisfy in
+     * order to host an instance. The query must use the `JsonFilter` syntax, which is
+     * described in the
+     * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+     * At this time, only simple queries are supported. Compound queries using `and`,
+     * `or`, or `not` are not supported. An example of a simple query is:
      * 
      */
     public Optional<Output<List<String>>> queries() {
@@ -327,12 +327,12 @@ public final class InstanceSchedulerHintArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param queries A conditional query that a compute node must pass in
-         * order to host an instance. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-         * At this time, only simple queries are supported. Compound queries using
-         * `and`, `or`, or `not` are not supported. An example of a simple query is:
+         * @param queries A conditional query that a compute node must satisfy in
+         * order to host an instance. The query must use the `JsonFilter` syntax, which is
+         * described in the
+         * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+         * At this time, only simple queries are supported. Compound queries using `and`,
+         * `or`, or `not` are not supported. An example of a simple query is:
          * 
          * @return builder
          * 
@@ -343,12 +343,12 @@ public final class InstanceSchedulerHintArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param queries A conditional query that a compute node must pass in
-         * order to host an instance. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-         * At this time, only simple queries are supported. Compound queries using
-         * `and`, `or`, or `not` are not supported. An example of a simple query is:
+         * @param queries A conditional query that a compute node must satisfy in
+         * order to host an instance. The query must use the `JsonFilter` syntax, which is
+         * described in the
+         * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+         * At this time, only simple queries are supported. Compound queries using `and`,
+         * `or`, or `not` are not supported. An example of a simple query is:
          * 
          * @return builder
          * 
@@ -358,12 +358,12 @@ public final class InstanceSchedulerHintArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param queries A conditional query that a compute node must pass in
-         * order to host an instance. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-         * At this time, only simple queries are supported. Compound queries using
-         * `and`, `or`, or `not` are not supported. An example of a simple query is:
+         * @param queries A conditional query that a compute node must satisfy in
+         * order to host an instance. The query must use the `JsonFilter` syntax, which is
+         * described in the
+         * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+         * At this time, only simple queries are supported. Compound queries using `and`,
+         * `or`, or `not` are not supported. An example of a simple query is:
          * 
          * @return builder
          * 

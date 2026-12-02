@@ -257,6 +257,22 @@ public class Router extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.externalSubnetIds);
     }
     /**
+     * The flavor ID to use for the router. Changing this
+     * creates a new router.
+     * 
+     */
+    @Export(name="flavorId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> flavorId;
+
+    /**
+     * @return The flavor ID to use for the router. Changing this
+     * creates a new router.
+     * 
+     */
+    public Output<Optional<String>> flavorId() {
+        return Codegen.optional(this.flavorId);
+    }
+    /**
      * A unique name for the router. Changing this
      * updates the `name` of an existing router.
      * 

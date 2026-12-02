@@ -59,7 +59,7 @@ class SiteConnectionArgs:
         :param pulumi.Input[_builtins.str] initiator: A valid value is response-only or bi-directional. Default is bi-directional.
         :param pulumi.Input[_builtins.str] local_ep_group_id: The ID for the endpoint group that contains private subnets for the local side of the connection.
                You must specify this parameter with the peer_ep_group_id parameter unless
-               in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+               in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                Changing this updates the existing connection.
         :param pulumi.Input[_builtins.str] local_id: An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
                Most often, local ID would be domain name, email address, etc.
@@ -243,7 +243,7 @@ class SiteConnectionArgs:
         """
         The ID for the endpoint group that contains private subnets for the local side of the connection.
         You must specify this parameter with the peer_ep_group_id parameter unless
-        in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+        in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
         Changing this updates the existing connection.
         """
         return pulumi.get(self, "local_ep_group_id")
@@ -394,7 +394,7 @@ class _SiteConnectionState:
         :param pulumi.Input[_builtins.str] ipsecpolicy_id: The ID of the IPsec policy. Changing this creates a new connection.
         :param pulumi.Input[_builtins.str] local_ep_group_id: The ID for the endpoint group that contains private subnets for the local side of the connection.
                You must specify this parameter with the peer_ep_group_id parameter unless
-               in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+               in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                Changing this updates the existing connection.
         :param pulumi.Input[_builtins.str] local_id: An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
                Most often, local ID would be domain name, email address, etc.
@@ -540,7 +540,7 @@ class _SiteConnectionState:
         """
         The ID for the endpoint group that contains private subnets for the local side of the connection.
         You must specify this parameter with the peer_ep_group_id parameter unless
-        in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+        in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
         Changing this updates the existing connection.
         """
         return pulumi.get(self, "local_ep_group_id")
@@ -778,7 +778,7 @@ class SiteConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ipsecpolicy_id: The ID of the IPsec policy. Changing this creates a new connection.
         :param pulumi.Input[_builtins.str] local_ep_group_id: The ID for the endpoint group that contains private subnets for the local side of the connection.
                You must specify this parameter with the peer_ep_group_id parameter unless
-               in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+               in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                Changing this updates the existing connection.
         :param pulumi.Input[_builtins.str] local_id: An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
                Most often, local ID would be domain name, email address, etc.
@@ -965,7 +965,7 @@ class SiteConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ipsecpolicy_id: The ID of the IPsec policy. Changing this creates a new connection.
         :param pulumi.Input[_builtins.str] local_ep_group_id: The ID for the endpoint group that contains private subnets for the local side of the connection.
                You must specify this parameter with the peer_ep_group_id parameter unless
-               in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+               in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                Changing this updates the existing connection.
         :param pulumi.Input[_builtins.str] local_id: An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
                Most often, local ID would be domain name, email address, etc.
@@ -1117,7 +1117,7 @@ class SiteConnection(pulumi.CustomResource):
         """
         The ID for the endpoint group that contains private subnets for the local side of the connection.
         You must specify this parameter with the peer_ep_group_id parameter unless
-        in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+        in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
         Changing this updates the existing connection.
         """
         return pulumi.get(self, "local_ep_group_id")

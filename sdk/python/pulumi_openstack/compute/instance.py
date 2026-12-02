@@ -66,8 +66,19 @@ class InstanceArgs:
                multiple disks. This configuration is very flexible, so please see the
                following [reference](https://docs.openstack.org/nova/latest/user/block-device-mapping.html)
                for more information.
-        :param pulumi.Input[_builtins.bool] config_drive: Whether to use the config_drive feature to
-               configure the instance. Changing this creates a new server.
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+               to the instance. A config drive is a small read-only disk that Nova attaches
+               at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+               fetches metadata from the network metadata service at `169.254.169.254`.
+               Changing this creates a new server.
+               
+               Common cases:
+               
+               * The instance is attached to a subnet created with `enable_dhcp = false`.
+               * The tenant network is isolated and has no router or metadata agent
+                 reaching it.
+               * The deployment uses an OpenStack downstream distribution or networking driver that
+                 does not expose the metadata service on certain network types.
         :param pulumi.Input[_builtins.str] flavor_id: The flavor ID of
                the desired flavor for the server. Changing this resizes the existing server.
         :param pulumi.Input[_builtins.str] flavor_name: The name of the
@@ -246,8 +257,19 @@ class InstanceArgs:
     @pulumi.getter(name="configDrive")
     def config_drive(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use the config_drive feature to
-        configure the instance. Changing this creates a new server.
+        Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+        to the instance. A config drive is a small read-only disk that Nova attaches
+        at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+        fetches metadata from the network metadata service at `169.254.169.254`.
+        Changing this creates a new server.
+
+        Common cases:
+
+        * The instance is attached to a subnet created with `enable_dhcp = false`.
+        * The tenant network is isolated and has no router or metadata agent
+          reaching it.
+        * The deployment uses an OpenStack downstream distribution or networking driver that
+          does not expose the metadata service on certain network types.
         """
         return pulumi.get(self, "config_drive")
 
@@ -597,8 +619,19 @@ class _InstanceState:
                multiple disks. This configuration is very flexible, so please see the
                following [reference](https://docs.openstack.org/nova/latest/user/block-device-mapping.html)
                for more information.
-        :param pulumi.Input[_builtins.bool] config_drive: Whether to use the config_drive feature to
-               configure the instance. Changing this creates a new server.
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+               to the instance. A config drive is a small read-only disk that Nova attaches
+               at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+               fetches metadata from the network metadata service at `169.254.169.254`.
+               Changing this creates a new server.
+               
+               Common cases:
+               
+               * The instance is attached to a subnet created with `enable_dhcp = false`.
+               * The tenant network is isolated and has no router or metadata agent
+                 reaching it.
+               * The deployment uses an OpenStack downstream distribution or networking driver that
+                 does not expose the metadata service on certain network types.
         :param pulumi.Input[_builtins.str] created: The creation time of the instance.
         :param pulumi.Input[_builtins.str] flavor_id: The flavor ID of
                the desired flavor for the server. Changing this resizes the existing server.
@@ -841,8 +874,19 @@ class _InstanceState:
     @pulumi.getter(name="configDrive")
     def config_drive(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use the config_drive feature to
-        configure the instance. Changing this creates a new server.
+        Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+        to the instance. A config drive is a small read-only disk that Nova attaches
+        at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+        fetches metadata from the network metadata service at `169.254.169.254`.
+        Changing this creates a new server.
+
+        Common cases:
+
+        * The instance is attached to a subnet created with `enable_dhcp = false`.
+        * The tenant network is isolated and has no router or metadata agent
+          reaching it.
+        * The deployment uses an OpenStack downstream distribution or networking driver that
+          does not expose the metadata service on certain network types.
         """
         return pulumi.get(self, "config_drive")
 
@@ -1547,7 +1591,7 @@ class Instance(pulumi.CustomResource):
         ### Instances and Security Groups
 
         When referencing a security group resource in an instance resource, always
-        use the _name_ of the security group. If you specify the ID of the security
+        use the *name* of the security group. If you specify the ID of the security
         group, Terraform will remove and reapply the security group upon each call.
         This is because the OpenStack Compute API returns the names of the associated
         security groups and not their IDs.
@@ -1569,10 +1613,11 @@ class Instance(pulumi.CustomResource):
         Neutron Ports are a great feature and provide a lot of functionality. However,
         there are some notes to be aware of when mixing Instances and Ports:
 
-        * In OpenStack environments prior to the Kilo release, deleting or recreating
-        an Instance will cause the Instance's Port(s) to be deleted. One way of working
-        around this is to taint any Port(s) used in Instances which are to be recreated.
-        See [here](https://review.openstack.org/#/c/126309/) for further information.
+        * In OpenStack environments prior to the Kilo release, deleting or recreating an
+        Instance will cause the Instance's Port(s) to be deleted. One way to work around
+        this is to taint any Port(s) used by Instances that are being recreated. For
+        further information, see the
+        [Nova change that preserves preexisting ports on server delete][nova-preserve-ports].
 
         * When attaching an Instance to one or more networks using Ports, place the
         security groups on the Port and not the Instance. If you place the security
@@ -1632,6 +1677,7 @@ class Instance(pulumi.CustomResource):
         disks are examples of this.
 
         ### Importing basic instance
+
         Assume you want to import an instance with one ephemeral root disk,
         and one network interface.
 
@@ -1651,6 +1697,7 @@ class Instance(pulumi.CustomResource):
                 "name": "<network_name>",
             }])
         ```
+
         Then you execute
 
         ### Importing an instance with multiple emphemeral disks
@@ -1659,7 +1706,7 @@ class Instance(pulumi.CustomResource):
         of an instance, so just specify image_id as in the configuration
         of the basic instance example.
 
-        ### Importing instance with multiple network interfaces.
+        ### Importing instance with multiple network interfaces
 
         Nova returns the network interfaces grouped by network, thus not in creation
         order.
@@ -1703,13 +1750,13 @@ class Instance(pulumi.CustomResource):
         network order in the state file after import and modify your
         configuration accordingly.
 
-         * A note on ports. If you have created a neutron port independent of an
-            instance, then the import code has no way to detect that the port is created
-            idenpendently, and therefore on deletion of imported instances you might have
-            port resources in your project, which you expected to be created by the
-            instance and thus to also be deleted with the instance.
+        * A note on ports. If you have created a neutron port independent of an
+           instance, then the import code has no way to detect that the port is created
+           idenpendently, and therefore on deletion of imported instances you might have
+           port resources in your project, which you expected to be created by the
+           instance and thus to also be deleted with the instance.
 
-        ### Importing instances with multiple block storage volumes.
+        ### Importing instances with multiple block storage volumes
 
         We have an instance with two block storage volumes, one bootable and one
         non-bootable.
@@ -1743,6 +1790,7 @@ class Instance(pulumi.CustomResource):
             volume_id=volume1.id,
             instance_id=instance2.id)
         ```
+
         To import the instance outlined in the above configuration
         do the following:
 
@@ -1751,6 +1799,9 @@ class Instance(pulumi.CustomResource):
           import an instance created with delete_on_termination false,
           you end up with "orphaned" volumes after destruction of
           instances.
+
+        [nova-jsonfilter]: https://docs.openstack.org/nova/latest/admin/scheduling.html#jsonfilter
+        [nova-preserve-ports]: https://review.opendev.org/c/openstack/nova/+/126309
 
 
         :param str resource_name: The name of the resource.
@@ -1772,8 +1823,19 @@ class Instance(pulumi.CustomResource):
                multiple disks. This configuration is very flexible, so please see the
                following [reference](https://docs.openstack.org/nova/latest/user/block-device-mapping.html)
                for more information.
-        :param pulumi.Input[_builtins.bool] config_drive: Whether to use the config_drive feature to
-               configure the instance. Changing this creates a new server.
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+               to the instance. A config drive is a small read-only disk that Nova attaches
+               at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+               fetches metadata from the network metadata service at `169.254.169.254`.
+               Changing this creates a new server.
+               
+               Common cases:
+               
+               * The instance is attached to a subnet created with `enable_dhcp = false`.
+               * The tenant network is isolated and has no router or metadata agent
+                 reaching it.
+               * The deployment uses an OpenStack downstream distribution or networking driver that
+                 does not expose the metadata service on certain network types.
         :param pulumi.Input[_builtins.str] flavor_id: The flavor ID of
                the desired flavor for the server. Changing this resizes the existing server.
         :param pulumi.Input[_builtins.str] flavor_name: The name of the
@@ -2201,7 +2263,7 @@ class Instance(pulumi.CustomResource):
         ### Instances and Security Groups
 
         When referencing a security group resource in an instance resource, always
-        use the _name_ of the security group. If you specify the ID of the security
+        use the *name* of the security group. If you specify the ID of the security
         group, Terraform will remove and reapply the security group upon each call.
         This is because the OpenStack Compute API returns the names of the associated
         security groups and not their IDs.
@@ -2223,10 +2285,11 @@ class Instance(pulumi.CustomResource):
         Neutron Ports are a great feature and provide a lot of functionality. However,
         there are some notes to be aware of when mixing Instances and Ports:
 
-        * In OpenStack environments prior to the Kilo release, deleting or recreating
-        an Instance will cause the Instance's Port(s) to be deleted. One way of working
-        around this is to taint any Port(s) used in Instances which are to be recreated.
-        See [here](https://review.openstack.org/#/c/126309/) for further information.
+        * In OpenStack environments prior to the Kilo release, deleting or recreating an
+        Instance will cause the Instance's Port(s) to be deleted. One way to work around
+        this is to taint any Port(s) used by Instances that are being recreated. For
+        further information, see the
+        [Nova change that preserves preexisting ports on server delete][nova-preserve-ports].
 
         * When attaching an Instance to one or more networks using Ports, place the
         security groups on the Port and not the Instance. If you place the security
@@ -2286,6 +2349,7 @@ class Instance(pulumi.CustomResource):
         disks are examples of this.
 
         ### Importing basic instance
+
         Assume you want to import an instance with one ephemeral root disk,
         and one network interface.
 
@@ -2305,6 +2369,7 @@ class Instance(pulumi.CustomResource):
                 "name": "<network_name>",
             }])
         ```
+
         Then you execute
 
         ### Importing an instance with multiple emphemeral disks
@@ -2313,7 +2378,7 @@ class Instance(pulumi.CustomResource):
         of an instance, so just specify image_id as in the configuration
         of the basic instance example.
 
-        ### Importing instance with multiple network interfaces.
+        ### Importing instance with multiple network interfaces
 
         Nova returns the network interfaces grouped by network, thus not in creation
         order.
@@ -2357,13 +2422,13 @@ class Instance(pulumi.CustomResource):
         network order in the state file after import and modify your
         configuration accordingly.
 
-         * A note on ports. If you have created a neutron port independent of an
-            instance, then the import code has no way to detect that the port is created
-            idenpendently, and therefore on deletion of imported instances you might have
-            port resources in your project, which you expected to be created by the
-            instance and thus to also be deleted with the instance.
+        * A note on ports. If you have created a neutron port independent of an
+           instance, then the import code has no way to detect that the port is created
+           idenpendently, and therefore on deletion of imported instances you might have
+           port resources in your project, which you expected to be created by the
+           instance and thus to also be deleted with the instance.
 
-        ### Importing instances with multiple block storage volumes.
+        ### Importing instances with multiple block storage volumes
 
         We have an instance with two block storage volumes, one bootable and one
         non-bootable.
@@ -2397,6 +2462,7 @@ class Instance(pulumi.CustomResource):
             volume_id=volume1.id,
             instance_id=instance2.id)
         ```
+
         To import the instance outlined in the above configuration
         do the following:
 
@@ -2405,6 +2471,9 @@ class Instance(pulumi.CustomResource):
           import an instance created with delete_on_termination false,
           you end up with "orphaned" volumes after destruction of
           instances.
+
+        [nova-jsonfilter]: https://docs.openstack.org/nova/latest/admin/scheduling.html#jsonfilter
+        [nova-preserve-ports]: https://review.opendev.org/c/openstack/nova/+/126309
 
 
         :param str resource_name: The name of the resource.
@@ -2560,8 +2629,19 @@ class Instance(pulumi.CustomResource):
                multiple disks. This configuration is very flexible, so please see the
                following [reference](https://docs.openstack.org/nova/latest/user/block-device-mapping.html)
                for more information.
-        :param pulumi.Input[_builtins.bool] config_drive: Whether to use the config_drive feature to
-               configure the instance. Changing this creates a new server.
+        :param pulumi.Input[_builtins.bool] config_drive: Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+               to the instance. A config drive is a small read-only disk that Nova attaches
+               at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+               fetches metadata from the network metadata service at `169.254.169.254`.
+               Changing this creates a new server.
+               
+               Common cases:
+               
+               * The instance is attached to a subnet created with `enable_dhcp = false`.
+               * The tenant network is isolated and has no router or metadata agent
+                 reaching it.
+               * The deployment uses an OpenStack downstream distribution or networking driver that
+                 does not expose the metadata service on certain network types.
         :param pulumi.Input[_builtins.str] created: The creation time of the instance.
         :param pulumi.Input[_builtins.str] flavor_id: The flavor ID of
                the desired flavor for the server. Changing this resizes the existing server.
@@ -2814,8 +2894,19 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="configDrive")
     def config_drive(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to use the config_drive feature to
-        configure the instance. Changing this creates a new server.
+        Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+        to the instance. A config drive is a small read-only disk that Nova attaches
+        at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+        fetches metadata from the network metadata service at `169.254.169.254`.
+        Changing this creates a new server.
+
+        Common cases:
+
+        * The instance is attached to a subnet created with `enable_dhcp = false`.
+        * The tenant network is isolated and has no router or metadata agent
+          reaching it.
+        * The deployment uses an OpenStack downstream distribution or networking driver that
+          does not expose the metadata service on certain network types.
         """
         return pulumi.get(self, "config_drive")
 

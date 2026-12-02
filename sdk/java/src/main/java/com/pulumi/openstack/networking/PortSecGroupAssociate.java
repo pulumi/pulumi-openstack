@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * IDs.
  * 
  * &gt; **Warning:** This resource should **not** be used when the
- * port was created directly within Terraform. If it is, it can lead&#92;
+ * port was created directly within Terraform. If it is, it can lead
  * to **security problems** with incorrect security groups on ports
  * 
  * ## Example Usage

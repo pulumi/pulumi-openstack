@@ -283,6 +283,9 @@ The following configuration inputs are supported:
 * `maxRetries` - (Optional) If set to a value greater than 0, the OpenStack
   client will retry failed HTTP connections and Too Many Requests (429 code)
   HTTP responses with a `Retry-After` header within the specified value.
+  GET and HEAD requests answered with Request Timeout (408 code), which a load
+  balancer such as HAProxy may return when it closes an idle keep-alive
+  connection, are also retried.
 
 * `enableLogging` - (Optional) When enabled, generates verbose logs containing
   all the calls made to and responses received from OpenStack.
@@ -370,17 +373,13 @@ following notes in mind:
 
 * To use networks, override the endpoint in your provider configuration
 
-```
-provider "openstack" {
-  user_name = "your-username"
-  password  = "your-password"
-  tenant_id = "your-tenant-id"
-  region    = "IAD"
-  auth_url  = "https://identity.api.rackspacecloud.com/v2.0/"
-  endpoint_overrides = {
-    "network" = "https://iad.networks.api.rackspacecloud.com/v2.0/"
-  }
-}
+```bash
+pulumi config set openstack:userName your-username
+pulumi config set --secret openstack:password your-password
+pulumi config set openstack:tenantId your-tenant-id
+pulumi config set openstack:region IAD
+pulumi config set openstack:authUrl https://identity.api.rackspacecloud.com/v2.0/
+pulumi config set --path 'openstack:endpointOverrides.network' https://iad.networks.api.rackspacecloud.com/v2.0/
 ```
 
 * Explicitly define the public and private networks in your

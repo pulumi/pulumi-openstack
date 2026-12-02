@@ -21,7 +21,7 @@ __all__ = [
     'workflow_workflow_v2_output',
 ]
 
-warnings.warn("""openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2""", DeprecationWarning)
+warnings.warn("""openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2""", DeprecationWarning)
 
 @pulumi.output_type
 class WorkflowWorkflowV2Result:
@@ -165,7 +165,7 @@ def workflow_workflow_v2(name: Optional[_builtins.str] = None,
                          region: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableWorkflowWorkflowV2Result:
     """
-    Use this data source to get the ID of an available workflow.
+    Use this data source to get the ID of an available Mistral workflow.
 
     ## Example Usage
 
@@ -173,7 +173,7 @@ def workflow_workflow_v2(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_openstack as openstack
 
-    workflow1 = openstack.get_workflow_workflow_v2(name="workflow_1")
+    hello_workflow = openstack.workflow.get_workflow_v2(name="hello_workflow")
     ```
 
 
@@ -183,7 +183,7 @@ def workflow_workflow_v2(name: Optional[_builtins.str] = None,
            Requires admin privileges.
     :param _builtins.str region: The region in which to obtain the V2 Workflow client.
     """
-    pulumi.log.warn("""workflow_workflow_v2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2""")
+    pulumi.log.warn("""workflow_workflow_v2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2""")
     __args__ = dict()
     __args__['name'] = name
     __args__['namespace'] = namespace
@@ -209,7 +209,7 @@ def workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builtins.s
                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[WorkflowWorkflowV2Result]:
     """
-    Use this data source to get the ID of an available workflow.
+    Use this data source to get the ID of an available Mistral workflow.
 
     ## Example Usage
 
@@ -217,7 +217,7 @@ def workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builtins.s
     import pulumi
     import pulumi_openstack as openstack
 
-    workflow1 = openstack.get_workflow_workflow_v2(name="workflow_1")
+    hello_workflow = openstack.workflow.get_workflow_v2(name="hello_workflow")
     ```
 
 
@@ -227,7 +227,7 @@ def workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builtins.s
            Requires admin privileges.
     :param _builtins.str region: The region in which to obtain the V2 Workflow client.
     """
-    pulumi.log.warn("""workflow_workflow_v2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2""")
+    pulumi.log.warn("""workflow_workflow_v2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2""")
     __args__ = dict()
     __args__['name'] = name
     __args__['namespace'] = namespace

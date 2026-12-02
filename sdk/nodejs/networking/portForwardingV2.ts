@@ -23,6 +23,21 @@ import * as utilities from "../utilities";
  *     protocol: "tcp",
  * });
  * ```
+ *
+ * ### Portforwarding with port ranges
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as openstack from "@pulumi/openstack";
+ *
+ * const pf1 = new openstack.networking.PortForwardingV2("pf_1", {
+ *     floatingipId: "7a52eb59-7d47-415d-a884-046666a6fbae",
+ *     externalPortRange: "7233:7240",
+ *     internalPortRange: "25:32",
+ *     internalPortId: "b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
+ *     protocol: "tcp",
+ * });
+ * ```
  */
 export class PortForwardingV2 extends pulumi.CustomResource {
     /**
@@ -69,10 +84,18 @@ export class PortForwardingV2 extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      */
     declare public readonly externalPort: pulumi.Output<number>;
+    /**
+     * The TCP/UDP/other protocol port range of the port forwarding, as
+     * `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     */
+    declare public readonly externalPortRange: pulumi.Output<string>;
     /**
      * The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
      */
@@ -84,7 +107,8 @@ export class PortForwardingV2 extends pulumi.CustomResource {
     declare public readonly internalIpAddress: pulumi.Output<string>;
     /**
      * The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      */
     declare public readonly internalPort: pulumi.Output<number>;
     /**
@@ -92,6 +116,12 @@ export class PortForwardingV2 extends pulumi.CustomResource {
      * this updates the `internalPortId` of an existing port forwarding.
      */
     declare public readonly internalPortId: pulumi.Output<string>;
+    /**
+     * The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     */
+    declare public readonly internalPortRange: pulumi.Output<string>;
     /**
      * The IP protocol used in the port forwarding. Changing this updates the `protocol`
      * of an existing port forwarding.
@@ -120,25 +150,21 @@ export class PortForwardingV2 extends pulumi.CustomResource {
             const state = argsOrState as PortForwardingV2State | undefined;
             resourceInputs["description"] = state?.description;
             resourceInputs["externalPort"] = state?.externalPort;
+            resourceInputs["externalPortRange"] = state?.externalPortRange;
             resourceInputs["floatingipId"] = state?.floatingipId;
             resourceInputs["internalIpAddress"] = state?.internalIpAddress;
             resourceInputs["internalPort"] = state?.internalPort;
             resourceInputs["internalPortId"] = state?.internalPortId;
+            resourceInputs["internalPortRange"] = state?.internalPortRange;
             resourceInputs["protocol"] = state?.protocol;
             resourceInputs["region"] = state?.region;
         } else {
             const args = argsOrState as PortForwardingV2Args | undefined;
-            if (args?.externalPort === undefined && !opts.urn) {
-                throw new Error("Missing required property 'externalPort'");
-            }
             if (args?.floatingipId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'floatingipId'");
             }
             if (args?.internalIpAddress === undefined && !opts.urn) {
                 throw new Error("Missing required property 'internalIpAddress'");
-            }
-            if (args?.internalPort === undefined && !opts.urn) {
-                throw new Error("Missing required property 'internalPort'");
             }
             if (args?.internalPortId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'internalPortId'");
@@ -148,10 +174,12 @@ export class PortForwardingV2 extends pulumi.CustomResource {
             }
             resourceInputs["description"] = args?.description;
             resourceInputs["externalPort"] = args?.externalPort;
+            resourceInputs["externalPortRange"] = args?.externalPortRange;
             resourceInputs["floatingipId"] = args?.floatingipId;
             resourceInputs["internalIpAddress"] = args?.internalIpAddress;
             resourceInputs["internalPort"] = args?.internalPort;
             resourceInputs["internalPortId"] = args?.internalPortId;
+            resourceInputs["internalPortRange"] = args?.internalPortRange;
             resourceInputs["protocol"] = args?.protocol;
             resourceInputs["region"] = args?.region;
         }
@@ -170,10 +198,18 @@ export interface PortForwardingV2State {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      */
     externalPort?: pulumi.Input<number | undefined>;
+    /**
+     * The TCP/UDP/other protocol port range of the port forwarding, as
+     * `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     */
+    externalPortRange?: pulumi.Input<string | undefined>;
     /**
      * The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
      */
@@ -185,7 +221,8 @@ export interface PortForwardingV2State {
     internalIpAddress?: pulumi.Input<string | undefined>;
     /**
      * The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      */
     internalPort?: pulumi.Input<number | undefined>;
     /**
@@ -193,6 +230,12 @@ export interface PortForwardingV2State {
      * this updates the `internalPortId` of an existing port forwarding.
      */
     internalPortId?: pulumi.Input<string | undefined>;
+    /**
+     * The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     */
+    internalPortRange?: pulumi.Input<string | undefined>;
     /**
      * The IP protocol used in the port forwarding. Changing this updates the `protocol`
      * of an existing port forwarding.
@@ -217,10 +260,18 @@ export interface PortForwardingV2Args {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      */
-    externalPort: pulumi.Input<number>;
+    externalPort?: pulumi.Input<number | undefined>;
+    /**
+     * The TCP/UDP/other protocol port range of the port forwarding, as
+     * `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     */
+    externalPortRange?: pulumi.Input<string | undefined>;
     /**
      * The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
      */
@@ -232,14 +283,21 @@ export interface PortForwardingV2Args {
     internalIpAddress: pulumi.Input<string>;
     /**
      * The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      */
-    internalPort: pulumi.Input<number>;
+    internalPort?: pulumi.Input<number | undefined>;
     /**
      * The ID of the Neutron port associated with the port forwarding. Changing
      * this updates the `internalPortId` of an existing port forwarding.
      */
     internalPortId: pulumi.Input<string>;
+    /**
+     * The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     */
+    internalPortRange?: pulumi.Input<string | undefined>;
     /**
      * The IP protocol used in the port forwarding. Changing this updates the `protocol`
      * of an existing port forwarding.

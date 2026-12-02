@@ -24,6 +24,7 @@ class BgpSpeakerV2Args:
                  local_as: pulumi.Input[_builtins.int],
                  advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
                  advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ip_version: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  networks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -40,6 +41,7 @@ class BgpSpeakerV2Args:
                whether to advertise floating IP host routes. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] advertise_tenant_networks: A boolean value indicating whether to
                advertise tenant networks. Defaults to `true`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dragents: A list of dynamic routing agent IDs to associate with the BGP speaker.
         :param pulumi.Input[_builtins.int] ip_version: The IP version of the BGP speaker. Valid values are
                `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
         :param pulumi.Input[_builtins.str] name: A name for the BGP speaker.
@@ -57,6 +59,8 @@ class BgpSpeakerV2Args:
             pulumi.set(__self__, "advertise_floating_ip_host_routes", advertise_floating_ip_host_routes)
         if advertise_tenant_networks is not None:
             pulumi.set(__self__, "advertise_tenant_networks", advertise_tenant_networks)
+        if dragents is not None:
+            pulumi.set(__self__, "dragents", dragents)
         if ip_version is not None:
             pulumi.set(__self__, "ip_version", ip_version)
         if name is not None:
@@ -109,6 +113,18 @@ class BgpSpeakerV2Args:
     @advertise_tenant_networks.setter
     def advertise_tenant_networks(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "advertise_tenant_networks", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dragents(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of dynamic routing agent IDs to associate with the BGP speaker.
+        """
+        return pulumi.get(self, "dragents")
+
+    @dragents.setter
+    def dragents(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "dragents", value)
 
     @_builtins.property
     @pulumi.getter(name="ipVersion")
@@ -194,6 +210,7 @@ class _BgpSpeakerV2State:
                  advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
                  advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
                  advertised_routes: pulumi.Input[Optional[Sequence[pulumi.Input['BgpSpeakerV2AdvertisedRouteArgs']]]] = None,
+                 dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ip_version: pulumi.Input[Optional[_builtins.int]] = None,
                  local_as: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -212,6 +229,7 @@ class _BgpSpeakerV2State:
                `next_hop` for each route advertised by the BGP speaker. This attribute is
                only populated after the BGP speaker has been created and has established BGP
                sessions with its peers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dragents: A list of dynamic routing agent IDs to associate with the BGP speaker.
         :param pulumi.Input[_builtins.int] ip_version: The IP version of the BGP speaker. Valid values are
                `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
         :param pulumi.Input[_builtins.int] local_as: The local autonomous system number (ASN) for the BGP
@@ -233,6 +251,8 @@ class _BgpSpeakerV2State:
             pulumi.set(__self__, "advertise_tenant_networks", advertise_tenant_networks)
         if advertised_routes is not None:
             pulumi.set(__self__, "advertised_routes", advertised_routes)
+        if dragents is not None:
+            pulumi.set(__self__, "dragents", dragents)
         if ip_version is not None:
             pulumi.set(__self__, "ip_version", ip_version)
         if local_as is not None:
@@ -288,6 +308,18 @@ class _BgpSpeakerV2State:
     @advertised_routes.setter
     def advertised_routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BgpSpeakerV2AdvertisedRouteArgs']]]]):
         pulumi.set(self, "advertised_routes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dragents(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of dynamic routing agent IDs to associate with the BGP speaker.
+        """
+        return pulumi.get(self, "dragents")
+
+    @dragents.setter
+    def dragents(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "dragents", value)
 
     @_builtins.property
     @pulumi.getter(name="ipVersion")
@@ -389,6 +421,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
                  advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ip_version: pulumi.Input[Optional[_builtins.int]] = None,
                  local_as: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -401,7 +434,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
         Manages a V2 Neutron BGP Speaker resource within OpenStack.
 
         This resource allows you to configure a BGP speaker that can be associated with
-        a BGP peer to exchange routing information.
+        a BGP peer and a dynamic routing agent to exchange routing information.
 
         ## Example Usage
 
@@ -421,7 +454,8 @@ class BgpSpeakerV2(pulumi.CustomResource):
             ip_version=4,
             local_as=65000,
             networks=[network1.id],
-            peers=[peer1_opestack_networking_bgp_peer_v2["id"]])
+            peers=[peer1_opestack_networking_bgp_peer_v2["id"]],
+            dragents=["0a06490e-3ab9-4dda-9588-e8b7215ff6f1"])
         ```
 
         ## Import
@@ -439,6 +473,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
                whether to advertise floating IP host routes. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] advertise_tenant_networks: A boolean value indicating whether to
                advertise tenant networks. Defaults to `true`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dragents: A list of dynamic routing agent IDs to associate with the BGP speaker.
         :param pulumi.Input[_builtins.int] ip_version: The IP version of the BGP speaker. Valid values are
                `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
         :param pulumi.Input[_builtins.int] local_as: The local autonomous system number (ASN) for the BGP
@@ -464,7 +499,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
         Manages a V2 Neutron BGP Speaker resource within OpenStack.
 
         This resource allows you to configure a BGP speaker that can be associated with
-        a BGP peer to exchange routing information.
+        a BGP peer and a dynamic routing agent to exchange routing information.
 
         ## Example Usage
 
@@ -484,7 +519,8 @@ class BgpSpeakerV2(pulumi.CustomResource):
             ip_version=4,
             local_as=65000,
             networks=[network1.id],
-            peers=[peer1_opestack_networking_bgp_peer_v2["id"]])
+            peers=[peer1_opestack_networking_bgp_peer_v2["id"]],
+            dragents=["0a06490e-3ab9-4dda-9588-e8b7215ff6f1"])
         ```
 
         ## Import
@@ -513,6 +549,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
                  advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ip_version: pulumi.Input[Optional[_builtins.int]] = None,
                  local_as: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -531,6 +568,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
 
             __props__.__dict__["advertise_floating_ip_host_routes"] = advertise_floating_ip_host_routes
             __props__.__dict__["advertise_tenant_networks"] = advertise_tenant_networks
+            __props__.__dict__["dragents"] = dragents
             __props__.__dict__["ip_version"] = ip_version
             if local_as is None and not opts.urn:
                 raise TypeError("Missing required property 'local_as'")
@@ -554,6 +592,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
             advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
             advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
             advertised_routes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BgpSpeakerV2AdvertisedRouteArgs', 'BgpSpeakerV2AdvertisedRouteArgsDict', 'outputs.BgpSpeakerV2AdvertisedRoute']]]]] = None,
+            dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ip_version: pulumi.Input[Optional[_builtins.int]] = None,
             local_as: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -576,6 +615,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
                `next_hop` for each route advertised by the BGP speaker. This attribute is
                only populated after the BGP speaker has been created and has established BGP
                sessions with its peers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dragents: A list of dynamic routing agent IDs to associate with the BGP speaker.
         :param pulumi.Input[_builtins.int] ip_version: The IP version of the BGP speaker. Valid values are
                `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
         :param pulumi.Input[_builtins.int] local_as: The local autonomous system number (ASN) for the BGP
@@ -598,6 +638,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
         __props__.__dict__["advertise_floating_ip_host_routes"] = advertise_floating_ip_host_routes
         __props__.__dict__["advertise_tenant_networks"] = advertise_tenant_networks
         __props__.__dict__["advertised_routes"] = advertised_routes
+        __props__.__dict__["dragents"] = dragents
         __props__.__dict__["ip_version"] = ip_version
         __props__.__dict__["local_as"] = local_as
         __props__.__dict__["name"] = name
@@ -613,6 +654,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
             advertise_floating_ip_host_routes: pulumi.Input[Optional[_builtins.bool]] = None,
             advertise_tenant_networks: pulumi.Input[Optional[_builtins.bool]] = None,
             advertised_routes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BgpSpeakerV2AdvertisedRouteArgs', 'BgpSpeakerV2AdvertisedRouteArgsDict', 'outputs.BgpSpeakerV2AdvertisedRoute']]]]] = None,
+            dragents: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ip_version: pulumi.Input[Optional[_builtins.int]] = None,
             local_as: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -624,6 +666,7 @@ class BgpSpeakerV2(pulumi.CustomResource):
         __props__["advertiseFloatingIpHostRoutes"] = advertise_floating_ip_host_routes
         __props__["advertiseTenantNetworks"] = advertise_tenant_networks
         __props__["advertisedRoutes"] = advertised_routes
+        __props__["dragents"] = dragents
         __props__["ipVersion"] = ip_version
         __props__["localAs"] = local_as
         __props__["name"] = name
@@ -661,6 +704,14 @@ class BgpSpeakerV2(pulumi.CustomResource):
         sessions with its peers.
         """
         return pulumi.get(self, "advertised_routes")
+
+    @_builtins.property
+    @pulumi.getter
+    def dragents(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        A list of dynamic routing agent IDs to associate with the BGP speaker.
+        """
+        return pulumi.get(self, "dragents")
 
     @_builtins.property
     @pulumi.getter(name="ipVersion")

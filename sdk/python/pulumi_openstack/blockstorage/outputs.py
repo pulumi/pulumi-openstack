@@ -104,15 +104,14 @@ class VolumeSchedulerHint(dict):
                different host from the set of volumes specified in the list provided.
         :param _builtins.str local_to_instance: An instance UUID. The volume should be
                scheduled on the same host as the instance.
-        :param _builtins.str query: A conditional query that a back-end must pass in
-               order to host a volume. The query must use the `JsonFilter` syntax
-               which is described
-               [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+        :param _builtins.str query: A conditional query that a back-end must satisfy in order
+               to host a volume. The query must use the `JsonFilter` syntax which is described in the
+               [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
                At this time, only simple queries are supported. Compound queries using
                `and`, `or`, or `not` are not supported. An example of a simple query is:
                
-               ```
-               [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+               ```json
+               ["=", "$backend_id", "rbd:vol@ceph#cloud"]
                ```
         :param Sequence[_builtins.str] same_hosts: A list of volume UUIDs. The volume should be
                scheduled on the same host as another volume specified in the list provided.
@@ -159,15 +158,14 @@ class VolumeSchedulerHint(dict):
     @pulumi.getter
     def query(self) -> Optional[_builtins.str]:
         """
-        A conditional query that a back-end must pass in
-        order to host a volume. The query must use the `JsonFilter` syntax
-        which is described
-        [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+        A conditional query that a back-end must satisfy in order
+        to host a volume. The query must use the `JsonFilter` syntax which is described in the
+        [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
         At this time, only simple queries are supported. Compound queries using
         `and`, `or`, or `not` are not supported. An example of a simple query is:
 
-        ```
-        [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+        ```json
+        ["=", "$backend_id", "rbd:vol@ceph#cloud"]
         ```
         """
         return pulumi.get(self, "query")

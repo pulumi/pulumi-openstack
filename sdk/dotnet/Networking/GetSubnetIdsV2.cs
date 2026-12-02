@@ -153,11 +153,14 @@ namespace Pulumi.OpenStack.Networking
         public string? Ipv6RaMode { get; set; }
 
         /// <summary>
-        /// The name of the subnet.
+        /// The name of the subnet. If used, then `NameRegex` cannot be used.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }
 
+        /// <summary>
+        /// Use regex to match subnet names. If used, then `Name` cannot be used.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
@@ -278,11 +281,14 @@ namespace Pulumi.OpenStack.Networking
         public Input<string>? Ipv6RaMode { get; set; }
 
         /// <summary>
-        /// The name of the subnet.
+        /// The name of the subnet. If used, then `NameRegex` cannot be used.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Use regex to match subnet names. If used, then `Name` cannot be used.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 

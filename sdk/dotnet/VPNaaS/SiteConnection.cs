@@ -98,7 +98,7 @@ namespace Pulumi.OpenStack.VPNaaS
         /// <summary>
         /// The ID for the endpoint group that contains private subnets for the local side of the connection.
         /// You must specify this parameter with the PeerEpGroupId parameter unless
-        /// in backward- compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
+        /// in backward-compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
         /// Changing this updates the existing connection.
         /// </summary>
         [Output("localEpGroupId")]
@@ -281,7 +281,7 @@ namespace Pulumi.OpenStack.VPNaaS
         /// <summary>
         /// The ID for the endpoint group that contains private subnets for the local side of the connection.
         /// You must specify this parameter with the PeerEpGroupId parameter unless
-        /// in backward- compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
+        /// in backward-compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
         /// Changing this updates the existing connection.
         /// </summary>
         [Input("localEpGroupId")]
@@ -438,7 +438,7 @@ namespace Pulumi.OpenStack.VPNaaS
         /// <summary>
         /// The ID for the endpoint group that contains private subnets for the local side of the connection.
         /// You must specify this parameter with the PeerEpGroupId parameter unless
-        /// in backward- compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
+        /// in backward-compatible mode where PeerCidrs is provided with a SubnetId for the VPN service.
         /// Changing this updates the existing connection.
         /// </summary>
         [Input("localEpGroupId")]

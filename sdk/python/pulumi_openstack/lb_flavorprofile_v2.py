@@ -245,6 +245,7 @@ class LbFlavorprofileV2(pulumi.CustomResource):
         ## Import
 
         flavorprofiles can be imported using their `id`. Example:
+
         ```sh
         $ pulumi import openstack:index/lbFlavorprofileV2:LbFlavorprofileV2 flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b
         ```
@@ -308,6 +309,7 @@ class LbFlavorprofileV2(pulumi.CustomResource):
         ## Import
 
         flavorprofiles can be imported using their `id`. Example:
+
         ```sh
         $ pulumi import openstack:index/lbFlavorprofileV2:LbFlavorprofileV2 flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b
         ```

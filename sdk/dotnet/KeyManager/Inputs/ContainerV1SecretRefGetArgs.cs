@@ -13,7 +13,9 @@ namespace Pulumi.OpenStack.KeyManager.Inputs
     public sealed class ContainerV1SecretRefGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+        /// The name of the secret reference.
+        /// The reference name must correspond the container type. See the
+        /// [Barbican container reference documentation][barbican-containers].
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

@@ -66,8 +66,8 @@ export class IkePolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
     declare public readonly authAlgorithm: pulumi.Output<string | undefined>;
@@ -77,7 +77,7 @@ export class IkePolicy extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */
@@ -171,8 +171,8 @@ export class IkePolicy extends pulumi.CustomResource {
  */
 export interface IkePolicyState {
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
     authAlgorithm?: pulumi.Input<string | undefined>;
@@ -182,7 +182,7 @@ export interface IkePolicyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */
@@ -234,8 +234,8 @@ export interface IkePolicyState {
  */
 export interface IkePolicyArgs {
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
     authAlgorithm?: pulumi.Input<string | undefined>;
@@ -245,7 +245,7 @@ export interface IkePolicyArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */

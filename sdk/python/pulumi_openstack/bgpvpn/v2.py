@@ -504,6 +504,14 @@ class V2(pulumi.CustomResource):
             export_targets=["64512:3"])
         ```
 
+        ## Import
+
+        BGP VPNs can be imported using the `id`, e.g.
+
+        ```sh
+        $ pulumi import openstack:bgpvpn/v2:V2 bgpvpn_1 1eec2c66-6be2-4305-af3f-354c9b81f18c
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -552,6 +560,14 @@ class V2(pulumi.CustomResource):
             route_targets=["64512:1"],
             import_targets=["64512:2"],
             export_targets=["64512:3"])
+        ```
+
+        ## Import
+
+        BGP VPNs can be imported using the `id`, e.g.
+
+        ```sh
+        $ pulumi import openstack:bgpvpn/v2:V2 bgpvpn_1 1eec2c66-6be2-4305-af3f-354c9b81f18c
         ```
 
 

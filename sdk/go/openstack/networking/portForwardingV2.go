@@ -45,26 +45,67 @@ import (
 //	}
 //
 // ```
+//
+// ### Portforwarding with port ranges
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-openstack/sdk/v5/go/openstack/networking"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := networking.NewPortForwardingV2(ctx, "pf_1", &networking.PortForwardingV2Args{
+//				FloatingipId:      pulumi.String("7a52eb59-7d47-415d-a884-046666a6fbae"),
+//				ExternalPortRange: pulumi.String("7233:7240"),
+//				InternalPortRange: pulumi.String("25:32"),
+//				InternalPortId:    pulumi.String("b930d7f6-ceb7-40a0-8b81-a425dd994ccf"),
+//				Protocol:          pulumi.String("tcp"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type PortForwardingV2 struct {
 	pulumi.CustomResourceState
 
 	// A text describing the port forwarding. Changing this
 	// updates the `description` of an existing port forwarding.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the `externalPort` of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+	// existing port forwarding.
 	ExternalPort pulumi.IntOutput `pulumi:"externalPort"`
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+	// existing port forwarding.
+	ExternalPortRange pulumi.StringOutput `pulumi:"externalPortRange"`
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipId pulumi.StringOutput `pulumi:"floatingipId"`
 	// The fixed IPv4 address of the Neutron port associated with the port forwarding.
 	// Changing this updates the `internalIpAddress` of an existing port forwarding.
 	InternalIpAddress pulumi.StringOutput `pulumi:"internalIpAddress"`
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+	// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+	// `internalPort` of an existing port forwarding.
 	InternalPort pulumi.IntOutput `pulumi:"internalPort"`
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the `internalPortId` of an existing port forwarding.
 	InternalPortId pulumi.StringOutput `pulumi:"internalPortId"`
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+	// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+	InternalPortRange pulumi.StringOutput `pulumi:"internalPortRange"`
 	// The IP protocol used in the port forwarding. Changing this updates the `protocol`
 	// of an existing port forwarding.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
@@ -82,17 +123,11 @@ func NewPortForwardingV2(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
-	if args.ExternalPort == nil {
-		return nil, errors.New("invalid value for required argument 'ExternalPort'")
-	}
 	if args.FloatingipId == nil {
 		return nil, errors.New("invalid value for required argument 'FloatingipId'")
 	}
 	if args.InternalIpAddress == nil {
 		return nil, errors.New("invalid value for required argument 'InternalIpAddress'")
-	}
-	if args.InternalPort == nil {
-		return nil, errors.New("invalid value for required argument 'InternalPort'")
 	}
 	if args.InternalPortId == nil {
 		return nil, errors.New("invalid value for required argument 'InternalPortId'")
@@ -126,20 +161,31 @@ type portForwardingV2State struct {
 	// A text describing the port forwarding. Changing this
 	// updates the `description` of an existing port forwarding.
 	Description *string `pulumi:"description"`
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the `externalPort` of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+	// existing port forwarding.
 	ExternalPort *int `pulumi:"externalPort"`
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+	// existing port forwarding.
+	ExternalPortRange *string `pulumi:"externalPortRange"`
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipId *string `pulumi:"floatingipId"`
 	// The fixed IPv4 address of the Neutron port associated with the port forwarding.
 	// Changing this updates the `internalIpAddress` of an existing port forwarding.
 	InternalIpAddress *string `pulumi:"internalIpAddress"`
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+	// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+	// `internalPort` of an existing port forwarding.
 	InternalPort *int `pulumi:"internalPort"`
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the `internalPortId` of an existing port forwarding.
 	InternalPortId *string `pulumi:"internalPortId"`
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+	// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+	InternalPortRange *string `pulumi:"internalPortRange"`
 	// The IP protocol used in the port forwarding. Changing this updates the `protocol`
 	// of an existing port forwarding.
 	Protocol *string `pulumi:"protocol"`
@@ -154,20 +200,31 @@ type PortForwardingV2State struct {
 	// A text describing the port forwarding. Changing this
 	// updates the `description` of an existing port forwarding.
 	Description pulumi.StringPtrInput
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the `externalPort` of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+	// existing port forwarding.
 	ExternalPort pulumi.IntPtrInput
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+	// existing port forwarding.
+	ExternalPortRange pulumi.StringPtrInput
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipId pulumi.StringPtrInput
 	// The fixed IPv4 address of the Neutron port associated with the port forwarding.
 	// Changing this updates the `internalIpAddress` of an existing port forwarding.
 	InternalIpAddress pulumi.StringPtrInput
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+	// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+	// `internalPort` of an existing port forwarding.
 	InternalPort pulumi.IntPtrInput
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the `internalPortId` of an existing port forwarding.
 	InternalPortId pulumi.StringPtrInput
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+	// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+	InternalPortRange pulumi.StringPtrInput
 	// The IP protocol used in the port forwarding. Changing this updates the `protocol`
 	// of an existing port forwarding.
 	Protocol pulumi.StringPtrInput
@@ -192,20 +249,31 @@ type portForwardingV2Args struct {
 	// A text describing the port forwarding. Changing this
 	// updates the `description` of an existing port forwarding.
 	Description *string `pulumi:"description"`
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the `externalPort` of an existing port forwarding.
-	ExternalPort int `pulumi:"externalPort"`
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+	// existing port forwarding.
+	ExternalPort *int `pulumi:"externalPort"`
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+	// existing port forwarding.
+	ExternalPortRange *string `pulumi:"externalPortRange"`
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipId string `pulumi:"floatingipId"`
 	// The fixed IPv4 address of the Neutron port associated with the port forwarding.
 	// Changing this updates the `internalIpAddress` of an existing port forwarding.
 	InternalIpAddress string `pulumi:"internalIpAddress"`
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
-	InternalPort int `pulumi:"internalPort"`
+	// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+	// `internalPort` of an existing port forwarding.
+	InternalPort *int `pulumi:"internalPort"`
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the `internalPortId` of an existing port forwarding.
 	InternalPortId string `pulumi:"internalPortId"`
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+	// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+	InternalPortRange *string `pulumi:"internalPortRange"`
 	// The IP protocol used in the port forwarding. Changing this updates the `protocol`
 	// of an existing port forwarding.
 	Protocol string `pulumi:"protocol"`
@@ -221,20 +289,31 @@ type PortForwardingV2Args struct {
 	// A text describing the port forwarding. Changing this
 	// updates the `description` of an existing port forwarding.
 	Description pulumi.StringPtrInput
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the `externalPort` of an existing port forwarding.
-	ExternalPort pulumi.IntInput
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+	// existing port forwarding.
+	ExternalPort pulumi.IntPtrInput
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+	// existing port forwarding.
+	ExternalPortRange pulumi.StringPtrInput
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipId pulumi.StringInput
 	// The fixed IPv4 address of the Neutron port associated with the port forwarding.
 	// Changing this updates the `internalIpAddress` of an existing port forwarding.
 	InternalIpAddress pulumi.StringInput
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
-	InternalPort pulumi.IntInput
+	// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+	// `internalPort` of an existing port forwarding.
+	InternalPort pulumi.IntPtrInput
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the `internalPortId` of an existing port forwarding.
 	InternalPortId pulumi.StringInput
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+	// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+	InternalPortRange pulumi.StringPtrInput
 	// The IP protocol used in the port forwarding. Changing this updates the `protocol`
 	// of an existing port forwarding.
 	Protocol pulumi.StringInput
@@ -338,10 +417,19 @@ func (o PortForwardingV2Output) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortForwardingV2) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-// updates the `externalPort` of an existing port forwarding.
+// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+// `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+// existing port forwarding.
 func (o PortForwardingV2Output) ExternalPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *PortForwardingV2) pulumi.IntOutput { return v.ExternalPort }).(pulumi.IntOutput)
+}
+
+// The TCP/UDP/other protocol port range of the port forwarding, as
+// `"min:max"`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+// the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+// existing port forwarding.
+func (o PortForwardingV2Output) ExternalPortRange() pulumi.StringOutput {
+	return o.ApplyT(func(v *PortForwardingV2) pulumi.StringOutput { return v.ExternalPortRange }).(pulumi.StringOutput)
 }
 
 // The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
@@ -356,7 +444,8 @@ func (o PortForwardingV2Output) InternalIpAddress() pulumi.StringOutput {
 }
 
 // The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-// port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+// port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+// `internalPort` of an existing port forwarding.
 func (o PortForwardingV2Output) InternalPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *PortForwardingV2) pulumi.IntOutput { return v.InternalPort }).(pulumi.IntOutput)
 }
@@ -365,6 +454,13 @@ func (o PortForwardingV2Output) InternalPort() pulumi.IntOutput {
 // this updates the `internalPortId` of an existing port forwarding.
 func (o PortForwardingV2Output) InternalPortId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PortForwardingV2) pulumi.StringOutput { return v.InternalPortId }).(pulumi.StringOutput)
+}
+
+// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+// associated to the port forwarding, as `"min:max"`. Conflicts with `internalPort`; exactly one of them must be
+// set. Changing this updates the `internalPortRange` of an existing port forwarding.
+func (o PortForwardingV2Output) InternalPortRange() pulumi.StringOutput {
+	return o.ApplyT(func(v *PortForwardingV2) pulumi.StringOutput { return v.InternalPortRange }).(pulumi.StringOutput)
 }
 
 // The IP protocol used in the port forwarding. Changing this updates the `protocol`

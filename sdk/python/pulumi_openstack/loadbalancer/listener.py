@@ -83,10 +83,9 @@ class ListenerArgs:
         :param pulumi.Input[_builtins.str] default_pool_id: The ID of the default pool with which the
                Listener is associated.
         :param pulumi.Input[_builtins.str] default_tls_container_ref: A reference to a Barbican Secrets
-               container which stores TLS information. This is required if the protocol is
-               `TERMINATED_HTTPS`. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               container that stores TLS information. This is required when the protocol is
+               `TERMINATED_HTTPS`. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[_builtins.str] description: Human-readable description for the Listener.
         :param pulumi.Input[_builtins.bool] hsts_include_subdomains: Defines whether the
                **includeSubDomains** directive should be added to the
@@ -113,9 +112,8 @@ class ListenerArgs:
                A Networking client is needed to create a listener. If omitted, the `region`
                argument of the provider is used. Changing this creates a new Listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sni_container_refs: A list of references to Barbican Secrets
-               containers which store SNI information. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               containers that store SNI information. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the pool. Available
                for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -131,7 +129,7 @@ class ListenerArgs:
                additional TCP packets for content inspection.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: A list of TLS protocol versions. Available
                versions: `TLSv1`, `TLSv1.1`, `TLSv1.2`, `TLSv1.3`. Supported only in
@@ -349,10 +347,9 @@ class ListenerArgs:
     def default_tls_container_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A reference to a Barbican Secrets
-        container which stores TLS information. This is required if the protocol is
-        `TERMINATED_HTTPS`. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        container that stores TLS information. This is required when the protocol is
+        `TERMINATED_HTTPS`. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "default_tls_container_ref")
 
@@ -467,9 +464,8 @@ class ListenerArgs:
     def sni_container_refs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of references to Barbican Secrets
-        containers which store SNI information. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        containers that store SNI information. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "sni_container_refs")
 
@@ -562,7 +558,7 @@ class ListenerArgs:
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")
@@ -645,10 +641,9 @@ class _ListenerState:
         :param pulumi.Input[_builtins.str] default_pool_id: The ID of the default pool with which the
                Listener is associated.
         :param pulumi.Input[_builtins.str] default_tls_container_ref: A reference to a Barbican Secrets
-               container which stores TLS information. This is required if the protocol is
-               `TERMINATED_HTTPS`. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               container that stores TLS information. This is required when the protocol is
+               `TERMINATED_HTTPS`. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[_builtins.str] description: Human-readable description for the Listener.
         :param pulumi.Input[_builtins.bool] hsts_include_subdomains: Defines whether the
                **includeSubDomains** directive should be added to the
@@ -683,9 +678,8 @@ class _ListenerState:
                A Networking client is needed to create a listener. If omitted, the `region`
                argument of the provider is used. Changing this creates a new Listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sni_container_refs: A list of references to Barbican Secrets
-               containers which store SNI information. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               containers that store SNI information. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the pool. Available
                for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -701,7 +695,7 @@ class _ListenerState:
                additional TCP packets for content inspection.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: A list of TLS protocol versions. Available
                versions: `TLSv1`, `TLSv1.1`, `TLSv1.2`, `TLSv1.3`. Supported only in
@@ -881,10 +875,9 @@ class _ListenerState:
     def default_tls_container_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A reference to a Barbican Secrets
-        container which stores TLS information. This is required if the protocol is
-        `TERMINATED_HTTPS`. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        container that stores TLS information. This is required when the protocol is
+        `TERMINATED_HTTPS`. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "default_tls_container_ref")
 
@@ -1040,9 +1033,8 @@ class _ListenerState:
     def sni_container_refs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of references to Barbican Secrets
-        containers which store SNI information. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        containers that store SNI information. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "sni_container_refs")
 
@@ -1135,7 +1127,7 @@ class _ListenerState:
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")
@@ -1256,6 +1248,8 @@ class Listener(pulumi.CustomResource):
         $ pulumi import openstack:loadbalancer/listener:Listener listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a
         ```
 
+        [octavia-tls-guide]: https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -1284,10 +1278,9 @@ class Listener(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] default_pool_id: The ID of the default pool with which the
                Listener is associated.
         :param pulumi.Input[_builtins.str] default_tls_container_ref: A reference to a Barbican Secrets
-               container which stores TLS information. This is required if the protocol is
-               `TERMINATED_HTTPS`. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               container that stores TLS information. This is required when the protocol is
+               `TERMINATED_HTTPS`. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[_builtins.str] description: Human-readable description for the Listener.
         :param pulumi.Input[_builtins.bool] hsts_include_subdomains: Defines whether the
                **includeSubDomains** directive should be added to the
@@ -1322,9 +1315,8 @@ class Listener(pulumi.CustomResource):
                A Networking client is needed to create a listener. If omitted, the `region`
                argument of the provider is used. Changing this creates a new Listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sni_container_refs: A list of references to Barbican Secrets
-               containers which store SNI information. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               containers that store SNI information. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the pool. Available
                for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -1340,7 +1332,7 @@ class Listener(pulumi.CustomResource):
                additional TCP packets for content inspection.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: A list of TLS protocol versions. Available
                versions: `TLSv1`, `TLSv1.1`, `TLSv1.2`, `TLSv1.3`. Supported only in
@@ -1413,6 +1405,8 @@ class Listener(pulumi.CustomResource):
         ```sh
         $ pulumi import openstack:loadbalancer/listener:Listener listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a
         ```
+
+        [octavia-tls-guide]: https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer
 
 
         :param str resource_name: The name of the resource.
@@ -1571,10 +1565,9 @@ class Listener(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] default_pool_id: The ID of the default pool with which the
                Listener is associated.
         :param pulumi.Input[_builtins.str] default_tls_container_ref: A reference to a Barbican Secrets
-               container which stores TLS information. This is required if the protocol is
-               `TERMINATED_HTTPS`. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               container that stores TLS information. This is required when the protocol is
+               `TERMINATED_HTTPS`. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[_builtins.str] description: Human-readable description for the Listener.
         :param pulumi.Input[_builtins.bool] hsts_include_subdomains: Defines whether the
                **includeSubDomains** directive should be added to the
@@ -1609,9 +1602,8 @@ class Listener(pulumi.CustomResource):
                A Networking client is needed to create a listener. If omitted, the `region`
                argument of the provider is used. Changing this creates a new Listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sni_container_refs: A list of references to Barbican Secrets
-               containers which store SNI information. See
-               [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-               for more information.
+               containers that store SNI information. For more information, see the
+               [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the pool. Available
                for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -1627,7 +1619,7 @@ class Listener(pulumi.CustomResource):
                additional TCP packets for content inspection.
         :param pulumi.Input[_builtins.str] tls_ciphers: List of ciphers in OpenSSL format
                (colon-separated). See
-               https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+               <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
                Supported only in **Octavia minor version >= 2.15**.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: A list of TLS protocol versions. Available
                versions: `TLSv1`, `TLSv1.1`, `TLSv1.2`, `TLSv1.3`. Supported only in
@@ -1814,10 +1806,9 @@ class Listener(pulumi.CustomResource):
     def default_tls_container_ref(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         A reference to a Barbican Secrets
-        container which stores TLS information. This is required if the protocol is
-        `TERMINATED_HTTPS`. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        container that stores TLS information. This is required when the protocol is
+        `TERMINATED_HTTPS`. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "default_tls_container_ref")
 
@@ -1929,9 +1920,8 @@ class Listener(pulumi.CustomResource):
     def sni_container_refs(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
         A list of references to Barbican Secrets
-        containers which store SNI information. See
-        [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-        for more information.
+        containers that store SNI information. For more information, see the
+        [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
         """
         return pulumi.get(self, "sni_container_refs")
 
@@ -1996,7 +1986,7 @@ class Listener(pulumi.CustomResource):
         """
         List of ciphers in OpenSSL format
         (colon-separated). See
-        https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        <https://docs.openssl.org/1.1.1/man1/ciphers/> for more information.
         Supported only in **Octavia minor version >= 2.15**.
         """
         return pulumi.get(self, "tls_ciphers")

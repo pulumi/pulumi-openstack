@@ -35,6 +35,28 @@ namespace Pulumi.OpenStack.Networking
     /// 
     /// });
     /// ```
+    /// 
+    /// ### Portforwarding with port ranges
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using OpenStack = Pulumi.OpenStack;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var pf1 = new OpenStack.Networking.PortForwardingV2("pf_1", new()
+    ///     {
+    ///         FloatingipId = "7a52eb59-7d47-415d-a884-046666a6fbae",
+    ///         ExternalPortRange = "7233:7240",
+    ///         InternalPortRange = "25:32",
+    ///         InternalPortId = "b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
+    ///         Protocol = "tcp",
+    ///     });
+    /// 
+    /// });
+    /// ```
     /// </summary>
     [OpenStackResourceType("openstack:networking/portForwardingV2:PortForwardingV2")]
     public partial class PortForwardingV2 : global::Pulumi.CustomResource
@@ -47,11 +69,21 @@ namespace Pulumi.OpenStack.Networking
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        /// updates the `ExternalPort` of an existing port forwarding.
+        /// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        /// `ExternalPortRange`; exactly one of them must be set. Changing this updates the `ExternalPort` of an
+        /// existing port forwarding.
         /// </summary>
         [Output("externalPort")]
         public Output<int> ExternalPort { get; private set; } = null!;
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the port forwarding, as
+        /// `"min:max"`. Conflicts with `ExternalPort`; exactly one of them must be set. A range must either be as long as
+        /// the internal range, or map to a single `InternalPort`. Changing this updates the `ExternalPortRange` of an
+        /// existing port forwarding.
+        /// </summary>
+        [Output("externalPortRange")]
+        public Output<string> ExternalPortRange { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
@@ -68,7 +100,8 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        /// port forwarding. Changing this updates the `InternalPort` of an existing port forwarding.
+        /// port forwarding. Conflicts with `InternalPortRange`; exactly one of them must be set. Changing this updates the
+        /// `InternalPort` of an existing port forwarding.
         /// </summary>
         [Output("internalPort")]
         public Output<int> InternalPort { get; private set; } = null!;
@@ -79,6 +112,14 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         [Output("internalPortId")]
         public Output<string> InternalPortId { get; private set; } = null!;
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        /// associated to the port forwarding, as `"min:max"`. Conflicts with `InternalPort`; exactly one of them must be
+        /// set. Changing this updates the `InternalPortRange` of an existing port forwarding.
+        /// </summary>
+        [Output("internalPortRange")]
+        public Output<string> InternalPortRange { get; private set; } = null!;
 
         /// <summary>
         /// The IP protocol used in the port forwarding. Changing this updates the `Protocol`
@@ -150,11 +191,21 @@ namespace Pulumi.OpenStack.Networking
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        /// updates the `ExternalPort` of an existing port forwarding.
+        /// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        /// `ExternalPortRange`; exactly one of them must be set. Changing this updates the `ExternalPort` of an
+        /// existing port forwarding.
         /// </summary>
-        [Input("externalPort", required: true)]
-        public Input<int> ExternalPort { get; set; } = null!;
+        [Input("externalPort")]
+        public Input<int>? ExternalPort { get; set; }
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the port forwarding, as
+        /// `"min:max"`. Conflicts with `ExternalPort`; exactly one of them must be set. A range must either be as long as
+        /// the internal range, or map to a single `InternalPort`. Changing this updates the `ExternalPortRange` of an
+        /// existing port forwarding.
+        /// </summary>
+        [Input("externalPortRange")]
+        public Input<string>? ExternalPortRange { get; set; }
 
         /// <summary>
         /// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
@@ -171,10 +222,11 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        /// port forwarding. Changing this updates the `InternalPort` of an existing port forwarding.
+        /// port forwarding. Conflicts with `InternalPortRange`; exactly one of them must be set. Changing this updates the
+        /// `InternalPort` of an existing port forwarding.
         /// </summary>
-        [Input("internalPort", required: true)]
-        public Input<int> InternalPort { get; set; } = null!;
+        [Input("internalPort")]
+        public Input<int>? InternalPort { get; set; }
 
         /// <summary>
         /// The ID of the Neutron port associated with the port forwarding. Changing
@@ -182,6 +234,14 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         [Input("internalPortId", required: true)]
         public Input<string> InternalPortId { get; set; } = null!;
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        /// associated to the port forwarding, as `"min:max"`. Conflicts with `InternalPort`; exactly one of them must be
+        /// set. Changing this updates the `InternalPortRange` of an existing port forwarding.
+        /// </summary>
+        [Input("internalPortRange")]
+        public Input<string>? InternalPortRange { get; set; }
 
         /// <summary>
         /// The IP protocol used in the port forwarding. Changing this updates the `Protocol`
@@ -215,11 +275,21 @@ namespace Pulumi.OpenStack.Networking
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        /// updates the `ExternalPort` of an existing port forwarding.
+        /// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        /// `ExternalPortRange`; exactly one of them must be set. Changing this updates the `ExternalPort` of an
+        /// existing port forwarding.
         /// </summary>
         [Input("externalPort")]
         public Input<int>? ExternalPort { get; set; }
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the port forwarding, as
+        /// `"min:max"`. Conflicts with `ExternalPort`; exactly one of them must be set. A range must either be as long as
+        /// the internal range, or map to a single `InternalPort`. Changing this updates the `ExternalPortRange` of an
+        /// existing port forwarding.
+        /// </summary>
+        [Input("externalPortRange")]
+        public Input<string>? ExternalPortRange { get; set; }
 
         /// <summary>
         /// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
@@ -236,7 +306,8 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        /// port forwarding. Changing this updates the `InternalPort` of an existing port forwarding.
+        /// port forwarding. Conflicts with `InternalPortRange`; exactly one of them must be set. Changing this updates the
+        /// `InternalPort` of an existing port forwarding.
         /// </summary>
         [Input("internalPort")]
         public Input<int>? InternalPort { get; set; }
@@ -247,6 +318,14 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         [Input("internalPortId")]
         public Input<string>? InternalPortId { get; set; }
+
+        /// <summary>
+        /// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        /// associated to the port forwarding, as `"min:max"`. Conflicts with `InternalPort`; exactly one of them must be
+        /// set. Changing this updates the `InternalPortRange` of an existing port forwarding.
+        /// </summary>
+        [Input("internalPortRange")]
+        public Input<string>? InternalPortRange { get; set; }
 
         /// <summary>
         /// The IP protocol used in the port forwarding. Changing this updates the `Protocol`

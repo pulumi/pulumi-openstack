@@ -14,7 +14,7 @@ namespace Pulumi.OpenStack.Compute
     /// 
     /// ## Example Usage
     /// 
-    /// ### Compute service API version 2.63 or below:
+    /// ### Compute service API version 2.63 or below
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -54,7 +54,7 @@ namespace Pulumi.OpenStack.Compute
     /// });
     /// ```
     /// 
-    /// ### Compute service API version 2.64 or above:
+    /// ### Compute service API version 2.64 or above
     /// 
     /// ```csharp
     /// using System.Collections.Generic;

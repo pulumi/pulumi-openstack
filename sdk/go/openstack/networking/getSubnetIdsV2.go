@@ -72,8 +72,9 @@ type GetSubnetIdsV2Args struct {
 	// The IPv6 Router Advertisement mode. Valid values
 	// are `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
 	Ipv6RaMode *string `pulumi:"ipv6RaMode"`
-	// The name of the subnet.
-	Name      *string `pulumi:"name"`
+	// The name of the subnet. If used, then `nameRegex` cannot be used.
+	Name *string `pulumi:"name"`
+	// Use regex to match subnet names. If used, then `name` cannot be used.
 	NameRegex *string `pulumi:"nameRegex"`
 	// The ID of the network the subnet belongs to.
 	NetworkId *string `pulumi:"networkId"`
@@ -147,8 +148,9 @@ type GetSubnetIdsV2OutputArgs struct {
 	// The IPv6 Router Advertisement mode. Valid values
 	// are `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
 	Ipv6RaMode pulumi.StringPtrInput `pulumi:"ipv6RaMode"`
-	// The name of the subnet.
-	Name      pulumi.StringPtrInput `pulumi:"name"`
+	// The name of the subnet. If used, then `nameRegex` cannot be used.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Use regex to match subnet names. If used, then `name` cannot be used.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// The ID of the network the subnet belongs to.
 	NetworkId pulumi.StringPtrInput `pulumi:"networkId"`

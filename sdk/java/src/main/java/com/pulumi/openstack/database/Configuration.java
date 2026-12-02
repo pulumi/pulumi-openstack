@@ -69,7 +69,8 @@ import javax.annotation.Nullable;
  * ## Types of configuration parameter values
  * 
  * Openstack API requires to store some database configuration parameter&#39;s values as strings, even if they contain numbers.
- * To force store their values as strings set `stringType` to `true`. Otherwise Terraform will try to store them as number what can cause error from Openstack API like below:
+ * To force store their values as strings set `stringType` to `true`. Otherwise Terraform will try to store them as number what can cause error from Openstack
+ * API like below:
  * 
  */
 @ResourceType(type="openstack:database/configuration:Configuration")

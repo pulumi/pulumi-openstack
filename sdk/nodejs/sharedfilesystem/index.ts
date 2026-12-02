@@ -45,6 +45,16 @@ export type ShareNetwork = import("./shareNetwork").ShareNetwork;
 export const ShareNetwork: typeof import("./shareNetwork").ShareNetwork = null as any;
 utilities.lazyLoad(exports, ["ShareNetwork"], () => require("./shareNetwork"));
 
+export { SharetypeAccessV2Args, SharetypeAccessV2State } from "./sharetypeAccessV2";
+export type SharetypeAccessV2 = import("./sharetypeAccessV2").SharetypeAccessV2;
+export const SharetypeAccessV2: typeof import("./sharetypeAccessV2").SharetypeAccessV2 = null as any;
+utilities.lazyLoad(exports, ["SharetypeAccessV2"], () => require("./sharetypeAccessV2"));
+
+export { SharetypeV2Args, SharetypeV2State } from "./sharetypeV2";
+export type SharetypeV2 = import("./sharetypeV2").SharetypeV2;
+export const SharetypeV2: typeof import("./sharetypeV2").SharetypeV2 = null as any;
+utilities.lazyLoad(exports, ["SharetypeV2"], () => require("./sharetypeV2"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -58,6 +68,10 @@ const _module = {
                 return new ShareAccess(name, <any>undefined, { urn })
             case "openstack:sharedfilesystem/shareNetwork:ShareNetwork":
                 return new ShareNetwork(name, <any>undefined, { urn })
+            case "openstack:sharedfilesystem/sharetypeAccessV2:SharetypeAccessV2":
+                return new SharetypeAccessV2(name, <any>undefined, { urn })
+            case "openstack:sharedfilesystem/sharetypeV2:SharetypeV2":
+                return new SharetypeV2(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -67,3 +81,5 @@ pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/securitySer
 pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/share", _module)
 pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/shareAccess", _module)
 pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/shareNetwork", _module)
+pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/sharetypeAccessV2", _module)
+pulumi.runtime.registerResourceModule("openstack", "sharedfilesystem/sharetypeV2", _module)

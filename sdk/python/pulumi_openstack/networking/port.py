@@ -944,7 +944,7 @@ class Port(pulumi.CustomResource):
         to does not have a subnet. If you create the subnet resource in the
         same run as the port, make sure to use `fixed_ip.subnet_id` or
         `depends_on` to enforce the subnet resource creation before the port
-        creation is triggered. More info here
+        creation is triggered. For more information, see [issue #1606][issue-1606].
 
         ## Example Usage
 
@@ -1029,6 +1029,8 @@ class Port(pulumi.CustomResource):
         There are some notes to consider when connecting Instances to networks using
         Ports. Please see the `compute.Instance` documentation for further
         documentation.
+
+        [issue-1606]: https://github.com/terraform-provider-openstack/terraform-provider-openstack/issues/1606#issuecomment-1790945191
 
         ## Import
 
@@ -1109,7 +1111,7 @@ class Port(pulumi.CustomResource):
         to does not have a subnet. If you create the subnet resource in the
         same run as the port, make sure to use `fixed_ip.subnet_id` or
         `depends_on` to enforce the subnet resource creation before the port
-        creation is triggered. More info here
+        creation is triggered. For more information, see [issue #1606][issue-1606].
 
         ## Example Usage
 
@@ -1194,6 +1196,8 @@ class Port(pulumi.CustomResource):
         There are some notes to consider when connecting Instances to networks using
         Ports. Please see the `compute.Instance` documentation for further
         documentation.
+
+        [issue-1606]: https://github.com/terraform-provider-openstack/terraform-provider-openstack/issues/1606#issuecomment-1790945191
 
         ## Import
 

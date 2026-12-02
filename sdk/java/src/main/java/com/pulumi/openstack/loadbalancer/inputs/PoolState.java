@@ -265,7 +265,7 @@ public final class PoolState extends com.pulumi.resources.ResourceArgs {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */
@@ -275,7 +275,7 @@ public final class PoolState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */
@@ -726,7 +726,7 @@ public final class PoolState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param tlsCiphers List of ciphers in OpenSSL format
          * (colon-separated). See
-         * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+         * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
          * Supported only in **Octavia minor version &gt;= 2.15**.
          * 
          * @return builder
@@ -740,7 +740,7 @@ public final class PoolState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param tlsCiphers List of ciphers in OpenSSL format
          * (colon-separated). See
-         * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+         * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
          * Supported only in **Octavia minor version &gt;= 2.15**.
          * 
          * @return builder

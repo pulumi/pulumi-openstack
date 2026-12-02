@@ -12,19 +12,19 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 
 __all__ = [
-    'GetWorkflowWorkflowV2Result',
-    'AwaitableGetWorkflowWorkflowV2Result',
-    'get_workflow_workflow_v2',
-    'get_workflow_workflow_v2_output',
+    'GetWorkflowV2Result',
+    'AwaitableGetWorkflowV2Result',
+    'get_workflow_v2',
+    'get_workflow_v2_output',
 ]
 
 @pulumi.output_type
-class GetWorkflowWorkflowV2Result:
+class GetWorkflowV2Result:
     """
-    A collection of values returned by getWorkflowWorkflowV2.
+    A collection of values returned by getWorkflowV2.
     """
     def __init__(__self__, created_at=None, definition=None, id=None, input=None, name=None, namespace=None, project_id=None, region=None, scope=None, tags=None):
         if created_at and not isinstance(created_at, str):
@@ -139,12 +139,12 @@ class GetWorkflowWorkflowV2Result:
         return pulumi.get(self, "tags")
 
 
-class AwaitableGetWorkflowWorkflowV2Result(GetWorkflowWorkflowV2Result):
+class AwaitableGetWorkflowV2Result(GetWorkflowV2Result):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetWorkflowWorkflowV2Result(
+        return GetWorkflowV2Result(
             created_at=self.created_at,
             definition=self.definition,
             id=self.id,
@@ -157,13 +157,13 @@ class AwaitableGetWorkflowWorkflowV2Result(GetWorkflowWorkflowV2Result):
             tags=self.tags)
 
 
-def get_workflow_workflow_v2(name: Optional[_builtins.str] = None,
-                             namespace: Optional[_builtins.str] = None,
-                             project_id: Optional[_builtins.str] = None,
-                             region: Optional[_builtins.str] = None,
-                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetWorkflowWorkflowV2Result:
+def get_workflow_v2(name: Optional[_builtins.str] = None,
+                    namespace: Optional[_builtins.str] = None,
+                    project_id: Optional[_builtins.str] = None,
+                    region: Optional[_builtins.str] = None,
+                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetWorkflowV2Result:
     """
-    Use this data source to get the ID of an available workflow.
+    Use this data source to get the ID of an available Mistral workflow.
 
     ## Example Usage
 
@@ -171,7 +171,7 @@ def get_workflow_workflow_v2(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_openstack as openstack
 
-    workflow1 = openstack.get_workflow_workflow_v2(name="workflow_1")
+    hello_workflow = openstack.workflow.get_workflow_v2(name="hello_workflow")
     ```
 
 
@@ -187,9 +187,9 @@ def get_workflow_workflow_v2(name: Optional[_builtins.str] = None,
     __args__['projectId'] = project_id
     __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2', __args__, opts=opts, typ=GetWorkflowWorkflowV2Result).value
+    __ret__ = pulumi.runtime.invoke('openstack:workflow/getWorkflowV2:getWorkflowV2', __args__, opts=opts, typ=GetWorkflowV2Result).value
 
-    return AwaitableGetWorkflowWorkflowV2Result(
+    return AwaitableGetWorkflowV2Result(
         created_at=pulumi.get(__ret__, 'created_at'),
         definition=pulumi.get(__ret__, 'definition'),
         id=pulumi.get(__ret__, 'id'),
@@ -200,13 +200,13 @@ def get_workflow_workflow_v2(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         scope=pulumi.get(__ret__, 'scope'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkflowWorkflowV2Result]:
+def get_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkflowV2Result]:
     """
-    Use this data source to get the ID of an available workflow.
+    Use this data source to get the ID of an available Mistral workflow.
 
     ## Example Usage
 
@@ -214,7 +214,7 @@ def get_workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builti
     import pulumi
     import pulumi_openstack as openstack
 
-    workflow1 = openstack.get_workflow_workflow_v2(name="workflow_1")
+    hello_workflow = openstack.workflow.get_workflow_v2(name="hello_workflow")
     ```
 
 
@@ -230,8 +230,8 @@ def get_workflow_workflow_v2_output(name: pulumi.Input[Optional[Optional[_builti
     __args__['projectId'] = project_id
     __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2', __args__, opts=opts, typ=GetWorkflowWorkflowV2Result)
-    return __ret__.apply(lambda __response__: GetWorkflowWorkflowV2Result(
+    __ret__ = pulumi.runtime.invoke_output('openstack:workflow/getWorkflowV2:getWorkflowV2', __args__, opts=opts, typ=GetWorkflowV2Result)
+    return __ret__.apply(lambda __response__: GetWorkflowV2Result(
         created_at=pulumi.get(__response__, 'created_at'),
         definition=pulumi.get(__response__, 'definition'),
         id=pulumi.get(__response__, 'id'),

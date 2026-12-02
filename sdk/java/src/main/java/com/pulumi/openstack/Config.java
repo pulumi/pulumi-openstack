@@ -140,7 +140,7 @@ public final class Config {
         return Codegen.stringProp("key").config(config).get();
     }
 /**
- * How many times HTTP connection should be retried until giving up.
+ * How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
  * 
  */
     public Optional<Integer> maxRetries() {

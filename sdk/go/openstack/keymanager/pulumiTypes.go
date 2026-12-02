@@ -458,7 +458,9 @@ func (o ContainerV1ConsumerArrayOutput) Index(i pulumi.IntInput) ContainerV1Cons
 }
 
 type ContainerV1SecretRef struct {
-	// The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+	// The name of the secret reference.
+	// The reference name must correspond the container type. See the
+	// [Barbican container reference documentation][barbican-containers].
 	Name *string `pulumi:"name"`
 	// The secret reference / where to find the secret, URL.
 	SecretRef string `pulumi:"secretRef"`
@@ -476,7 +478,9 @@ type ContainerV1SecretRefInput interface {
 }
 
 type ContainerV1SecretRefArgs struct {
-	// The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+	// The name of the secret reference.
+	// The reference name must correspond the container type. See the
+	// [Barbican container reference documentation][barbican-containers].
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The secret reference / where to find the secret, URL.
 	SecretRef pulumi.StringInput `pulumi:"secretRef"`
@@ -533,7 +537,9 @@ func (o ContainerV1SecretRefOutput) ToContainerV1SecretRefOutputWithContext(ctx 
 	return o
 }
 
-// The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+// The name of the secret reference.
+// The reference name must correspond the container type. See the
+// [Barbican container reference documentation][barbican-containers].
 func (o ContainerV1SecretRefOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContainerV1SecretRef) *string { return v.Name }).(pulumi.StringPtrOutput)
 }

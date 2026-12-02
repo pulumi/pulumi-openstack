@@ -75,6 +75,21 @@ public final class BgpSpeakerV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * A list of dynamic routing agent IDs to associate with the BGP speaker.
+     * 
+     */
+    @Import(name="dragents")
+    private @Nullable Output<List<String>> dragents;
+
+    /**
+     * @return A list of dynamic routing agent IDs to associate with the BGP speaker.
+     * 
+     */
+    public Optional<Output<List<String>>> dragents() {
+        return Optional.ofNullable(this.dragents);
+    }
+
+    /**
      * The IP version of the BGP speaker. Valid values are
      * `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
      * 
@@ -199,6 +214,7 @@ public final class BgpSpeakerV2State extends com.pulumi.resources.ResourceArgs {
         this.advertiseFloatingIpHostRoutes = $.advertiseFloatingIpHostRoutes;
         this.advertiseTenantNetworks = $.advertiseTenantNetworks;
         this.advertisedRoutes = $.advertisedRoutes;
+        this.dragents = $.dragents;
         this.ipVersion = $.ipVersion;
         this.localAs = $.localAs;
         this.name = $.name;
@@ -310,6 +326,37 @@ public final class BgpSpeakerV2State extends com.pulumi.resources.ResourceArgs {
          */
         public Builder advertisedRoutes(BgpSpeakerV2AdvertisedRouteArgs... advertisedRoutes) {
             return advertisedRoutes(List.of(advertisedRoutes));
+        }
+
+        /**
+         * @param dragents A list of dynamic routing agent IDs to associate with the BGP speaker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dragents(@Nullable Output<List<String>> dragents) {
+            $.dragents = dragents;
+            return this;
+        }
+
+        /**
+         * @param dragents A list of dynamic routing agent IDs to associate with the BGP speaker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dragents(List<String> dragents) {
+            return dragents(Output.of(dragents));
+        }
+
+        /**
+         * @param dragents A list of dynamic routing agent IDs to associate with the BGP speaker.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dragents(String... dragents) {
+            return dragents(List.of(dragents));
         }
 
         /**

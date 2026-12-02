@@ -85,15 +85,14 @@ class VolumeSchedulerHintArgsDict(TypedDict):
     """
     query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A conditional query that a back-end must pass in
-    order to host a volume. The query must use the `JsonFilter` syntax
-    which is described
-    [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+    A conditional query that a back-end must satisfy in order
+    to host a volume. The query must use the `JsonFilter` syntax which is described in the
+    [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
     At this time, only simple queries are supported. Compound queries using
     `and`, `or`, or `not` are not supported. An example of a simple query is:
 
-    ```
-    [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+    ```json
+    ["=", "$backend_id", "rbd:vol@ceph#cloud"]
     ```
     """
     same_hosts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
@@ -117,15 +116,14 @@ class VolumeSchedulerHintArgs:
                different host from the set of volumes specified in the list provided.
         :param pulumi.Input[_builtins.str] local_to_instance: An instance UUID. The volume should be
                scheduled on the same host as the instance.
-        :param pulumi.Input[_builtins.str] query: A conditional query that a back-end must pass in
-               order to host a volume. The query must use the `JsonFilter` syntax
-               which is described
-               [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+        :param pulumi.Input[_builtins.str] query: A conditional query that a back-end must satisfy in order
+               to host a volume. The query must use the `JsonFilter` syntax which is described in the
+               [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
                At this time, only simple queries are supported. Compound queries using
                `and`, `or`, or `not` are not supported. An example of a simple query is:
                
-               ```
-               [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+               ```json
+               ["=", "$backend_id", "rbd:vol@ceph#cloud"]
                ```
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] same_hosts: A list of volume UUIDs. The volume should be
                scheduled on the same host as another volume specified in the list provided.
@@ -184,15 +182,14 @@ class VolumeSchedulerHintArgs:
     @pulumi.getter
     def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A conditional query that a back-end must pass in
-        order to host a volume. The query must use the `JsonFilter` syntax
-        which is described
-        [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+        A conditional query that a back-end must satisfy in order
+        to host a volume. The query must use the `JsonFilter` syntax which is described in the
+        [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
         At this time, only simple queries are supported. Compound queries using
         `and`, `or`, or `not` are not supported. An example of a simple query is:
 
-        ```
-        [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+        ```json
+        ["=", "$backend_id", "rbd:vol@ceph#cloud"]
         ```
         """
         return pulumi.get(self, "query")

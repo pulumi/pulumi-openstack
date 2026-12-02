@@ -674,6 +674,7 @@ class Container(pulumi.CustomResource):
         This resource can be imported by specifying the name of the container:
 
         Some attributes can't be imported :
+
         * `force_destroy`
         * `content_type`
         * `metadata`
@@ -831,6 +832,7 @@ class Container(pulumi.CustomResource):
         This resource can be imported by specifying the name of the container:
 
         Some attributes can't be imported :
+
         * `force_destroy`
         * `content_type`
         * `metadata`

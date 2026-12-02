@@ -19,8 +19,8 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
     public static final IkePolicyState Empty = new IkePolicyState();
 
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      * 
      */
@@ -28,8 +28,8 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> authAlgorithm;
 
     /**
-     * @return The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * @return The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      * 
      */
@@ -55,7 +55,7 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      * 
@@ -64,7 +64,7 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> encryptionAlgorithm;
 
     /**
-     * @return The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * @return The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      * 
@@ -244,8 +244,8 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authAlgorithm The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-         * aes-xcbc, aes-cmac. Default is sha1.
+         * @param authAlgorithm The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+         * aes-xcbc, aes-cmac. Default is sha256.
          * Changing this updates the algorithm of the existing policy.
          * 
          * @return builder
@@ -257,8 +257,8 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authAlgorithm The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-         * aes-xcbc, aes-cmac. Default is sha1.
+         * @param authAlgorithm The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+         * aes-xcbc, aes-cmac. Default is sha256.
          * Changing this updates the algorithm of the existing policy.
          * 
          * @return builder
@@ -292,7 +292,7 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionAlgorithm The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+         * @param encryptionAlgorithm The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
          * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
          * The default value is aes-128. Changing this updates the existing policy.
          * 
@@ -305,7 +305,7 @@ public final class IkePolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionAlgorithm The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+         * @param encryptionAlgorithm The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
          * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
          * The default value is aes-128. Changing this updates the existing policy.
          * 

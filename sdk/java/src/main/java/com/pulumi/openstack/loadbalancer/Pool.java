@@ -307,7 +307,7 @@ public class Pool extends com.pulumi.resources.CustomResource {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */
@@ -317,7 +317,7 @@ public class Pool extends com.pulumi.resources.CustomResource {
     /**
      * @return List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */

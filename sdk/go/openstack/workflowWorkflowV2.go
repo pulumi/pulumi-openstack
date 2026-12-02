@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Use this data source to get the ID of an available workflow.
+// Use this data source to get the ID of an available Mistral workflow.
 //
 // ## Example Usage
 //
@@ -20,15 +20,15 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-openstack/sdk/v5/go/openstack"
+//	"github.com/pulumi/pulumi-openstack/sdk/v5/go/openstack/workflow"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := openstack.GetWorkflowWorkflowV2(ctx, &openstack.GetWorkflowWorkflowV2Args{
-//				Name: pulumi.StringRef("workflow_1"),
+//			_, err := workflow.GetWorkflowV2(ctx, &workflow.GetWorkflowV2Args{
+//				Name: pulumi.StringRef("hello_workflow"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -39,7 +39,7 @@ import (
 //
 // ```
 //
-// Deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2
+// Deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2
 func WorkflowWorkflowV2(ctx *pulumi.Context, args *WorkflowWorkflowV2Args, opts ...pulumi.InvokeOption) (*WorkflowWorkflowV2Result, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv WorkflowWorkflowV2Result

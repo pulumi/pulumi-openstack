@@ -65,22 +65,22 @@ import javax.annotation.Nullable;
 @ResourceType(type="openstack:vpnaas/ipSecPolicy:IpSecPolicy")
 public class IpSecPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      * 
      */
     @Export(name="authAlgorithm", refs={String.class}, tree="[0]")
-    private Output<String> authAlgorithm;
+    private Output</* @Nullable */ String> authAlgorithm;
 
     /**
-     * @return The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * @return The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      * 
      */
-    public Output<String> authAlgorithm() {
-        return this.authAlgorithm;
+    public Output<Optional<String>> authAlgorithm() {
+        return Codegen.optional(this.authAlgorithm);
     }
     /**
      * The human-readable description for the policy.
@@ -115,22 +115,22 @@ public class IpSecPolicy extends com.pulumi.resources.CustomResource {
         return this.encapsulationMode;
     }
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      * 
      */
     @Export(name="encryptionAlgorithm", refs={String.class}, tree="[0]")
-    private Output<String> encryptionAlgorithm;
+    private Output</* @Nullable */ String> encryptionAlgorithm;
 
     /**
-     * @return The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * @return The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      * 
      */
-    public Output<String> encryptionAlgorithm() {
-        return this.encryptionAlgorithm;
+    public Output<Optional<String>> encryptionAlgorithm() {
+        return Codegen.optional(this.encryptionAlgorithm);
     }
     /**
      * The lifetime of the security association. Consists of Unit and Value.

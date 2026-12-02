@@ -32,10 +32,9 @@ public final class VolumeSchedulerHint {
      */
     private @Nullable String localToInstance;
     /**
-     * @return A conditional query that a back-end must pass in
-     * order to host a volume. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+     * @return A conditional query that a back-end must satisfy in order
+     * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+     * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
      * At this time, only simple queries are supported. Compound queries using
      * `and`, `or`, or `not` are not supported. An example of a simple query is:
      * 
@@ -74,10 +73,9 @@ public final class VolumeSchedulerHint {
         return Optional.ofNullable(this.localToInstance);
     }
     /**
-     * @return A conditional query that a back-end must pass in
-     * order to host a volume. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+     * @return A conditional query that a back-end must satisfy in order
+     * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+     * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
      * At this time, only simple queries are supported. Compound queries using
      * `and`, `or`, or `not` are not supported. An example of a simple query is:
      * 

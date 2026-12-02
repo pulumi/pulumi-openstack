@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * Manages a V2 Neutron BGP Speaker resource within OpenStack.
  *
  * This resource allows you to configure a BGP speaker that can be associated with
- * a BGP peer to exchange routing information.
+ * a BGP peer and a dynamic routing agent to exchange routing information.
  *
  * ## Example Usage
  *
@@ -32,6 +32,7 @@ import * as utilities from "../utilities";
  *     localAs: 65000,
  *     networks: [network1.id],
  *     peers: [peer1OpestackNetworkingBgpPeerV2.id],
+ *     dragents: ["0a06490e-3ab9-4dda-9588-e8b7215ff6f1"],
  * });
  * ```
  *
@@ -100,6 +101,10 @@ export class BgpSpeakerV2 extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly advertisedRoutes: pulumi.Output<outputs.networking.BgpSpeakerV2AdvertisedRoute[]>;
     /**
+     * A list of dynamic routing agent IDs to associate with the BGP speaker.
+     */
+    declare public readonly dragents: pulumi.Output<string[] | undefined>;
+    /**
      * The IP version of the BGP speaker. Valid values are
      * `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
      */
@@ -151,6 +156,7 @@ export class BgpSpeakerV2 extends pulumi.CustomResource {
             resourceInputs["advertiseFloatingIpHostRoutes"] = state?.advertiseFloatingIpHostRoutes;
             resourceInputs["advertiseTenantNetworks"] = state?.advertiseTenantNetworks;
             resourceInputs["advertisedRoutes"] = state?.advertisedRoutes;
+            resourceInputs["dragents"] = state?.dragents;
             resourceInputs["ipVersion"] = state?.ipVersion;
             resourceInputs["localAs"] = state?.localAs;
             resourceInputs["name"] = state?.name;
@@ -165,6 +171,7 @@ export class BgpSpeakerV2 extends pulumi.CustomResource {
             }
             resourceInputs["advertiseFloatingIpHostRoutes"] = args?.advertiseFloatingIpHostRoutes;
             resourceInputs["advertiseTenantNetworks"] = args?.advertiseTenantNetworks;
+            resourceInputs["dragents"] = args?.dragents;
             resourceInputs["ipVersion"] = args?.ipVersion;
             resourceInputs["localAs"] = args?.localAs;
             resourceInputs["name"] = args?.name;
@@ -200,6 +207,10 @@ export interface BgpSpeakerV2State {
      * sessions with its peers.
      */
     advertisedRoutes?: pulumi.Input<pulumi.Input<inputs.networking.BgpSpeakerV2AdvertisedRoute>[] | undefined>;
+    /**
+     * A list of dynamic routing agent IDs to associate with the BGP speaker.
+     */
+    dragents?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The IP version of the BGP speaker. Valid values are
      * `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
@@ -251,6 +262,10 @@ export interface BgpSpeakerV2Args {
      * advertise tenant networks. Defaults to `true`.
      */
     advertiseTenantNetworks?: pulumi.Input<boolean | undefined>;
+    /**
+     * A list of dynamic routing agent IDs to associate with the BGP speaker.
+     */
+    dragents?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The IP version of the BGP speaker. Valid values are
      * `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.

@@ -181,7 +181,9 @@ class ContainerV1SecretRef(dict):
                  name: Optional[_builtins.str] = None):
         """
         :param _builtins.str secret_ref: The secret reference / where to find the secret, URL.
-        :param _builtins.str name: The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+        :param _builtins.str name: The name of the secret reference.
+               The reference name must correspond the container type. See the
+               [Barbican container reference documentation][barbican-containers].
         """
         pulumi.set(__self__, "secret_ref", secret_ref)
         if name is not None:
@@ -199,7 +201,9 @@ class ContainerV1SecretRef(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+        The name of the secret reference.
+        The reference name must correspond the container type. See the
+        [Barbican container reference documentation][barbican-containers].
         """
         return pulumi.get(self, "name")
 

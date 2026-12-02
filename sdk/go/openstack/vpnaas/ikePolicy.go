@@ -49,14 +49,14 @@ import (
 type IkePolicy struct {
 	pulumi.CustomResourceState
 
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm pulumi.StringPtrOutput `pulumi:"authAlgorithm"`
 	// The human-readable description for the policy.
 	// Changing this updates the description of the existing policy.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm pulumi.StringPtrOutput `pulumi:"encryptionAlgorithm"`
@@ -116,14 +116,14 @@ func GetIkePolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IkePolicy resources.
 type ikePolicyState struct {
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm *string `pulumi:"authAlgorithm"`
 	// The human-readable description for the policy.
 	// Changing this updates the description of the existing policy.
 	Description *string `pulumi:"description"`
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm *string `pulumi:"encryptionAlgorithm"`
@@ -154,14 +154,14 @@ type ikePolicyState struct {
 }
 
 type IkePolicyState struct {
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm pulumi.StringPtrInput
 	// The human-readable description for the policy.
 	// Changing this updates the description of the existing policy.
 	Description pulumi.StringPtrInput
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm pulumi.StringPtrInput
@@ -202,14 +202,14 @@ func IkePolicyExists(ctx *pulumi.Context,
 }
 
 type ikePolicyArgs struct {
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm *string `pulumi:"authAlgorithm"`
 	// The human-readable description for the policy.
 	// Changing this updates the description of the existing policy.
 	Description *string `pulumi:"description"`
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm *string `pulumi:"encryptionAlgorithm"`
@@ -241,14 +241,14 @@ type ikePolicyArgs struct {
 
 // The set of arguments for constructing a IkePolicy resource.
 type IkePolicyArgs struct {
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm pulumi.StringPtrInput
 	// The human-readable description for the policy.
 	// Changing this updates the description of the existing policy.
 	Description pulumi.StringPtrInput
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm pulumi.StringPtrInput
@@ -365,8 +365,8 @@ func (o IkePolicyOutput) ToIkePolicyOutputWithContext(ctx context.Context) IkePo
 	return o
 }
 
-// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-// aes-xcbc, aes-cmac. Default is sha1.
+// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+// aes-xcbc, aes-cmac. Default is sha256.
 // Changing this updates the algorithm of the existing policy.
 func (o IkePolicyOutput) AuthAlgorithm() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IkePolicy) pulumi.StringPtrOutput { return v.AuthAlgorithm }).(pulumi.StringPtrOutput)
@@ -378,7 +378,7 @@ func (o IkePolicyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IkePolicy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 // aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 // The default value is aes-128. Changing this updates the existing policy.
 func (o IkePolicyOutput) EncryptionAlgorithm() pulumi.StringPtrOutput {

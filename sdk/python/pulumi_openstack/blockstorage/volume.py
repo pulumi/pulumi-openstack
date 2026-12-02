@@ -698,6 +698,8 @@ class Volume(pulumi.CustomResource):
         $ pulumi import openstack:blockstorage/volume:Volume volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d
         ```
 
+        [cinder-jsonfilter]: https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -768,6 +770,8 @@ class Volume(pulumi.CustomResource):
         ```sh
         $ pulumi import openstack:blockstorage/volume:Volume volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d
         ```
+
+        [cinder-jsonfilter]: https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter
 
 
         :param str resource_name: The name of the resource.

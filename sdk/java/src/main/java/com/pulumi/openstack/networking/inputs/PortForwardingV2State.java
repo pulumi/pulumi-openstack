@@ -34,20 +34,43 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      * 
      */
     @Import(name="externalPort")
     private @Nullable Output<Integer> externalPort;
 
     /**
-     * @return The TCP/UDP/other protocol port number of the port forwarding. Changing this
-     * updates the `externalPort` of an existing port forwarding.
+     * @return The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+     * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+     * existing port forwarding.
      * 
      */
     public Optional<Output<Integer>> externalPort() {
         return Optional.ofNullable(this.externalPort);
+    }
+
+    /**
+     * The TCP/UDP/other protocol port range of the port forwarding, as
+     * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     * 
+     */
+    @Import(name="externalPortRange")
+    private @Nullable Output<String> externalPortRange;
+
+    /**
+     * @return The TCP/UDP/other protocol port range of the port forwarding, as
+     * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+     * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+     * existing port forwarding.
+     * 
+     */
+    public Optional<Output<String>> externalPortRange() {
+        return Optional.ofNullable(this.externalPortRange);
     }
 
     /**
@@ -84,7 +107,8 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
 
     /**
      * The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      * 
      */
     @Import(name="internalPort")
@@ -92,7 +116,8 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-     * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+     * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+     * `internalPort` of an existing port forwarding.
      * 
      */
     public Optional<Output<Integer>> internalPort() {
@@ -114,6 +139,25 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
      */
     public Optional<Output<String>> internalPortId() {
         return Optional.ofNullable(this.internalPortId);
+    }
+
+    /**
+     * The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     * 
+     */
+    @Import(name="internalPortRange")
+    private @Nullable Output<String> internalPortRange;
+
+    /**
+     * @return The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+     * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+     * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+     * 
+     */
+    public Optional<Output<String>> internalPortRange() {
+        return Optional.ofNullable(this.internalPortRange);
     }
 
     /**
@@ -159,10 +203,12 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
     private PortForwardingV2State(PortForwardingV2State $) {
         this.description = $.description;
         this.externalPort = $.externalPort;
+        this.externalPortRange = $.externalPortRange;
         this.floatingipId = $.floatingipId;
         this.internalIpAddress = $.internalIpAddress;
         this.internalPort = $.internalPort;
         this.internalPortId = $.internalPortId;
+        this.internalPortRange = $.internalPortRange;
         this.protocol = $.protocol;
         this.region = $.region;
     }
@@ -209,8 +255,9 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param externalPort The TCP/UDP/other protocol port number of the port forwarding. Changing this
-         * updates the `externalPort` of an existing port forwarding.
+         * @param externalPort The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+         * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+         * existing port forwarding.
          * 
          * @return builder
          * 
@@ -221,14 +268,42 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param externalPort The TCP/UDP/other protocol port number of the port forwarding. Changing this
-         * updates the `externalPort` of an existing port forwarding.
+         * @param externalPort The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+         * `externalPortRange`; exactly one of them must be set. Changing this updates the `externalPort` of an
+         * existing port forwarding.
          * 
          * @return builder
          * 
          */
         public Builder externalPort(Integer externalPort) {
             return externalPort(Output.of(externalPort));
+        }
+
+        /**
+         * @param externalPortRange The TCP/UDP/other protocol port range of the port forwarding, as
+         * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+         * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+         * existing port forwarding.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPortRange(@Nullable Output<String> externalPortRange) {
+            $.externalPortRange = externalPortRange;
+            return this;
+        }
+
+        /**
+         * @param externalPortRange The TCP/UDP/other protocol port range of the port forwarding, as
+         * `&#34;min:max&#34;`. Conflicts with `externalPort`; exactly one of them must be set. A range must either be as long as
+         * the internal range, or map to a single `internalPort`. Changing this updates the `externalPortRange` of an
+         * existing port forwarding.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPortRange(String externalPortRange) {
+            return externalPortRange(Output.of(externalPortRange));
         }
 
         /**
@@ -277,7 +352,8 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
 
         /**
          * @param internalPort The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-         * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+         * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+         * `internalPort` of an existing port forwarding.
          * 
          * @return builder
          * 
@@ -289,7 +365,8 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
 
         /**
          * @param internalPort The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-         * port forwarding. Changing this updates the `internalPort` of an existing port forwarding.
+         * port forwarding. Conflicts with `internalPortRange`; exactly one of them must be set. Changing this updates the
+         * `internalPort` of an existing port forwarding.
          * 
          * @return builder
          * 
@@ -319,6 +396,31 @@ public final class PortForwardingV2State extends com.pulumi.resources.ResourceAr
          */
         public Builder internalPortId(String internalPortId) {
             return internalPortId(Output.of(internalPortId));
+        }
+
+        /**
+         * @param internalPortRange The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+         * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+         * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internalPortRange(@Nullable Output<String> internalPortRange) {
+            $.internalPortRange = internalPortRange;
+            return this;
+        }
+
+        /**
+         * @param internalPortRange The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+         * associated to the port forwarding, as `&#34;min:max&#34;`. Conflicts with `internalPort`; exactly one of them must be
+         * set. Changing this updates the `internalPortRange` of an existing port forwarding.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder internalPortRange(String internalPortRange) {
+            return internalPortRange(Output.of(internalPortRange));
         }
 
         /**

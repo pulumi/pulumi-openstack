@@ -134,6 +134,11 @@ export class Router extends pulumi.CustomResource {
      */
     declare public readonly externalSubnetIds: pulumi.Output<string[] | undefined>;
     /**
+     * The flavor ID to use for the router. Changing this
+     * creates a new router.
+     */
+    declare public readonly flavorId: pulumi.Output<string | undefined>;
+    /**
      * A unique name for the router. Changing this
      * updates the `name` of an existing router.
      */
@@ -187,6 +192,7 @@ export class Router extends pulumi.CustomResource {
             resourceInputs["externalNetworkId"] = state?.externalNetworkId;
             resourceInputs["externalQosPolicyId"] = state?.externalQosPolicyId;
             resourceInputs["externalSubnetIds"] = state?.externalSubnetIds;
+            resourceInputs["flavorId"] = state?.flavorId;
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
             resourceInputs["tags"] = state?.tags;
@@ -204,6 +210,7 @@ export class Router extends pulumi.CustomResource {
             resourceInputs["externalNetworkId"] = args?.externalNetworkId;
             resourceInputs["externalQosPolicyId"] = args?.externalQosPolicyId;
             resourceInputs["externalSubnetIds"] = args?.externalSubnetIds;
+            resourceInputs["flavorId"] = args?.flavorId;
             resourceInputs["name"] = args?.name;
             resourceInputs["region"] = args?.region;
             resourceInputs["tags"] = args?.tags;
@@ -285,6 +292,11 @@ export interface RouterState {
      * IP. Conflicts with an `externalFixedIp` argument.
      */
     externalSubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The flavor ID to use for the router. Changing this
+     * creates a new router.
+     */
+    flavorId?: pulumi.Input<string | undefined>;
     /**
      * A unique name for the router. Changing this
      * updates the `name` of an existing router.
@@ -380,6 +392,11 @@ export interface RouterArgs {
      * IP. Conflicts with an `externalFixedIp` argument.
      */
     externalSubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The flavor ID to use for the router. Changing this
+     * creates a new router.
+     */
+    flavorId?: pulumi.Input<string | undefined>;
     /**
      * A unique name for the router. Changing this
      * updates the `name` of an existing router.

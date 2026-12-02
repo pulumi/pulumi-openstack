@@ -30,6 +30,7 @@ class RouterArgs:
                  external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -71,6 +72,8 @@ class RouterArgs:
                exhausted floating IP pool, the next subnet ID will be tried. This argument is
                used only during the router creation and allows to set only one external fixed
                IP. Conflicts with an `external_fixed_ip` argument.
+        :param pulumi.Input[_builtins.str] flavor_id: The flavor ID to use for the router. Changing this
+               creates a new router.
         :param pulumi.Input[_builtins.str] name: A unique name for the router. Changing this
                updates the `name` of an existing router.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -102,6 +105,8 @@ class RouterArgs:
             pulumi.set(__self__, "external_qos_policy_id", external_qos_policy_id)
         if external_subnet_ids is not None:
             pulumi.set(__self__, "external_subnet_ids", external_subnet_ids)
+        if flavor_id is not None:
+            pulumi.set(__self__, "flavor_id", flavor_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if region is not None:
@@ -247,6 +252,19 @@ class RouterArgs:
         pulumi.set(self, "external_subnet_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="flavorId")
+    def flavor_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The flavor ID to use for the router. Changing this
+        creates a new router.
+        """
+        return pulumi.get(self, "flavor_id")
+
+    @flavor_id.setter
+    def flavor_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "flavor_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -338,6 +356,7 @@ class _RouterState:
                  external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -381,6 +400,8 @@ class _RouterState:
                exhausted floating IP pool, the next subnet ID will be tried. This argument is
                used only during the router creation and allows to set only one external fixed
                IP. Conflicts with an `external_fixed_ip` argument.
+        :param pulumi.Input[_builtins.str] flavor_id: The flavor ID to use for the router. Changing this
+               creates a new router.
         :param pulumi.Input[_builtins.str] name: A unique name for the router. Changing this
                updates the `name` of an existing router.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -414,6 +435,8 @@ class _RouterState:
             pulumi.set(__self__, "external_qos_policy_id", external_qos_policy_id)
         if external_subnet_ids is not None:
             pulumi.set(__self__, "external_subnet_ids", external_subnet_ids)
+        if flavor_id is not None:
+            pulumi.set(__self__, "flavor_id", flavor_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if region is not None:
@@ -572,6 +595,19 @@ class _RouterState:
         pulumi.set(self, "external_subnet_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="flavorId")
+    def flavor_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The flavor ID to use for the router. Changing this
+        creates a new router.
+        """
+        return pulumi.get(self, "flavor_id")
+
+    @flavor_id.setter
+    def flavor_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "flavor_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -665,6 +701,7 @@ class Router(pulumi.CustomResource):
                  external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -730,6 +767,8 @@ class Router(pulumi.CustomResource):
                exhausted floating IP pool, the next subnet ID will be tried. This argument is
                used only during the router creation and allows to set only one external fixed
                IP. Conflicts with an `external_fixed_ip` argument.
+        :param pulumi.Input[_builtins.str] flavor_id: The flavor ID to use for the router. Changing this
+               creates a new router.
         :param pulumi.Input[_builtins.str] name: A unique name for the router. Changing this
                updates the `name` of an existing router.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -797,6 +836,7 @@ class Router(pulumi.CustomResource):
                  external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -821,6 +861,7 @@ class Router(pulumi.CustomResource):
             __props__.__dict__["external_network_id"] = external_network_id
             __props__.__dict__["external_qos_policy_id"] = external_qos_policy_id
             __props__.__dict__["external_subnet_ids"] = external_subnet_ids
+            __props__.__dict__["flavor_id"] = flavor_id
             __props__.__dict__["name"] = name
             __props__.__dict__["region"] = region
             __props__.__dict__["tags"] = tags
@@ -848,6 +889,7 @@ class Router(pulumi.CustomResource):
             external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
             external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -895,6 +937,8 @@ class Router(pulumi.CustomResource):
                exhausted floating IP pool, the next subnet ID will be tried. This argument is
                used only during the router creation and allows to set only one external fixed
                IP. Conflicts with an `external_fixed_ip` argument.
+        :param pulumi.Input[_builtins.str] flavor_id: The flavor ID to use for the router. Changing this
+               creates a new router.
         :param pulumi.Input[_builtins.str] name: A unique name for the router. Changing this
                updates the `name` of an existing router.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -922,6 +966,7 @@ class Router(pulumi.CustomResource):
         __props__.__dict__["external_network_id"] = external_network_id
         __props__.__dict__["external_qos_policy_id"] = external_qos_policy_id
         __props__.__dict__["external_subnet_ids"] = external_subnet_ids
+        __props__.__dict__["flavor_id"] = flavor_id
         __props__.__dict__["name"] = name
         __props__.__dict__["region"] = region
         __props__.__dict__["tags"] = tags
@@ -943,6 +988,7 @@ class Router(pulumi.CustomResource):
             external_network_id: pulumi.Input[Optional[_builtins.str]] = None,
             external_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             external_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            flavor_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -960,6 +1006,7 @@ class Router(pulumi.CustomResource):
         __props__["externalNetworkId"] = external_network_id
         __props__["externalQosPolicyId"] = external_qos_policy_id
         __props__["externalSubnetIds"] = external_subnet_ids
+        __props__["flavorId"] = flavor_id
         __props__["name"] = name
         __props__["region"] = region
         __props__["tags"] = tags
@@ -1071,6 +1118,15 @@ class Router(pulumi.CustomResource):
         IP. Conflicts with an `external_fixed_ip` argument.
         """
         return pulumi.get(self, "external_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="flavorId")
+    def flavor_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The flavor ID to use for the router. Changing this
+        creates a new router.
+        """
+        return pulumi.get(self, "flavor_id")
 
     @_builtins.property
     @pulumi.getter

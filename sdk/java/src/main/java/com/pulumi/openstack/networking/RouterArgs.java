@@ -202,6 +202,23 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The flavor ID to use for the router. Changing this
+     * creates a new router.
+     * 
+     */
+    @Import(name="flavorId")
+    private @Nullable Output<String> flavorId;
+
+    /**
+     * @return The flavor ID to use for the router. Changing this
+     * creates a new router.
+     * 
+     */
+    public Optional<Output<String>> flavorId() {
+        return Optional.ofNullable(this.flavorId);
+    }
+
+    /**
      * A unique name for the router. Changing this
      * updates the `name` of an existing router.
      * 
@@ -315,6 +332,7 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
         this.externalNetworkId = $.externalNetworkId;
         this.externalQosPolicyId = $.externalQosPolicyId;
         this.externalSubnetIds = $.externalSubnetIds;
+        this.flavorId = $.flavorId;
         this.name = $.name;
         this.region = $.region;
         this.tags = $.tags;
@@ -614,6 +632,29 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder externalSubnetIds(String... externalSubnetIds) {
             return externalSubnetIds(List.of(externalSubnetIds));
+        }
+
+        /**
+         * @param flavorId The flavor ID to use for the router. Changing this
+         * creates a new router.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flavorId(@Nullable Output<String> flavorId) {
+            $.flavorId = flavorId;
+            return this;
+        }
+
+        /**
+         * @param flavorId The flavor ID to use for the router. Changing this
+         * creates a new router.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flavorId(String flavorId) {
+            return flavorId(Output.of(flavorId));
         }
 
         /**

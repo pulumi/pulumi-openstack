@@ -26,6 +26,7 @@ __all__ = [
     'RouterVendorOptions',
     'SubnetAllocationPool',
     'TrunkSubPort',
+    'GetBgpSpeakerV2AdvertisedRouteResult',
     'GetNetworkSegmentResult',
     'GetPortAllowedAddressPairResult',
     'GetPortBindingResult',
@@ -630,6 +631,25 @@ class TrunkSubPort(dict):
         The segmentation technology to use, e.g., "vlan".
         """
         return pulumi.get(self, "segmentation_type")
+
+
+@pulumi.output_type
+class GetBgpSpeakerV2AdvertisedRouteResult(dict):
+    def __init__(__self__, *,
+                 destination: _builtins.str,
+                 next_hop: _builtins.str):
+        pulumi.set(__self__, "destination", destination)
+        pulumi.set(__self__, "next_hop", next_hop)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> _builtins.str:
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="nextHop")
+    def next_hop(self) -> _builtins.str:
+        return pulumi.get(self, "next_hop")
 
 
 @pulumi.output_type

@@ -28,6 +28,7 @@ export function getRouter(args?: GetRouterArgs, opts?: pulumi.InvokeOptions): Pr
         "description": args.description,
         "distributed": args.distributed,
         "enableSnat": args.enableSnat,
+        "flavorId": args.flavorId,
         "name": args.name,
         "region": args.region,
         "routerId": args.routerId,
@@ -57,6 +58,10 @@ export interface GetRouterArgs {
      * The value that points out if the Source NAT is enabled on the router.
      */
     enableSnat?: boolean;
+    /**
+     * The flavor ID of the router.
+     */
+    flavorId?: string;
     /**
      * The name of the router.
      */
@@ -117,6 +122,10 @@ export interface GetRouterResult {
      */
     readonly externalQosPolicyId: string;
     /**
+     * The flavor ID of the router.
+     */
+    readonly flavorId: string;
+    /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
@@ -153,6 +162,7 @@ export function getRouterOutput(args?: GetRouterOutputArgs, opts?: pulumi.Invoke
         "description": args.description,
         "distributed": args.distributed,
         "enableSnat": args.enableSnat,
+        "flavorId": args.flavorId,
         "name": args.name,
         "region": args.region,
         "routerId": args.routerId,
@@ -182,6 +192,10 @@ export interface GetRouterOutputArgs {
      * The value that points out if the Source NAT is enabled on the router.
      */
     enableSnat?: pulumi.Input<boolean | undefined>;
+    /**
+     * The flavor ID of the router.
+     */
+    flavorId?: pulumi.Input<string | undefined>;
     /**
      * The name of the router.
      */

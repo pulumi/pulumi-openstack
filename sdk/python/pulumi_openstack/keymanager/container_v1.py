@@ -423,6 +423,8 @@ class ContainerV1(pulumi.CustomResource):
         $ pulumi import openstack:keymanager/containerV1:ContainerV1 container_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
         ```
 
+        [barbican-containers]: https://docs.openstack.org/barbican/latest/api/reference/containers.html
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -536,6 +538,8 @@ class ContainerV1(pulumi.CustomResource):
         ```sh
         $ pulumi import openstack:keymanager/containerV1:ContainerV1 container_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
         ```
+
+        [barbican-containers]: https://docs.openstack.org/barbican/latest/api/reference/containers.html
 
 
         :param str resource_name: The name of the resource.

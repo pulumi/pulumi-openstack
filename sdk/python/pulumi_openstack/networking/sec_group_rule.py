@@ -34,10 +34,10 @@ class SecGroupRuleArgs:
         """
         The set of arguments for constructing a SecGroupRule resource.
 
-        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are __ingress__
-               or __egress__. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are __IPv4__
-               or __IPv6__. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are **ingress**
+               or **egress**. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are **IPv4**
+               or **IPv6**. Changing this creates a new security group rule.
         :param pulumi.Input[_builtins.str] security_group_id: The security group id the rule should belong
                to, the value needs to be an Openstack ID of a security group in the same
                tenant. Changing this creates a new security group rule.
@@ -53,28 +53,28 @@ class SecGroupRuleArgs:
                if you want to specify a port range.
                * empty string or omitted (any protocol)
                * integer value between 0 and 255 (valid IP protocol number)
-               * __tcp__
-               * __udp__
-               * __icmp__
-               * __ah__
-               * __dccp__
-               * __egp__
-               * __esp__
-               * __gre__
-               * __igmp__
-               * __ipv6-encap__
-               * __ipv6-frag__
-               * __ipv6-icmp__
-               * __ipv6-nonxt__
-               * __ipv6-opts__
-               * __ipv6-route__
-               * __ospf__
-               * __pgm__
-               * __rsvp__
-               * __sctp__
-               * __udplite__
-               * __vrrp__
-               * __ipip__
+               * **tcp**
+               * **udp**
+               * **icmp**
+               * **ah**
+               * **dccp**
+               * **egp**
+               * **esp**
+               * **gre**
+               * **igmp**
+               * **ipv6-encap**
+               * **ipv6-frag**
+               * **ipv6-icmp**
+               * **ipv6-nonxt**
+               * **ipv6-opts**
+               * **ipv6-route**
+               * **ospf**
+               * **pgm**
+               * **rsvp**
+               * **sctp**
+               * **udplite**
+               * **vrrp**
+               * **ipip**
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to create a port. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -118,8 +118,8 @@ class SecGroupRuleArgs:
     @pulumi.getter
     def direction(self) -> pulumi.Input[_builtins.str]:
         """
-        The direction of the rule, valid values are __ingress__
-        or __egress__. Changing this creates a new security group rule.
+        The direction of the rule, valid values are **ingress**
+        or **egress**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "direction")
 
@@ -131,8 +131,8 @@ class SecGroupRuleArgs:
     @pulumi.getter
     def ethertype(self) -> pulumi.Input[_builtins.str]:
         """
-        The layer 3 protocol type, valid values are __IPv4__
-        or __IPv6__. Changing this creates a new security group rule.
+        The layer 3 protocol type, valid values are **IPv4**
+        or **IPv6**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "ethertype")
 
@@ -203,28 +203,28 @@ class SecGroupRuleArgs:
         if you want to specify a port range.
         * empty string or omitted (any protocol)
         * integer value between 0 and 255 (valid IP protocol number)
-        * __tcp__
-        * __udp__
-        * __icmp__
-        * __ah__
-        * __dccp__
-        * __egp__
-        * __esp__
-        * __gre__
-        * __igmp__
-        * __ipv6-encap__
-        * __ipv6-frag__
-        * __ipv6-icmp__
-        * __ipv6-nonxt__
-        * __ipv6-opts__
-        * __ipv6-route__
-        * __ospf__
-        * __pgm__
-        * __rsvp__
-        * __sctp__
-        * __udplite__
-        * __vrrp__
-        * __ipip__
+        * **tcp**
+        * **udp**
+        * **icmp**
+        * **ah**
+        * **dccp**
+        * **egp**
+        * **esp**
+        * **gre**
+        * **igmp**
+        * **ipv6-encap**
+        * **ipv6-frag**
+        * **ipv6-icmp**
+        * **ipv6-nonxt**
+        * **ipv6-opts**
+        * **ipv6-route**
+        * **ospf**
+        * **pgm**
+        * **rsvp**
+        * **sctp**
+        * **udplite**
+        * **vrrp**
+        * **ipip**
         """
         return pulumi.get(self, "protocol")
 
@@ -323,10 +323,10 @@ class _SecGroupRuleState:
         Input properties used for looking up and filtering SecGroupRule resources.
 
         :param pulumi.Input[_builtins.str] description: A description of the rule. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are __ingress__
-               or __egress__. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are __IPv4__
-               or __IPv6__. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are **ingress**
+               or **egress**. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are **IPv4**
+               or **IPv6**. Changing this creates a new security group rule.
         :param pulumi.Input[_builtins.int] port_range_max: The higher part of the allowed port range, valid
                integer value needs to be between 1 and 65535. Changing this creates a new
                security group rule.
@@ -338,28 +338,28 @@ class _SecGroupRuleState:
                if you want to specify a port range.
                * empty string or omitted (any protocol)
                * integer value between 0 and 255 (valid IP protocol number)
-               * __tcp__
-               * __udp__
-               * __icmp__
-               * __ah__
-               * __dccp__
-               * __egp__
-               * __esp__
-               * __gre__
-               * __igmp__
-               * __ipv6-encap__
-               * __ipv6-frag__
-               * __ipv6-icmp__
-               * __ipv6-nonxt__
-               * __ipv6-opts__
-               * __ipv6-route__
-               * __ospf__
-               * __pgm__
-               * __rsvp__
-               * __sctp__
-               * __udplite__
-               * __vrrp__
-               * __ipip__
+               * **tcp**
+               * **udp**
+               * **icmp**
+               * **ah**
+               * **dccp**
+               * **egp**
+               * **esp**
+               * **gre**
+               * **igmp**
+               * **ipv6-encap**
+               * **ipv6-frag**
+               * **ipv6-icmp**
+               * **ipv6-nonxt**
+               * **ipv6-opts**
+               * **ipv6-route**
+               * **ospf**
+               * **pgm**
+               * **rsvp**
+               * **sctp**
+               * **udplite**
+               * **vrrp**
+               * **ipip**
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to create a port. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -421,8 +421,8 @@ class _SecGroupRuleState:
     @pulumi.getter
     def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The direction of the rule, valid values are __ingress__
-        or __egress__. Changing this creates a new security group rule.
+        The direction of the rule, valid values are **ingress**
+        or **egress**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "direction")
 
@@ -434,8 +434,8 @@ class _SecGroupRuleState:
     @pulumi.getter
     def ethertype(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The layer 3 protocol type, valid values are __IPv4__
-        or __IPv6__. Changing this creates a new security group rule.
+        The layer 3 protocol type, valid values are **IPv4**
+        or **IPv6**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "ethertype")
 
@@ -480,28 +480,28 @@ class _SecGroupRuleState:
         if you want to specify a port range.
         * empty string or omitted (any protocol)
         * integer value between 0 and 255 (valid IP protocol number)
-        * __tcp__
-        * __udp__
-        * __icmp__
-        * __ah__
-        * __dccp__
-        * __egp__
-        * __esp__
-        * __gre__
-        * __igmp__
-        * __ipv6-encap__
-        * __ipv6-frag__
-        * __ipv6-icmp__
-        * __ipv6-nonxt__
-        * __ipv6-opts__
-        * __ipv6-route__
-        * __ospf__
-        * __pgm__
-        * __rsvp__
-        * __sctp__
-        * __udplite__
-        * __vrrp__
-        * __ipip__
+        * **tcp**
+        * **udp**
+        * **icmp**
+        * **ah**
+        * **dccp**
+        * **egp**
+        * **esp**
+        * **gre**
+        * **igmp**
+        * **ipv6-encap**
+        * **ipv6-frag**
+        * **ipv6-icmp**
+        * **ipv6-nonxt**
+        * **ipv6-opts**
+        * **ipv6-route**
+        * **ospf**
+        * **pgm**
+        * **rsvp**
+        * **sctp**
+        * **udplite**
+        * **vrrp**
+        * **ipip**
         """
         return pulumi.get(self, "protocol")
 
@@ -653,10 +653,10 @@ class SecGroupRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A description of the rule. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are __ingress__
-               or __egress__. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are __IPv4__
-               or __IPv6__. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are **ingress**
+               or **egress**. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are **IPv4**
+               or **IPv6**. Changing this creates a new security group rule.
         :param pulumi.Input[_builtins.int] port_range_max: The higher part of the allowed port range, valid
                integer value needs to be between 1 and 65535. Changing this creates a new
                security group rule.
@@ -668,28 +668,28 @@ class SecGroupRule(pulumi.CustomResource):
                if you want to specify a port range.
                * empty string or omitted (any protocol)
                * integer value between 0 and 255 (valid IP protocol number)
-               * __tcp__
-               * __udp__
-               * __icmp__
-               * __ah__
-               * __dccp__
-               * __egp__
-               * __esp__
-               * __gre__
-               * __igmp__
-               * __ipv6-encap__
-               * __ipv6-frag__
-               * __ipv6-icmp__
-               * __ipv6-nonxt__
-               * __ipv6-opts__
-               * __ipv6-route__
-               * __ospf__
-               * __pgm__
-               * __rsvp__
-               * __sctp__
-               * __udplite__
-               * __vrrp__
-               * __ipip__
+               * **tcp**
+               * **udp**
+               * **icmp**
+               * **ah**
+               * **dccp**
+               * **egp**
+               * **esp**
+               * **gre**
+               * **igmp**
+               * **ipv6-encap**
+               * **ipv6-frag**
+               * **ipv6-icmp**
+               * **ipv6-nonxt**
+               * **ipv6-opts**
+               * **ipv6-route**
+               * **ospf**
+               * **pgm**
+               * **rsvp**
+               * **sctp**
+               * **udplite**
+               * **vrrp**
+               * **ipip**
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to create a port. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -836,10 +836,10 @@ class SecGroupRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A description of the rule. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are __ingress__
-               or __egress__. Changing this creates a new security group rule.
-        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are __IPv4__
-               or __IPv6__. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] direction: The direction of the rule, valid values are **ingress**
+               or **egress**. Changing this creates a new security group rule.
+        :param pulumi.Input[_builtins.str] ethertype: The layer 3 protocol type, valid values are **IPv4**
+               or **IPv6**. Changing this creates a new security group rule.
         :param pulumi.Input[_builtins.int] port_range_max: The higher part of the allowed port range, valid
                integer value needs to be between 1 and 65535. Changing this creates a new
                security group rule.
@@ -851,28 +851,28 @@ class SecGroupRule(pulumi.CustomResource):
                if you want to specify a port range.
                * empty string or omitted (any protocol)
                * integer value between 0 and 255 (valid IP protocol number)
-               * __tcp__
-               * __udp__
-               * __icmp__
-               * __ah__
-               * __dccp__
-               * __egp__
-               * __esp__
-               * __gre__
-               * __igmp__
-               * __ipv6-encap__
-               * __ipv6-frag__
-               * __ipv6-icmp__
-               * __ipv6-nonxt__
-               * __ipv6-opts__
-               * __ipv6-route__
-               * __ospf__
-               * __pgm__
-               * __rsvp__
-               * __sctp__
-               * __udplite__
-               * __vrrp__
-               * __ipip__
+               * **tcp**
+               * **udp**
+               * **icmp**
+               * **ah**
+               * **dccp**
+               * **egp**
+               * **esp**
+               * **gre**
+               * **igmp**
+               * **ipv6-encap**
+               * **ipv6-frag**
+               * **ipv6-icmp**
+               * **ipv6-nonxt**
+               * **ipv6-opts**
+               * **ipv6-route**
+               * **ospf**
+               * **pgm**
+               * **rsvp**
+               * **sctp**
+               * **udplite**
+               * **vrrp**
+               * **ipip**
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to create a port. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -953,8 +953,8 @@ class SecGroupRule(pulumi.CustomResource):
     @pulumi.getter
     def direction(self) -> pulumi.Output[_builtins.str]:
         """
-        The direction of the rule, valid values are __ingress__
-        or __egress__. Changing this creates a new security group rule.
+        The direction of the rule, valid values are **ingress**
+        or **egress**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "direction")
 
@@ -962,8 +962,8 @@ class SecGroupRule(pulumi.CustomResource):
     @pulumi.getter
     def ethertype(self) -> pulumi.Output[_builtins.str]:
         """
-        The layer 3 protocol type, valid values are __IPv4__
-        or __IPv6__. Changing this creates a new security group rule.
+        The layer 3 protocol type, valid values are **IPv4**
+        or **IPv6**. Changing this creates a new security group rule.
         """
         return pulumi.get(self, "ethertype")
 
@@ -996,28 +996,28 @@ class SecGroupRule(pulumi.CustomResource):
         if you want to specify a port range.
         * empty string or omitted (any protocol)
         * integer value between 0 and 255 (valid IP protocol number)
-        * __tcp__
-        * __udp__
-        * __icmp__
-        * __ah__
-        * __dccp__
-        * __egp__
-        * __esp__
-        * __gre__
-        * __igmp__
-        * __ipv6-encap__
-        * __ipv6-frag__
-        * __ipv6-icmp__
-        * __ipv6-nonxt__
-        * __ipv6-opts__
-        * __ipv6-route__
-        * __ospf__
-        * __pgm__
-        * __rsvp__
-        * __sctp__
-        * __udplite__
-        * __vrrp__
-        * __ipip__
+        * **tcp**
+        * **udp**
+        * **icmp**
+        * **ah**
+        * **dccp**
+        * **egp**
+        * **esp**
+        * **gre**
+        * **igmp**
+        * **ipv6-encap**
+        * **ipv6-frag**
+        * **ipv6-icmp**
+        * **ipv6-nonxt**
+        * **ipv6-opts**
+        * **ipv6-route**
+        * **ospf**
+        * **pgm**
+        * **rsvp**
+        * **sctp**
+        * **udplite**
+        * **vrrp**
+        * **ipip**
         """
         return pulumi.get(self, "protocol")
 

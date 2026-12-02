@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  * it&#39;s recommended to store it in a base64 encoding. Plain text payload can also
  * work, but further addind or removing of the leading or trailing whitespaces
  * won&#39;t be detected as a state change, e.g. changing plain text payload from
- * ` password  ` to `password` won&#39;t recreate the secret.
+ * `password` to `password` won&#39;t recreate the secret.
  * 
  * <pre>
  * {@code

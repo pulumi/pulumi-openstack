@@ -80,7 +80,7 @@ type SiteConnection struct {
 	IpsecpolicyId pulumi.StringOutput `pulumi:"ipsecpolicyId"`
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peerEpGroupId parameter unless
-	// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+	// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupId pulumi.StringPtrOutput `pulumi:"localEpGroupId"`
 	// An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -185,7 +185,7 @@ type siteConnectionState struct {
 	IpsecpolicyId *string `pulumi:"ipsecpolicyId"`
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peerEpGroupId parameter unless
-	// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+	// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupId *string `pulumi:"localEpGroupId"`
 	// An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -243,7 +243,7 @@ type SiteConnectionState struct {
 	IpsecpolicyId pulumi.StringPtrInput
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peerEpGroupId parameter unless
-	// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+	// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupId pulumi.StringPtrInput
 	// An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -311,7 +311,7 @@ type siteConnectionArgs struct {
 	IpsecpolicyId string `pulumi:"ipsecpolicyId"`
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peerEpGroupId parameter unless
-	// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+	// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupId *string `pulumi:"localEpGroupId"`
 	// An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -370,7 +370,7 @@ type SiteConnectionArgs struct {
 	IpsecpolicyId pulumi.StringInput
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peerEpGroupId parameter unless
-	// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+	// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupId pulumi.StringPtrInput
 	// An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -532,7 +532,7 @@ func (o SiteConnectionOutput) IpsecpolicyId() pulumi.StringOutput {
 
 // The ID for the endpoint group that contains private subnets for the local side of the connection.
 // You must specify this parameter with the peerEpGroupId parameter unless
-// in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+// in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
 // Changing this updates the existing connection.
 func (o SiteConnectionOutput) LocalEpGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SiteConnection) pulumi.StringPtrOutput { return v.LocalEpGroupId }).(pulumi.StringPtrOutput)

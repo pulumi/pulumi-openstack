@@ -149,7 +149,7 @@ class _ExportableConfig(types.ModuleType):
     @_builtins.property
     def max_retries(self) -> Optional[int]:
         """
-        How many times HTTP connection should be retried until giving up.
+        How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
         """
         return __config__.get_int('maxRetries')
 

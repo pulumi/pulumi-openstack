@@ -61,7 +61,7 @@ import (
 // it's recommended to store it in a base64 encoding. Plain text payload can also
 // work, but further addind or removing of the leading or trailing whitespaces
 // won't be detected as a state change, e.g. changing plain text payload from
-// ` password  ` to `password` won't recreate the secret.
+// `password` to `password` won't recreate the secret.
 //
 // ```go
 // package main
