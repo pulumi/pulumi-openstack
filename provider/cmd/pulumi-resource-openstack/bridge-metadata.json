@@ -638,6 +638,9 @@
                     "advertised_routes": {
                         "maxItemsOne": false
                     },
+                    "dragents": {
+                        "maxItemsOne": false
+                    },
                     "networks": {
                         "maxItemsOne": false
                     },
@@ -948,6 +951,14 @@
                     }
                 }
             },
+            "openstack_sharedfilesystem_sharetype_access_v2": {
+                "current": "openstack:sharedfilesystem/sharetypeAccessV2:SharetypeAccessV2",
+                "majorVersion": 5
+            },
+            "openstack_sharedfilesystem_sharetype_v2": {
+                "current": "openstack:sharedfilesystem/sharetypeV2:SharetypeV2",
+                "majorVersion": 5
+            },
             "openstack_taas_tap_mirror_v2": {
                 "current": "openstack:index/taasTapMirrorV2:TaasTapMirrorV2",
                 "majorVersion": 5,
@@ -999,6 +1010,10 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "openstack_workflow_cron_trigger_v2": {
+                "current": "openstack:workflow/cronTriggerV2:CronTriggerV2",
+                "majorVersion": 5
             }
         },
         "datasources": {
@@ -1017,6 +1032,10 @@
             },
             "openstack_blockstorage_snapshot_v3": {
                 "current": "openstack:blockstorage/getSnapshotV3:getSnapshotV3",
+                "majorVersion": 5
+            },
+            "openstack_blockstorage_volume_type_v3": {
+                "current": "openstack:blockstorage/getVolumeTypeV3:getVolumeTypeV3",
                 "majorVersion": 5
             },
             "openstack_blockstorage_volume_v3": {
@@ -1375,6 +1394,27 @@
                     }
                 }
             },
+            "openstack_lb_member_v2": {
+                "current": "openstack:loadbalancer/getMemberV2:getMemberV2",
+                "majorVersion": 5,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openstack_lb_monitor_v2": {
+                "current": "openstack:loadbalancer/getMonitorV2:getMonitorV2",
+                "majorVersion": 5,
+                "fields": {
+                    "pools": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "openstack_lb_pool_v2": {
                 "current": "openstack:loadbalancer/getPoolV2:getPoolV2",
                 "majorVersion": 5,
@@ -1416,6 +1456,32 @@
             "openstack_networking_addressscope_v2": {
                 "current": "openstack:networking/getAddressScope:getAddressScope",
                 "majorVersion": 5
+            },
+            "openstack_networking_agent_v2": {
+                "current": "openstack:networking/getAgentV2:getAgentV2",
+                "majorVersion": 5
+            },
+            "openstack_networking_bgp_peer_v2": {
+                "current": "openstack:networking/getBgpPeerV2:getBgpPeerV2",
+                "majorVersion": 5
+            },
+            "openstack_networking_bgp_speaker_v2": {
+                "current": "openstack:networking/getBgpSpeakerV2:getBgpSpeakerV2",
+                "majorVersion": 5,
+                "fields": {
+                    "advertised_routes": {
+                        "maxItemsOne": false
+                    },
+                    "dragents": {
+                        "maxItemsOne": false
+                    },
+                    "networks": {
+                        "maxItemsOne": false
+                    },
+                    "peers": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "openstack_networking_floatingip_v2": {
                 "current": "openstack:networking/getFloatingIp:getFloatingIp",
@@ -1660,9 +1726,18 @@
                 "current": "openstack:sharedfilesystem/getSnapshot:getSnapshot",
                 "majorVersion": 5
             },
+            "openstack_workflow_cron_trigger_v2": {
+                "current": "openstack:workflow/getCronTriggerV2:getCronTriggerV2",
+                "majorVersion": 5
+            },
             "openstack_workflow_workflow_v2": {
-                "current": "openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2",
+                "current": "openstack:workflow/getWorkflowV2:getWorkflowV2",
                 "past": [
+                    {
+                        "name": "openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2",
+                        "inCodegen": true,
+                        "majorVersion": 5
+                    },
                     {
                         "name": "openstack:index/workflowWorkflowV2:WorkflowWorkflowV2",
                         "inCodegen": true,
@@ -1729,6 +1804,7 @@
             },
             "openstack_workflow_workflow_v2": {
                 "renames": [
+                    "openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2",
                     "openstack:index/workflowWorkflowV2:WorkflowWorkflowV2"
                 ]
             }
