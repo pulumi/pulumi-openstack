@@ -13,8 +13,8 @@ namespace Pulumi.OpenStack.SharedFileSystem
     /// Use this resource to configure a security service.
     /// 
     /// &gt; **Note:** All arguments including the security service password will be
-    /// stored in the raw state as plain-text. [Read more about sensitive data in
-    /// state](https://www.terraform.io/docs/state/sensitive-data.html).
+    /// stored in the raw state as plain-text. Read more about sensitive data in
+    /// state.
     /// 
     /// A security service stores configuration information for clients for
     /// authentication and authorization (AuthN/AuthZ). For example, a share server

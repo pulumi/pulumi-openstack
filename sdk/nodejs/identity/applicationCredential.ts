@@ -181,6 +181,18 @@ export class ApplicationCredential extends pulumi.CustomResource {
      */
     declare public readonly secret: pulumi.Output<string>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     */
+    declare public readonly secretWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     */
+    declare public readonly secretWoVersion: pulumi.Output<number | undefined>;
+    /**
      * A flag indicating whether the application
      * credential may be used for creation or destruction of other application
      * credentials or trusts. Changing this creates a new application credential.
@@ -208,6 +220,8 @@ export class ApplicationCredential extends pulumi.CustomResource {
             resourceInputs["region"] = state?.region;
             resourceInputs["roles"] = state?.roles;
             resourceInputs["secret"] = state?.secret;
+            resourceInputs["secretWo"] = state?.secretWo;
+            resourceInputs["secretWoVersion"] = state?.secretWoVersion;
             resourceInputs["unrestricted"] = state?.unrestricted;
         } else {
             const args = argsOrState as ApplicationCredentialArgs | undefined;
@@ -218,11 +232,13 @@ export class ApplicationCredential extends pulumi.CustomResource {
             resourceInputs["region"] = args?.region;
             resourceInputs["roles"] = args?.roles;
             resourceInputs["secret"] = args?.secret ? pulumi.secret(args.secret) : undefined;
+            resourceInputs["secretWo"] = args?.secretWo ? pulumi.secret(args.secretWo) : undefined;
+            resourceInputs["secretWoVersion"] = args?.secretWoVersion;
             resourceInputs["unrestricted"] = args?.unrestricted;
             resourceInputs["projectId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["secret"] };
+        const secretOpts = { additionalSecretOutputs: ["secret", "secretWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ApplicationCredential.__pulumiType, name, resourceInputs, opts);
     }
@@ -282,6 +298,18 @@ export interface ApplicationCredentialState {
      */
     secret?: pulumi.Input<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     */
+    secretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     */
+    secretWoVersion?: pulumi.Input<number | undefined>;
+    /**
      * A flag indicating whether the application
      * credential may be used for creation or destruction of other application
      * credentials or trusts. Changing this creates a new application credential.
@@ -336,6 +364,18 @@ export interface ApplicationCredentialArgs {
      * credential.
      */
     secret?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     */
+    secretWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     */
+    secretWoVersion?: pulumi.Input<number | undefined>;
     /**
      * A flag indicating whether the application
      * credential may be used for creation or destruction of other application

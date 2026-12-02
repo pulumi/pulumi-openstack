@@ -19,58 +19,62 @@ __all__ = ['PortForwardingV2Args', 'PortForwardingV2']
 @pulumi.input_type
 class PortForwardingV2Args:
     def __init__(__self__, *,
-                 external_port: pulumi.Input[_builtins.int],
                  floatingip_id: pulumi.Input[_builtins.str],
                  internal_ip_address: pulumi.Input[_builtins.str],
-                 internal_port: pulumi.Input[_builtins.int],
                  internal_port_id: pulumi.Input[_builtins.str],
                  protocol: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
+                 internal_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PortForwardingV2 resource.
 
-        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Changing this
-               updates the `external_port` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] floatingip_id: The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
         :param pulumi.Input[_builtins.str] internal_ip_address: The fixed IPv4 address of the Neutron port associated with the port forwarding.
                Changing this updates the `internal_ip_address` of an existing port forwarding.
-        :param pulumi.Input[_builtins.int] internal_port: The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-               port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] internal_port_id: The ID of the Neutron port associated with the port forwarding. Changing
                this updates the `internal_port_id` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] protocol: The IP protocol used in the port forwarding. Changing this updates the `protocol`
                of an existing port forwarding.
         :param pulumi.Input[_builtins.str] description: A text describing the port forwarding. Changing this
                updates the `description` of an existing port forwarding.
+        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+               `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+               existing port forwarding.
+        :param pulumi.Input[_builtins.str] external_port_range: The TCP/UDP/other protocol port range of the port forwarding, as
+               `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+               the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+               existing port forwarding.
+        :param pulumi.Input[_builtins.int] internal_port: The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
+               port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+               `internal_port` of an existing port forwarding.
+        :param pulumi.Input[_builtins.str] internal_port_range: The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+               associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+               set. Changing this updates the `internal_port_range` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to create a port forwarding. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
                port forwarding.
         """
-        pulumi.set(__self__, "external_port", external_port)
         pulumi.set(__self__, "floatingip_id", floatingip_id)
         pulumi.set(__self__, "internal_ip_address", internal_ip_address)
-        pulumi.set(__self__, "internal_port", internal_port)
         pulumi.set(__self__, "internal_port_id", internal_port_id)
         pulumi.set(__self__, "protocol", protocol)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if external_port is not None:
+            pulumi.set(__self__, "external_port", external_port)
+        if external_port_range is not None:
+            pulumi.set(__self__, "external_port_range", external_port_range)
+        if internal_port is not None:
+            pulumi.set(__self__, "internal_port", internal_port)
+        if internal_port_range is not None:
+            pulumi.set(__self__, "internal_port_range", internal_port_range)
         if region is not None:
             pulumi.set(__self__, "region", region)
-
-    @_builtins.property
-    @pulumi.getter(name="externalPort")
-    def external_port(self) -> pulumi.Input[_builtins.int]:
-        """
-        The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        updates the `external_port` of an existing port forwarding.
-        """
-        return pulumi.get(self, "external_port")
-
-    @external_port.setter
-    def external_port(self, value: pulumi.Input[_builtins.int]):
-        pulumi.set(self, "external_port", value)
 
     @_builtins.property
     @pulumi.getter(name="floatingipId")
@@ -96,19 +100,6 @@ class PortForwardingV2Args:
     @internal_ip_address.setter
     def internal_ip_address(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "internal_ip_address", value)
-
-    @_builtins.property
-    @pulumi.getter(name="internalPort")
-    def internal_port(self) -> pulumi.Input[_builtins.int]:
-        """
-        The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
-        """
-        return pulumi.get(self, "internal_port")
-
-    @internal_port.setter
-    def internal_port(self, value: pulumi.Input[_builtins.int]):
-        pulumi.set(self, "internal_port", value)
 
     @_builtins.property
     @pulumi.getter(name="internalPortId")
@@ -150,6 +141,63 @@ class PortForwardingV2Args:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="externalPort")
+    def external_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+        existing port forwarding.
+        """
+        return pulumi.get(self, "external_port")
+
+    @external_port.setter
+    def external_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "external_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalPortRange")
+    def external_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The TCP/UDP/other protocol port range of the port forwarding, as
+        `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+        the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+        existing port forwarding.
+        """
+        return pulumi.get(self, "external_port_range")
+
+    @external_port_range.setter
+    def external_port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_port_range", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internalPort")
+    def internal_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
+        port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+        `internal_port` of an existing port forwarding.
+        """
+        return pulumi.get(self, "internal_port")
+
+    @internal_port.setter
+    def internal_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "internal_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internalPortRange")
+    def internal_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+        set. Changing this updates the `internal_port_range` of an existing port forwarding.
+        """
+        return pulumi.get(self, "internal_port_range")
+
+    @internal_port_range.setter
+    def internal_port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internal_port_range", value)
+
+    @_builtins.property
     @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -170,10 +218,12 @@ class _PortForwardingV2State:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  floatingip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_port: pulumi.Input[Optional[_builtins.int]] = None,
                  internal_port_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -181,15 +231,24 @@ class _PortForwardingV2State:
 
         :param pulumi.Input[_builtins.str] description: A text describing the port forwarding. Changing this
                updates the `description` of an existing port forwarding.
-        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Changing this
-               updates the `external_port` of an existing port forwarding.
+        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+               `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+               existing port forwarding.
+        :param pulumi.Input[_builtins.str] external_port_range: The TCP/UDP/other protocol port range of the port forwarding, as
+               `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+               the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+               existing port forwarding.
         :param pulumi.Input[_builtins.str] floatingip_id: The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
         :param pulumi.Input[_builtins.str] internal_ip_address: The fixed IPv4 address of the Neutron port associated with the port forwarding.
                Changing this updates the `internal_ip_address` of an existing port forwarding.
         :param pulumi.Input[_builtins.int] internal_port: The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-               port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
+               port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+               `internal_port` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] internal_port_id: The ID of the Neutron port associated with the port forwarding. Changing
                this updates the `internal_port_id` of an existing port forwarding.
+        :param pulumi.Input[_builtins.str] internal_port_range: The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+               associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+               set. Changing this updates the `internal_port_range` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] protocol: The IP protocol used in the port forwarding. Changing this updates the `protocol`
                of an existing port forwarding.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -201,6 +260,8 @@ class _PortForwardingV2State:
             pulumi.set(__self__, "description", description)
         if external_port is not None:
             pulumi.set(__self__, "external_port", external_port)
+        if external_port_range is not None:
+            pulumi.set(__self__, "external_port_range", external_port_range)
         if floatingip_id is not None:
             pulumi.set(__self__, "floatingip_id", floatingip_id)
         if internal_ip_address is not None:
@@ -209,6 +270,8 @@ class _PortForwardingV2State:
             pulumi.set(__self__, "internal_port", internal_port)
         if internal_port_id is not None:
             pulumi.set(__self__, "internal_port_id", internal_port_id)
+        if internal_port_range is not None:
+            pulumi.set(__self__, "internal_port_range", internal_port_range)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
         if region is not None:
@@ -231,14 +294,30 @@ class _PortForwardingV2State:
     @pulumi.getter(name="externalPort")
     def external_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        updates the `external_port` of an existing port forwarding.
+        The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+        existing port forwarding.
         """
         return pulumi.get(self, "external_port")
 
     @external_port.setter
     def external_port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "external_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalPortRange")
+    def external_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The TCP/UDP/other protocol port range of the port forwarding, as
+        `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+        the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+        existing port forwarding.
+        """
+        return pulumi.get(self, "external_port_range")
+
+    @external_port_range.setter
+    def external_port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_port_range", value)
 
     @_builtins.property
     @pulumi.getter(name="floatingipId")
@@ -270,7 +349,8 @@ class _PortForwardingV2State:
     def internal_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
+        port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+        `internal_port` of an existing port forwarding.
         """
         return pulumi.get(self, "internal_port")
 
@@ -290,6 +370,20 @@ class _PortForwardingV2State:
     @internal_port_id.setter
     def internal_port_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "internal_port_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internalPortRange")
+    def internal_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+        set. Changing this updates the `internal_port_range` of an existing port forwarding.
+        """
+        return pulumi.get(self, "internal_port_range")
+
+    @internal_port_range.setter
+    def internal_port_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internal_port_range", value)
 
     @_builtins.property
     @pulumi.getter
@@ -328,10 +422,12 @@ class PortForwardingV2(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  floatingip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_port: pulumi.Input[Optional[_builtins.int]] = None,
                  internal_port_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -354,20 +450,43 @@ class PortForwardingV2(pulumi.CustomResource):
             protocol="tcp")
         ```
 
+        ### Portforwarding with port ranges
+
+        ```python
+        import pulumi
+        import pulumi_openstack as openstack
+
+        pf1 = openstack.networking.PortForwardingV2("pf_1",
+            floatingip_id="7a52eb59-7d47-415d-a884-046666a6fbae",
+            external_port_range="7233:7240",
+            internal_port_range="25:32",
+            internal_port_id="b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
+            protocol="tcp")
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A text describing the port forwarding. Changing this
                updates the `description` of an existing port forwarding.
-        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Changing this
-               updates the `external_port` of an existing port forwarding.
+        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+               `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+               existing port forwarding.
+        :param pulumi.Input[_builtins.str] external_port_range: The TCP/UDP/other protocol port range of the port forwarding, as
+               `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+               the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+               existing port forwarding.
         :param pulumi.Input[_builtins.str] floatingip_id: The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
         :param pulumi.Input[_builtins.str] internal_ip_address: The fixed IPv4 address of the Neutron port associated with the port forwarding.
                Changing this updates the `internal_ip_address` of an existing port forwarding.
         :param pulumi.Input[_builtins.int] internal_port: The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-               port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
+               port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+               `internal_port` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] internal_port_id: The ID of the Neutron port associated with the port forwarding. Changing
                this updates the `internal_port_id` of an existing port forwarding.
+        :param pulumi.Input[_builtins.str] internal_port_range: The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+               associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+               set. Changing this updates the `internal_port_range` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] protocol: The IP protocol used in the port forwarding. Changing this updates the `protocol`
                of an existing port forwarding.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -400,6 +519,20 @@ class PortForwardingV2(pulumi.CustomResource):
             protocol="tcp")
         ```
 
+        ### Portforwarding with port ranges
+
+        ```python
+        import pulumi
+        import pulumi_openstack as openstack
+
+        pf1 = openstack.networking.PortForwardingV2("pf_1",
+            floatingip_id="7a52eb59-7d47-415d-a884-046666a6fbae",
+            external_port_range="7233:7240",
+            internal_port_range="25:32",
+            internal_port_id="b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
+            protocol="tcp")
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PortForwardingV2Args args: The arguments to use to populate this resource's properties.
@@ -418,10 +551,12 @@ class PortForwardingV2(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  external_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  floatingip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  internal_port: pulumi.Input[Optional[_builtins.int]] = None,
                  internal_port_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -434,21 +569,19 @@ class PortForwardingV2(pulumi.CustomResource):
             __props__ = PortForwardingV2Args.__new__(PortForwardingV2Args)
 
             __props__.__dict__["description"] = description
-            if external_port is None and not opts.urn:
-                raise TypeError("Missing required property 'external_port'")
             __props__.__dict__["external_port"] = external_port
+            __props__.__dict__["external_port_range"] = external_port_range
             if floatingip_id is None and not opts.urn:
                 raise TypeError("Missing required property 'floatingip_id'")
             __props__.__dict__["floatingip_id"] = floatingip_id
             if internal_ip_address is None and not opts.urn:
                 raise TypeError("Missing required property 'internal_ip_address'")
             __props__.__dict__["internal_ip_address"] = internal_ip_address
-            if internal_port is None and not opts.urn:
-                raise TypeError("Missing required property 'internal_port'")
             __props__.__dict__["internal_port"] = internal_port
             if internal_port_id is None and not opts.urn:
                 raise TypeError("Missing required property 'internal_port_id'")
             __props__.__dict__["internal_port_id"] = internal_port_id
+            __props__.__dict__["internal_port_range"] = internal_port_range
             if protocol is None and not opts.urn:
                 raise TypeError("Missing required property 'protocol'")
             __props__.__dict__["protocol"] = protocol
@@ -465,10 +598,12 @@ class PortForwardingV2(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             external_port: pulumi.Input[Optional[_builtins.int]] = None,
+            external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
             floatingip_id: pulumi.Input[Optional[_builtins.str]] = None,
             internal_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             internal_port: pulumi.Input[Optional[_builtins.int]] = None,
             internal_port_id: pulumi.Input[Optional[_builtins.str]] = None,
+            internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
             protocol: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None) -> 'PortForwardingV2':
         """
@@ -480,15 +615,24 @@ class PortForwardingV2(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: A text describing the port forwarding. Changing this
                updates the `description` of an existing port forwarding.
-        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Changing this
-               updates the `external_port` of an existing port forwarding.
+        :param pulumi.Input[_builtins.int] external_port: The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+               `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+               existing port forwarding.
+        :param pulumi.Input[_builtins.str] external_port_range: The TCP/UDP/other protocol port range of the port forwarding, as
+               `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+               the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+               existing port forwarding.
         :param pulumi.Input[_builtins.str] floatingip_id: The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
         :param pulumi.Input[_builtins.str] internal_ip_address: The fixed IPv4 address of the Neutron port associated with the port forwarding.
                Changing this updates the `internal_ip_address` of an existing port forwarding.
         :param pulumi.Input[_builtins.int] internal_port: The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-               port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
+               port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+               `internal_port` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] internal_port_id: The ID of the Neutron port associated with the port forwarding. Changing
                this updates the `internal_port_id` of an existing port forwarding.
+        :param pulumi.Input[_builtins.str] internal_port_range: The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+               associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+               set. Changing this updates the `internal_port_range` of an existing port forwarding.
         :param pulumi.Input[_builtins.str] protocol: The IP protocol used in the port forwarding. Changing this updates the `protocol`
                of an existing port forwarding.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
@@ -502,10 +646,12 @@ class PortForwardingV2(pulumi.CustomResource):
 
         __props__.__dict__["description"] = description
         __props__.__dict__["external_port"] = external_port
+        __props__.__dict__["external_port_range"] = external_port_range
         __props__.__dict__["floatingip_id"] = floatingip_id
         __props__.__dict__["internal_ip_address"] = internal_ip_address
         __props__.__dict__["internal_port"] = internal_port
         __props__.__dict__["internal_port_id"] = internal_port_id
+        __props__.__dict__["internal_port_range"] = internal_port_range
         __props__.__dict__["protocol"] = protocol
         __props__.__dict__["region"] = region
         return PortForwardingV2(resource_name, opts=opts, __props__=__props__)
@@ -515,19 +661,23 @@ class PortForwardingV2(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             external_port: pulumi.Input[Optional[_builtins.int]] = None,
+            external_port_range: pulumi.Input[Optional[_builtins.str]] = None,
             floatingip_id: pulumi.Input[Optional[_builtins.str]] = None,
             internal_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
             internal_port: pulumi.Input[Optional[_builtins.int]] = None,
             internal_port_id: pulumi.Input[Optional[_builtins.str]] = None,
+            internal_port_range: pulumi.Input[Optional[_builtins.str]] = None,
             protocol: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
         __props__["externalPort"] = external_port
+        __props__["externalPortRange"] = external_port_range
         __props__["floatingipId"] = floatingip_id
         __props__["internalIpAddress"] = internal_ip_address
         __props__["internalPort"] = internal_port
         __props__["internalPortId"] = internal_port_id
+        __props__["internalPortRange"] = internal_port_range
         __props__["protocol"] = protocol
         __props__["region"] = region
         return pulumi.runtime.exists_resource(None, 'openstack:networking/portForwardingV2:PortForwardingV2', id, __props__, opts or pulumi.ResourceOptions())
@@ -545,10 +695,22 @@ class PortForwardingV2(pulumi.CustomResource):
     @pulumi.getter(name="externalPort")
     def external_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The TCP/UDP/other protocol port number of the port forwarding. Changing this
-        updates the `external_port` of an existing port forwarding.
+        The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+        `external_port_range`; exactly one of them must be set. Changing this updates the `external_port` of an
+        existing port forwarding.
         """
         return pulumi.get(self, "external_port")
+
+    @_builtins.property
+    @pulumi.getter(name="externalPortRange")
+    def external_port_range(self) -> pulumi.Output[_builtins.str]:
+        """
+        The TCP/UDP/other protocol port range of the port forwarding, as
+        `"min:max"`. Conflicts with `external_port`; exactly one of them must be set. A range must either be as long as
+        the internal range, or map to a single `internal_port`. Changing this updates the `external_port_range` of an
+        existing port forwarding.
+        """
+        return pulumi.get(self, "external_port_range")
 
     @_builtins.property
     @pulumi.getter(name="floatingipId")
@@ -572,7 +734,8 @@ class PortForwardingV2(pulumi.CustomResource):
     def internal_port(self) -> pulumi.Output[_builtins.int]:
         """
         The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-        port forwarding. Changing this updates the `internal_port` of an existing port forwarding.
+        port forwarding. Conflicts with `internal_port_range`; exactly one of them must be set. Changing this updates the
+        `internal_port` of an existing port forwarding.
         """
         return pulumi.get(self, "internal_port")
 
@@ -584,6 +747,16 @@ class PortForwardingV2(pulumi.CustomResource):
         this updates the `internal_port_id` of an existing port forwarding.
         """
         return pulumi.get(self, "internal_port_id")
+
+    @_builtins.property
+    @pulumi.getter(name="internalPortRange")
+    def internal_port_range(self) -> pulumi.Output[_builtins.str]:
+        """
+        The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+        associated to the port forwarding, as `"min:max"`. Conflicts with `internal_port`; exactly one of them must be
+        set. Changing this updates the `internal_port_range` of an existing port forwarding.
+        """
+        return pulumi.get(self, "internal_port_range")
 
     @_builtins.property
     @pulumi.getter

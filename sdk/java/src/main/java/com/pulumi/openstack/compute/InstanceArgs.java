@@ -110,16 +110,38 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to use the configDrive feature to
-     * configure the instance. Changing this creates a new server.
+     * Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+     * to the instance. A config drive is a small read-only disk that Nova attaches
+     * at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+     * fetches metadata from the network metadata service at `169.254.169.254`.
+     * Changing this creates a new server.
+     * 
+     * Common cases:
+     * 
+     * * The instance is attached to a subnet created with `enableDhcp = false`.
+     * * The tenant network is isolated and has no router or metadata agent
+     *   reaching it.
+     * * The deployment uses an OpenStack downstream distribution or networking driver that
+     *   does not expose the metadata service on certain network types.
      * 
      */
     @Import(name="configDrive")
     private @Nullable Output<Boolean> configDrive;
 
     /**
-     * @return Whether to use the configDrive feature to
-     * configure the instance. Changing this creates a new server.
+     * @return Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+     * to the instance. A config drive is a small read-only disk that Nova attaches
+     * at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+     * fetches metadata from the network metadata service at `169.254.169.254`.
+     * Changing this creates a new server.
+     * 
+     * Common cases:
+     * 
+     * * The instance is attached to a subnet created with `enableDhcp = false`.
+     * * The tenant network is isolated and has no router or metadata agent
+     *   reaching it.
+     * * The deployment uses an OpenStack downstream distribution or networking driver that
+     *   does not expose the metadata service on certain network types.
      * 
      */
     public Optional<Output<Boolean>> configDrive() {
@@ -682,8 +704,19 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configDrive Whether to use the configDrive feature to
-         * configure the instance. Changing this creates a new server.
+         * @param configDrive Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+         * to the instance. A config drive is a small read-only disk that Nova attaches
+         * at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+         * fetches metadata from the network metadata service at `169.254.169.254`.
+         * Changing this creates a new server.
+         * 
+         * Common cases:
+         * 
+         * * The instance is attached to a subnet created with `enableDhcp = false`.
+         * * The tenant network is isolated and has no router or metadata agent
+         *   reaching it.
+         * * The deployment uses an OpenStack downstream distribution or networking driver that
+         *   does not expose the metadata service on certain network types.
          * 
          * @return builder
          * 
@@ -694,8 +727,19 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configDrive Whether to use the configDrive feature to
-         * configure the instance. Changing this creates a new server.
+         * @param configDrive Whether to attach a [config drive](https://docs.openstack.org/nova/latest/user/config-drive.html)
+         * to the instance. A config drive is a small read-only disk that Nova attaches
+         * at boot to deliver instance metadata. Defaults to `false`, in which case the guest
+         * fetches metadata from the network metadata service at `169.254.169.254`.
+         * Changing this creates a new server.
+         * 
+         * Common cases:
+         * 
+         * * The instance is attached to a subnet created with `enableDhcp = false`.
+         * * The tenant network is isolated and has no router or metadata agent
+         *   reaching it.
+         * * The deployment uses an OpenStack downstream distribution or networking driver that
+         *   does not expose the metadata service on certain network types.
          * 
          * @return builder
          * 

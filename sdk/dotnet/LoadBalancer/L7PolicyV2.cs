@@ -123,7 +123,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         public Output<int> Position { get; private set; } = null!;
 
         /// <summary>
-        /// Integer. Requests matching this policy will be\
+        /// Integer. Requests matching this policy will be
         /// redirected to the specified URL or Prefix URL with the HTTP response code.
         /// Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
         /// 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9
@@ -256,7 +256,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         public Input<int>? Position { get; set; }
 
         /// <summary>
-        /// Integer. Requests matching this policy will be\
+        /// Integer. Requests matching this policy will be
         /// redirected to the specified URL or Prefix URL with the HTTP response code.
         /// Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
         /// 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9
@@ -351,7 +351,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         public Input<int>? Position { get; set; }
 
         /// <summary>
-        /// Integer. Requests matching this policy will be\
+        /// Integer. Requests matching this policy will be
         /// redirected to the specified URL or Prefix URL with the HTTP response code.
         /// Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
         /// 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9

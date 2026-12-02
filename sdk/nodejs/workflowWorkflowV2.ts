@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Use this data source to get the ID of an available workflow.
+ * Use this data source to get the ID of an available Mistral workflow.
  *
  * ## Example Usage
  *
@@ -13,14 +13,14 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as openstack from "@pulumi/openstack";
  *
- * const workflow1 = openstack.getWorkflowWorkflowV2({
- *     name: "workflow_1",
+ * const helloWorkflow = openstack.workflow.getWorkflowV2({
+ *     name: "hello_workflow",
  * });
  * ```
  */
-/** @deprecated openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2 */
+/** @deprecated openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2 */
 export function workflowWorkflowV2(args?: WorkflowWorkflowV2Args, opts?: pulumi.InvokeOptions): Promise<WorkflowWorkflowV2Result> {
-    pulumi.log.warn("workflowWorkflowV2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2")
+    pulumi.log.warn("workflowWorkflowV2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2")
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("openstack:index/workflowWorkflowV2:WorkflowWorkflowV2", {
@@ -100,7 +100,7 @@ export interface WorkflowWorkflowV2Result {
     readonly tags: string[];
 }
 /**
- * Use this data source to get the ID of an available workflow.
+ * Use this data source to get the ID of an available Mistral workflow.
  *
  * ## Example Usage
  *
@@ -108,14 +108,14 @@ export interface WorkflowWorkflowV2Result {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as openstack from "@pulumi/openstack";
  *
- * const workflow1 = openstack.getWorkflowWorkflowV2({
- *     name: "workflow_1",
+ * const helloWorkflow = openstack.workflow.getWorkflowV2({
+ *     name: "hello_workflow",
  * });
  * ```
  */
-/** @deprecated openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2 */
+/** @deprecated openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2 */
 export function workflowWorkflowV2Output(args?: WorkflowWorkflowV2OutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<WorkflowWorkflowV2Result> {
-    pulumi.log.warn("workflowWorkflowV2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.index/getworkflowworkflowv2.getWorkflowWorkflowV2")
+    pulumi.log.warn("workflowWorkflowV2 is deprecated: openstack.index/workflowworkflowv2.WorkflowWorkflowV2 has been deprecated in favor of openstack.workflow/getworkflowv2.getWorkflowV2")
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("openstack:index/workflowWorkflowV2:WorkflowWorkflowV2", {

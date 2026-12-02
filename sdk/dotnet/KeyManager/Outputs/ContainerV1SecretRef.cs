@@ -14,7 +14,9 @@ namespace Pulumi.OpenStack.KeyManager.Outputs
     public sealed class ContainerV1SecretRef
     {
         /// <summary>
-        /// The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+        /// The name of the secret reference.
+        /// The reference name must correspond the container type. See the
+        /// [Barbican container reference documentation][barbican-containers].
         /// </summary>
         public readonly string? Name;
         /// <summary>

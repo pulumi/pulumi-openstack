@@ -69,14 +69,14 @@ namespace Pulumi.OpenStack.Compute.Inputs
         private InputList<string>? _queries;
 
         /// <summary>
-        /// A conditional query that a compute node must pass in
-        /// order to host an instance. The query must use the `JsonFilter` syntax
-        /// which is described
-        /// [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-        /// At this time, only simple queries are supported. Compound queries using
-        /// `And`, `Or`, or `Not` are not supported. An example of a simple query is:
+        /// A conditional query that a compute node must satisfy in
+        /// order to host an instance. The query must use the `JsonFilter` syntax, which is
+        /// described in the
+        /// [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+        /// At this time, only simple queries are supported. Compound queries using `And`,
+        /// `Or`, or `Not` are not supported. An example of a simple query is:
         /// 
-        /// ```
+        /// ```json
         /// ["&gt;=", "$free_ram_mb", "1024"]
         /// ```
         /// </summary>

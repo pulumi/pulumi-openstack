@@ -42,8 +42,8 @@ namespace Pulumi.OpenStack.VPNaaS
     public partial class IkePolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        /// aes-xcbc, aes-cmac. Default is sha1.
+        /// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        /// aes-xcbc, aes-cmac. Default is sha256.
         /// Changing this updates the algorithm of the existing policy.
         /// </summary>
         [Output("authAlgorithm")]
@@ -57,7 +57,7 @@ namespace Pulumi.OpenStack.VPNaaS
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        /// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         /// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         /// The default value is aes-128. Changing this updates the existing policy.
         /// </summary>
@@ -167,8 +167,8 @@ namespace Pulumi.OpenStack.VPNaaS
     public sealed class IkePolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        /// aes-xcbc, aes-cmac. Default is sha1.
+        /// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        /// aes-xcbc, aes-cmac. Default is sha256.
         /// Changing this updates the algorithm of the existing policy.
         /// </summary>
         [Input("authAlgorithm")]
@@ -182,7 +182,7 @@ namespace Pulumi.OpenStack.VPNaaS
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        /// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         /// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         /// The default value is aes-128. Changing this updates the existing policy.
         /// </summary>
@@ -266,8 +266,8 @@ namespace Pulumi.OpenStack.VPNaaS
     public sealed class IkePolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        /// aes-xcbc, aes-cmac. Default is sha1.
+        /// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        /// aes-xcbc, aes-cmac. Default is sha256.
         /// Changing this updates the algorithm of the existing policy.
         /// </summary>
         [Input("authAlgorithm")]
@@ -281,7 +281,7 @@ namespace Pulumi.OpenStack.VPNaaS
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        /// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         /// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         /// The default value is aes-128. Changing this updates the existing policy.
         /// </summary>

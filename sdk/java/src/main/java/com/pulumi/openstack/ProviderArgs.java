@@ -288,14 +288,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How many times HTTP connection should be retried until giving up.
+     * How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
      * 
      */
     @Import(name="maxRetries", json=true)
     private @Nullable Output<Integer> maxRetries;
 
     /**
-     * @return How many times HTTP connection should be retried until giving up.
+     * @return How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
      * 
      */
     public Optional<Output<Integer>> maxRetries() {
@@ -931,7 +931,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxRetries How many times HTTP connection should be retried until giving up.
+         * @param maxRetries How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
          * 
          * @return builder
          * 
@@ -942,7 +942,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxRetries How many times HTTP connection should be retried until giving up.
+         * @param maxRetries How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
          * 
          * @return builder
          * 

@@ -7,12 +7,12 @@ using System.Collections.Immutable;
 using System.Threading.Tasks;
 using Pulumi.Serialization;
 
-namespace Pulumi.OpenStack
+namespace Pulumi.OpenStack.workflow
 {
-    public static class GetWorkflowWorkflowV2
+    public static class GetWorkflowV2
     {
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -24,19 +24,19 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });
         /// ```
         /// </summary>
-        public static Task<GetWorkflowWorkflowV2Result> InvokeAsync(GetWorkflowWorkflowV2Args? args = null, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync<GetWorkflowWorkflowV2Result>("openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2", args ?? new GetWorkflowWorkflowV2Args(), options.WithDefaults());
+        public static Task<GetWorkflowV2Result> InvokeAsync(GetWorkflowV2Args? args = null, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync<GetWorkflowV2Result>("openstack:workflow/getWorkflowV2:getWorkflowV2", args ?? new GetWorkflowV2Args(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -48,19 +48,19 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });
         /// ```
         /// </summary>
-        public static Output<GetWorkflowWorkflowV2Result> Invoke(GetWorkflowWorkflowV2InvokeArgs? args = null, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowWorkflowV2Result>("openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2", args ?? new GetWorkflowWorkflowV2InvokeArgs(), options.WithDefaults());
+        public static Output<GetWorkflowV2Result> Invoke(GetWorkflowV2InvokeArgs? args = null, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowV2Result>("openstack:workflow/getWorkflowV2:getWorkflowV2", args ?? new GetWorkflowV2InvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to get the ID of an available workflow.
+        /// Use this data source to get the ID of an available Mistral workflow.
         /// 
         /// ## Example Usage
         /// 
@@ -72,20 +72,20 @@ namespace Pulumi.OpenStack
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var workflow1 = OpenStack.GetWorkflowWorkflowV2.Invoke(new()
+        ///     var helloWorkflow = OpenStack.Workflow.GetWorkflowV2.Invoke(new()
         ///     {
-        ///         Name = "workflow_1",
+        ///         Name = "hello_workflow",
         ///     });
         /// 
         /// });
         /// ```
         /// </summary>
-        public static Output<GetWorkflowWorkflowV2Result> Invoke(GetWorkflowWorkflowV2InvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowWorkflowV2Result>("openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2", args ?? new GetWorkflowWorkflowV2InvokeArgs(), options.WithDefaults());
+        public static Output<GetWorkflowV2Result> Invoke(GetWorkflowV2InvokeArgs args, InvokeOutputOptions options)
+            => global::Pulumi.Deployment.Instance.Invoke<GetWorkflowV2Result>("openstack:workflow/getWorkflowV2:getWorkflowV2", args ?? new GetWorkflowV2InvokeArgs(), options.WithDefaults());
     }
 
 
-    public sealed class GetWorkflowWorkflowV2Args : global::Pulumi.InvokeArgs
+    public sealed class GetWorkflowV2Args : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// The name of the workflow.
@@ -112,13 +112,13 @@ namespace Pulumi.OpenStack
         [Input("region")]
         public string? Region { get; set; }
 
-        public GetWorkflowWorkflowV2Args()
+        public GetWorkflowV2Args()
         {
         }
-        public static new GetWorkflowWorkflowV2Args Empty => new GetWorkflowWorkflowV2Args();
+        public static new GetWorkflowV2Args Empty => new GetWorkflowV2Args();
     }
 
-    public sealed class GetWorkflowWorkflowV2InvokeArgs : global::Pulumi.InvokeArgs
+    public sealed class GetWorkflowV2InvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// The name of the workflow.
@@ -145,15 +145,15 @@ namespace Pulumi.OpenStack
         [Input("region")]
         public Input<string>? Region { get; set; }
 
-        public GetWorkflowWorkflowV2InvokeArgs()
+        public GetWorkflowV2InvokeArgs()
         {
         }
-        public static new GetWorkflowWorkflowV2InvokeArgs Empty => new GetWorkflowWorkflowV2InvokeArgs();
+        public static new GetWorkflowV2InvokeArgs Empty => new GetWorkflowV2InvokeArgs();
     }
 
 
     [OutputType]
-    public sealed class GetWorkflowWorkflowV2Result
+    public sealed class GetWorkflowV2Result
     {
         /// <summary>
         /// The date the workflow was created.
@@ -197,7 +197,7 @@ namespace Pulumi.OpenStack
         public readonly ImmutableArray<string> Tags;
 
         [OutputConstructor]
-        private GetWorkflowWorkflowV2Result(
+        private GetWorkflowV2Result(
             string createdAt,
 
             string definition,

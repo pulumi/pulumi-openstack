@@ -110,7 +110,7 @@ import (
 // separated by a slash, e.g.
 //
 // ```sh
-// $ terraform import openstack_images_image_access_v2 89c60255-9bd6-460c-822a-e2b959ede9d2/bed6b6cbb86a4e2d8dc2735c2f1000e4
+// terraform import openstack_images_image_access_v2 89c60255-9bd6-460c-822a-e2b959ede9d2/bed6b6cbb86a4e2d8dc2735c2f1000e4
 // ```
 type ImageAccess struct {
 	pulumi.CustomResourceState

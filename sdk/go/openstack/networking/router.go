@@ -95,6 +95,9 @@ type Router struct {
 	// used only during the router creation and allows to set only one external fixed
 	// IP. Conflicts with an `externalFixedIp` argument.
 	ExternalSubnetIds pulumi.StringArrayOutput `pulumi:"externalSubnetIds"`
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorId pulumi.StringPtrOutput `pulumi:"flavorId"`
 	// A unique name for the router. Changing this
 	// updates the `name` of an existing router.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -189,6 +192,9 @@ type routerState struct {
 	// used only during the router creation and allows to set only one external fixed
 	// IP. Conflicts with an `externalFixedIp` argument.
 	ExternalSubnetIds []string `pulumi:"externalSubnetIds"`
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorId *string `pulumi:"flavorId"`
 	// A unique name for the router. Changing this
 	// updates the `name` of an existing router.
 	Name *string `pulumi:"name"`
@@ -254,6 +260,9 @@ type RouterState struct {
 	// used only during the router creation and allows to set only one external fixed
 	// IP. Conflicts with an `externalFixedIp` argument.
 	ExternalSubnetIds pulumi.StringArrayInput
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorId pulumi.StringPtrInput
 	// A unique name for the router. Changing this
 	// updates the `name` of an existing router.
 	Name pulumi.StringPtrInput
@@ -326,6 +335,9 @@ type routerArgs struct {
 	// used only during the router creation and allows to set only one external fixed
 	// IP. Conflicts with an `externalFixedIp` argument.
 	ExternalSubnetIds []string `pulumi:"externalSubnetIds"`
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorId *string `pulumi:"flavorId"`
 	// A unique name for the router. Changing this
 	// updates the `name` of an existing router.
 	Name *string `pulumi:"name"`
@@ -389,6 +401,9 @@ type RouterArgs struct {
 	// used only during the router creation and allows to set only one external fixed
 	// IP. Conflicts with an `externalFixedIp` argument.
 	ExternalSubnetIds pulumi.StringArrayInput
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorId pulumi.StringPtrInput
 	// A unique name for the router. Changing this
 	// updates the `name` of an existing router.
 	Name pulumi.StringPtrInput
@@ -568,6 +583,12 @@ func (o RouterOutput) ExternalQosPolicyId() pulumi.StringOutput {
 // IP. Conflicts with an `externalFixedIp` argument.
 func (o RouterOutput) ExternalSubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Router) pulumi.StringArrayOutput { return v.ExternalSubnetIds }).(pulumi.StringArrayOutput)
+}
+
+// The flavor ID to use for the router. Changing this
+// creates a new router.
+func (o RouterOutput) FlavorId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Router) pulumi.StringPtrOutput { return v.FlavorId }).(pulumi.StringPtrOutput)
 }
 
 // A unique name for the router. Changing this

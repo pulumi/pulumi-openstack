@@ -254,7 +254,7 @@ export interface ProviderArgs {
      */
     key?: pulumi.Input<string | undefined>;
     /**
-     * How many times HTTP connection should be retried until giving up.
+     * How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
      */
     maxRetries?: pulumi.Input<number | undefined>;
     /**

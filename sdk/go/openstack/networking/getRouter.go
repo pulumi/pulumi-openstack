@@ -58,6 +58,8 @@ type LookupRouterArgs struct {
 	Distributed *bool `pulumi:"distributed"`
 	// The value that points out if the Source NAT is enabled on the router.
 	EnableSnat *bool `pulumi:"enableSnat"`
+	// The flavor ID of the router.
+	FlavorId *string `pulumi:"flavorId"`
 	// The name of the router.
 	Name *string `pulumi:"name"`
 	// The region in which to obtain the V2 Neutron client.
@@ -91,6 +93,8 @@ type LookupRouterResult struct {
 	ExternalNetworkId string `pulumi:"externalNetworkId"`
 	// The QoS policy UUID applied on the external gateway for the router.
 	ExternalQosPolicyId string `pulumi:"externalQosPolicyId"`
+	// The flavor ID of the router.
+	FlavorId string `pulumi:"flavorId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id       string  `pulumi:"id"`
 	Name     *string `pulumi:"name"`
@@ -118,6 +122,8 @@ type LookupRouterOutputArgs struct {
 	Distributed pulumi.BoolPtrInput `pulumi:"distributed"`
 	// The value that points out if the Source NAT is enabled on the router.
 	EnableSnat pulumi.BoolPtrInput `pulumi:"enableSnat"`
+	// The flavor ID of the router.
+	FlavorId pulumi.StringPtrInput `pulumi:"flavorId"`
 	// The name of the router.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The region in which to obtain the V2 Neutron client.
@@ -193,6 +199,11 @@ func (o LookupRouterResultOutput) ExternalNetworkId() pulumi.StringOutput {
 // The QoS policy UUID applied on the external gateway for the router.
 func (o LookupRouterResultOutput) ExternalQosPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRouterResult) string { return v.ExternalQosPolicyId }).(pulumi.StringOutput)
+}
+
+// The flavor ID of the router.
+func (o LookupRouterResultOutput) FlavorId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupRouterResult) string { return v.FlavorId }).(pulumi.StringOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.

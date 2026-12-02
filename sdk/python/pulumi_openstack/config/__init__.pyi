@@ -106,7 +106,7 @@ A client private key to authenticate with.
 
 maxRetries: Optional[int]
 """
-How many times HTTP connection should be retried until giving up.
+How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
 """
 
 password: Optional[str]

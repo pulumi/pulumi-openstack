@@ -73,6 +73,8 @@ import (
 //
 // ```
 //
+// # Example with ephemerals using `passwordWo` attribute
+//
 // ## Import
 //
 // Users can be imported using the `id`, e.g.
@@ -115,6 +117,11 @@ type User struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The password for the user.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWo pulumi.StringPtrOutput `pulumi:"passwordWo"`
+	// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion pulumi.IntPtrOutput `pulumi:"passwordWoVersion"`
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the `region` argument of the provider is used. Changing this
 	// creates a new User.
@@ -131,8 +138,12 @@ func NewUser(ctx *pulumi.Context,
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
+	if args.PasswordWo != nil {
+		args.PasswordWo = pulumi.ToSecret(args.PasswordWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"password",
+		"passwordWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -190,6 +201,11 @@ type userState struct {
 	Name *string `pulumi:"name"`
 	// The password for the user.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the `region` argument of the provider is used. Changing this
 	// creates a new User.
@@ -229,6 +245,11 @@ type UserState struct {
 	Name pulumi.StringPtrInput
 	// The password for the user.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWo pulumi.StringPtrInput
+	// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion pulumi.IntPtrInput
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the `region` argument of the provider is used. Changing this
 	// creates a new User.
@@ -278,6 +299,11 @@ type userArgs struct {
 	Name *string `pulumi:"name"`
 	// The password for the user.
 	Password *string `pulumi:"password"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWo *string `pulumi:"passwordWo"`
+	// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion *int `pulumi:"passwordWoVersion"`
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the `region` argument of the provider is used. Changing this
 	// creates a new User.
@@ -318,6 +344,11 @@ type UserArgs struct {
 	Name pulumi.StringPtrInput
 	// The password for the user.
 	Password pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWo pulumi.StringPtrInput
+	// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion pulumi.IntPtrInput
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the `region` argument of the provider is used. Changing this
 	// creates a new User.
@@ -477,6 +508,17 @@ func (o UserOutput) Name() pulumi.StringOutput {
 // The password for the user.
 func (o UserOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The password using write only semantics in order to not be persisted in the state
+func (o UserOutput) PasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.PasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+func (o UserOutput) PasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *User) pulumi.IntPtrOutput { return v.PasswordWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // The region in which to obtain the V3 Keystone client.

@@ -112,6 +112,7 @@ import * as utilities from "../utilities";
  * This resource can be imported by specifying the name of the container:
  *
  * Some attributes can't be imported :
+ *
  * * `forceDestroy`
  * * `contentType`
  * * `metadata`

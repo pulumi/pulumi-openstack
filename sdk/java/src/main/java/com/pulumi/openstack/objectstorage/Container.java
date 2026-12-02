@@ -255,6 +255,7 @@ import javax.annotation.Nullable;
  * This resource can be imported by specifying the name of the container:
  * 
  * Some attributes can&#39;t be imported :
+ * 
  * * `forceDestroy`
  * * `contentType`
  * * `metadata`

@@ -35,12 +35,12 @@ class IkePolicyArgs:
         """
         The set of arguments for constructing a IkePolicy resource.
 
-        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-               aes-xcbc, aes-cmac. Default is sha1.
+        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+               aes-xcbc, aes-cmac. Default is sha256.
                Changing this updates the algorithm of the existing policy.
         :param pulumi.Input[_builtins.str] description: The human-readable description for the policy.
                Changing this updates the description of the existing policy.
-        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                The default value is aes-128. Changing this updates the existing policy.
         :param pulumi.Input[_builtins.str] ike_version: The IKE version. A valid value is v1 or v2. Default is v1.
@@ -87,8 +87,8 @@ class IkePolicyArgs:
     @pulumi.getter(name="authAlgorithm")
     def auth_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        aes-xcbc, aes-cmac. Default is sha1.
+        The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        aes-xcbc, aes-cmac. Default is sha256.
         Changing this updates the algorithm of the existing policy.
         """
         return pulumi.get(self, "auth_algorithm")
@@ -114,7 +114,7 @@ class IkePolicyArgs:
     @pulumi.getter(name="encryptionAlgorithm")
     def encryption_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         The default value is aes-128. Changing this updates the existing policy.
         """
@@ -246,12 +246,12 @@ class _IkePolicyState:
         """
         Input properties used for looking up and filtering IkePolicy resources.
 
-        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-               aes-xcbc, aes-cmac. Default is sha1.
+        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+               aes-xcbc, aes-cmac. Default is sha256.
                Changing this updates the algorithm of the existing policy.
         :param pulumi.Input[_builtins.str] description: The human-readable description for the policy.
                Changing this updates the description of the existing policy.
-        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                The default value is aes-128. Changing this updates the existing policy.
         :param pulumi.Input[_builtins.str] ike_version: The IKE version. A valid value is v1 or v2. Default is v1.
@@ -298,8 +298,8 @@ class _IkePolicyState:
     @pulumi.getter(name="authAlgorithm")
     def auth_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        aes-xcbc, aes-cmac. Default is sha1.
+        The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        aes-xcbc, aes-cmac. Default is sha256.
         Changing this updates the algorithm of the existing policy.
         """
         return pulumi.get(self, "auth_algorithm")
@@ -325,7 +325,7 @@ class _IkePolicyState:
     @pulumi.getter(name="encryptionAlgorithm")
     def encryption_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         The default value is aes-128. Changing this updates the existing policy.
         """
@@ -481,12 +481,12 @@ class IkePolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-               aes-xcbc, aes-cmac. Default is sha1.
+        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+               aes-xcbc, aes-cmac. Default is sha256.
                Changing this updates the algorithm of the existing policy.
         :param pulumi.Input[_builtins.str] description: The human-readable description for the policy.
                Changing this updates the description of the existing policy.
-        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                The default value is aes-128. Changing this updates the existing policy.
         :param pulumi.Input[_builtins.str] ike_version: The IKE version. A valid value is v1 or v2. Default is v1.
@@ -607,12 +607,12 @@ class IkePolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-               aes-xcbc, aes-cmac. Default is sha1.
+        :param pulumi.Input[_builtins.str] auth_algorithm: The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+               aes-xcbc, aes-cmac. Default is sha256.
                Changing this updates the algorithm of the existing policy.
         :param pulumi.Input[_builtins.str] description: The human-readable description for the policy.
                Changing this updates the description of the existing policy.
-        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        :param pulumi.Input[_builtins.str] encryption_algorithm: The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                The default value is aes-128. Changing this updates the existing policy.
         :param pulumi.Input[_builtins.str] ike_version: The IKE version. A valid value is v1 or v2. Default is v1.
@@ -681,8 +681,8 @@ class IkePolicy(pulumi.CustomResource):
     @pulumi.getter(name="authAlgorithm")
     def auth_algorithm(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-        aes-xcbc, aes-cmac. Default is sha1.
+        The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+        aes-xcbc, aes-cmac. Default is sha256.
         Changing this updates the algorithm of the existing policy.
         """
         return pulumi.get(self, "auth_algorithm")
@@ -700,7 +700,7 @@ class IkePolicy(pulumi.CustomResource):
     @pulumi.getter(name="encryptionAlgorithm")
     def encryption_algorithm(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+        The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
         aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
         The default value is aes-128. Changing this updates the existing policy.
         """

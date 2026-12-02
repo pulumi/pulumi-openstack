@@ -108,7 +108,7 @@ export class SiteConnection extends pulumi.CustomResource {
     /**
      * The ID for the endpoint group that contains private subnets for the local side of the connection.
      * You must specify this parameter with the peerEpGroupId parameter unless
-     * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+     * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
      * Changing this updates the existing connection.
      */
     declare public readonly localEpGroupId: pulumi.Output<string | undefined>;
@@ -283,7 +283,7 @@ export interface SiteConnectionState {
     /**
      * The ID for the endpoint group that contains private subnets for the local side of the connection.
      * You must specify this parameter with the peerEpGroupId parameter unless
-     * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+     * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
      * Changing this updates the existing connection.
      */
     localEpGroupId?: pulumi.Input<string | undefined>;
@@ -382,7 +382,7 @@ export interface SiteConnectionArgs {
     /**
      * The ID for the endpoint group that contains private subnets for the local side of the connection.
      * You must specify this parameter with the peerEpGroupId parameter unless
-     * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+     * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
      * Changing this updates the existing connection.
      */
     localEpGroupId?: pulumi.Input<string | undefined>;

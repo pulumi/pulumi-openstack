@@ -13,6 +13,9 @@ from .bgp_speaker_v2 import *
 from .floating_ip import *
 from .floating_ip_associate import *
 from .get_address_scope import *
+from .get_agent_v2 import *
+from .get_bgp_peer_v2 import *
+from .get_bgp_speaker_v2 import *
 from .get_floating_ip import *
 from .get_network import *
 from .get_port import *

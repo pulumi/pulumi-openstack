@@ -22,6 +22,7 @@ __all__ = [
     'GetListenerV2PoolResult',
     'GetLoadbalancerV2ListenerResult',
     'GetLoadbalancerV2PoolResult',
+    'GetMonitorV2PoolResult',
     'GetPoolV2ListenerResult',
     'GetPoolV2LoadbalancerResult',
     'GetPoolV2MemberResult',
@@ -295,6 +296,18 @@ class GetLoadbalancerV2ListenerResult(dict):
 
 @pulumi.output_type
 class GetLoadbalancerV2PoolResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetMonitorV2PoolResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str):
         pulumi.set(__self__, "id", id)

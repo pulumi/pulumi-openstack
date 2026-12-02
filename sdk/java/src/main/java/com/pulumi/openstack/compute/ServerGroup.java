@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### Compute service API version 2.63 or below:
+ * ### Compute service API version 2.63 or below
  * 
  * <pre>
  * {@code
@@ -72,7 +72,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Compute service API version 2.64 or above:
+ * ### Compute service API version 2.64 or above
  * 
  * <pre>
  * {@code

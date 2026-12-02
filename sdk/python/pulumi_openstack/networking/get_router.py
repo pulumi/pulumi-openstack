@@ -27,7 +27,7 @@ class GetRouterResult:
     """
     A collection of values returned by getRouter.
     """
-    def __init__(__self__, admin_state_up=None, all_tags=None, availability_zone_hints=None, description=None, distributed=None, enable_snat=None, external_fixed_ips=None, external_network_id=None, external_qos_policy_id=None, id=None, name=None, region=None, router_id=None, routes=None, status=None, tags=None, tenant_id=None):
+    def __init__(__self__, admin_state_up=None, all_tags=None, availability_zone_hints=None, description=None, distributed=None, enable_snat=None, external_fixed_ips=None, external_network_id=None, external_qos_policy_id=None, flavor_id=None, id=None, name=None, region=None, router_id=None, routes=None, status=None, tags=None, tenant_id=None):
         if admin_state_up and not isinstance(admin_state_up, bool):
             raise TypeError("Expected argument 'admin_state_up' to be a bool")
         pulumi.set(__self__, "admin_state_up", admin_state_up)
@@ -55,6 +55,9 @@ class GetRouterResult:
         if external_qos_policy_id and not isinstance(external_qos_policy_id, str):
             raise TypeError("Expected argument 'external_qos_policy_id' to be a str")
         pulumi.set(__self__, "external_qos_policy_id", external_qos_policy_id)
+        if flavor_id and not isinstance(flavor_id, str):
+            raise TypeError("Expected argument 'flavor_id' to be a str")
+        pulumi.set(__self__, "flavor_id", flavor_id)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -144,6 +147,14 @@ class GetRouterResult:
         return pulumi.get(self, "external_qos_policy_id")
 
     @_builtins.property
+    @pulumi.getter(name="flavorId")
+    def flavor_id(self) -> _builtins.str:
+        """
+        The flavor ID of the router.
+        """
+        return pulumi.get(self, "flavor_id")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
@@ -205,6 +216,7 @@ class AwaitableGetRouterResult(GetRouterResult):
             external_fixed_ips=self.external_fixed_ips,
             external_network_id=self.external_network_id,
             external_qos_policy_id=self.external_qos_policy_id,
+            flavor_id=self.flavor_id,
             id=self.id,
             name=self.name,
             region=self.region,
@@ -219,6 +231,7 @@ def get_router(admin_state_up: Optional[_builtins.bool] = None,
                description: Optional[_builtins.str] = None,
                distributed: Optional[_builtins.bool] = None,
                enable_snat: Optional[_builtins.bool] = None,
+               flavor_id: Optional[_builtins.str] = None,
                name: Optional[_builtins.str] = None,
                region: Optional[_builtins.str] = None,
                router_id: Optional[_builtins.str] = None,
@@ -243,6 +256,7 @@ def get_router(admin_state_up: Optional[_builtins.bool] = None,
     :param _builtins.str description: Human-readable description of the router.
     :param _builtins.bool distributed: Indicates whether or not to get a distributed router.
     :param _builtins.bool enable_snat: The value that points out if the Source NAT is enabled on the router.
+    :param _builtins.str flavor_id: The flavor ID of the router.
     :param _builtins.str name: The name of the router.
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve router ids. If omitted, the
@@ -257,6 +271,7 @@ def get_router(admin_state_up: Optional[_builtins.bool] = None,
     __args__['description'] = description
     __args__['distributed'] = distributed
     __args__['enableSnat'] = enable_snat
+    __args__['flavorId'] = flavor_id
     __args__['name'] = name
     __args__['region'] = region
     __args__['routerId'] = router_id
@@ -276,6 +291,7 @@ def get_router(admin_state_up: Optional[_builtins.bool] = None,
         external_fixed_ips=pulumi.get(__ret__, 'external_fixed_ips'),
         external_network_id=pulumi.get(__ret__, 'external_network_id'),
         external_qos_policy_id=pulumi.get(__ret__, 'external_qos_policy_id'),
+        flavor_id=pulumi.get(__ret__, 'flavor_id'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'),
@@ -288,6 +304,7 @@ def get_router_output(admin_state_up: pulumi.Input[Optional[Optional[_builtins.b
                       description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       distributed: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                       enable_snat: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                      flavor_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       router_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -312,6 +329,7 @@ def get_router_output(admin_state_up: pulumi.Input[Optional[Optional[_builtins.b
     :param _builtins.str description: Human-readable description of the router.
     :param _builtins.bool distributed: Indicates whether or not to get a distributed router.
     :param _builtins.bool enable_snat: The value that points out if the Source NAT is enabled on the router.
+    :param _builtins.str flavor_id: The flavor ID of the router.
     :param _builtins.str name: The name of the router.
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve router ids. If omitted, the
@@ -326,6 +344,7 @@ def get_router_output(admin_state_up: pulumi.Input[Optional[Optional[_builtins.b
     __args__['description'] = description
     __args__['distributed'] = distributed
     __args__['enableSnat'] = enable_snat
+    __args__['flavorId'] = flavor_id
     __args__['name'] = name
     __args__['region'] = region
     __args__['routerId'] = router_id
@@ -344,6 +363,7 @@ def get_router_output(admin_state_up: pulumi.Input[Optional[Optional[_builtins.b
         external_fixed_ips=pulumi.get(__response__, 'external_fixed_ips'),
         external_network_id=pulumi.get(__response__, 'external_network_id'),
         external_qos_policy_id=pulumi.get(__response__, 'external_qos_policy_id'),
+        flavor_id=pulumi.get(__response__, 'flavor_id'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         region=pulumi.get(__response__, 'region'),

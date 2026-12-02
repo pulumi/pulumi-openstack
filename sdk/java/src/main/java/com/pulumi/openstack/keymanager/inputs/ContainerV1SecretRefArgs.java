@@ -17,14 +17,18 @@ public final class ContainerV1SecretRefArgs extends com.pulumi.resources.Resourc
     public static final ContainerV1SecretRefArgs Empty = new ContainerV1SecretRefArgs();
 
     /**
-     * The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+     * The name of the secret reference.
+     * The reference name must correspond the container type. See the
+     * [Barbican container reference documentation][barbican-containers].
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+     * @return The name of the secret reference.
+     * The reference name must correspond the container type. See the
+     * [Barbican container reference documentation][barbican-containers].
      * 
      */
     public Optional<Output<String>> name() {
@@ -72,7 +76,9 @@ public final class ContainerV1SecretRefArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+         * @param name The name of the secret reference.
+         * The reference name must correspond the container type. See the
+         * [Barbican container reference documentation][barbican-containers].
          * 
          * @return builder
          * 
@@ -83,7 +89,9 @@ public final class ContainerV1SecretRefArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+         * @param name The name of the secret reference.
+         * The reference name must correspond the container type. See the
+         * [Barbican container reference documentation][barbican-containers].
          * 
          * @return builder
          * 

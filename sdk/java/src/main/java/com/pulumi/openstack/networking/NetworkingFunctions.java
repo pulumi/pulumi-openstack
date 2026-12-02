@@ -11,6 +11,12 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.openstack.Utilities;
 import com.pulumi.openstack.networking.inputs.GetAddressScopeArgs;
 import com.pulumi.openstack.networking.inputs.GetAddressScopePlainArgs;
+import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+import com.pulumi.openstack.networking.inputs.GetAgentV2PlainArgs;
+import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+import com.pulumi.openstack.networking.inputs.GetBgpPeerV2PlainArgs;
+import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2PlainArgs;
 import com.pulumi.openstack.networking.inputs.GetFloatingIpArgs;
 import com.pulumi.openstack.networking.inputs.GetFloatingIpPlainArgs;
 import com.pulumi.openstack.networking.inputs.GetNetworkArgs;
@@ -44,6 +50,9 @@ import com.pulumi.openstack.networking.inputs.GetSubnetPoolPlainArgs;
 import com.pulumi.openstack.networking.inputs.GetTrunkArgs;
 import com.pulumi.openstack.networking.inputs.GetTrunkPlainArgs;
 import com.pulumi.openstack.networking.outputs.GetAddressScopeResult;
+import com.pulumi.openstack.networking.outputs.GetAgentV2Result;
+import com.pulumi.openstack.networking.outputs.GetBgpPeerV2Result;
+import com.pulumi.openstack.networking.outputs.GetBgpSpeakerV2Result;
 import com.pulumi.openstack.networking.outputs.GetFloatingIpResult;
 import com.pulumi.openstack.networking.outputs.GetNetworkResult;
 import com.pulumi.openstack.networking.outputs.GetPortIdsResult;
@@ -356,6 +365,846 @@ public final class NetworkingFunctions {
      */
     public static CompletableFuture<GetAddressScopeResult> getAddressScopePlain(GetAddressScopePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("openstack:networking/getAddressScope:getAddressScope", TypeShape.of(GetAddressScopeResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentV2Result> getAgentV2() {
+        return getAgentV2(GetAgentV2Args.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAgentV2Result> getAgentV2Plain() {
+        return getAgentV2Plain(GetAgentV2PlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentV2Result> getAgentV2(GetAgentV2Args args) {
+        return getAgentV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAgentV2Result> getAgentV2Plain(GetAgentV2PlainArgs args) {
+        return getAgentV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentV2Result> getAgentV2(GetAgentV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getAgentV2:getAgentV2", TypeShape.of(GetAgentV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAgentV2Result> getAgentV2(GetAgentV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getAgentV2:getAgentV2", TypeShape.of(GetAgentV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack Networking agent.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetAgentV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var agent = NetworkingFunctions.getAgentV2(GetAgentV2Args.builder()
+     *             .agentType("BGP dynamic routing agent")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAgentV2Result> getAgentV2Plain(GetAgentV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:networking/getAgentV2:getAgentV2", TypeShape.of(GetAgentV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpPeerV2Result> getBgpPeerV2() {
+        return getBgpPeerV2(GetBgpPeerV2Args.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpPeerV2Result> getBgpPeerV2Plain() {
+        return getBgpPeerV2Plain(GetBgpPeerV2PlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpPeerV2Result> getBgpPeerV2(GetBgpPeerV2Args args) {
+        return getBgpPeerV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpPeerV2Result> getBgpPeerV2Plain(GetBgpPeerV2PlainArgs args) {
+        return getBgpPeerV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpPeerV2Result> getBgpPeerV2(GetBgpPeerV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getBgpPeerV2:getBgpPeerV2", TypeShape.of(GetBgpPeerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpPeerV2Result> getBgpPeerV2(GetBgpPeerV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getBgpPeerV2:getBgpPeerV2", TypeShape.of(GetBgpPeerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP peer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpPeerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var peer = NetworkingFunctions.getBgpPeerV2(GetBgpPeerV2Args.builder()
+     *             .name("peer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpPeerV2Result> getBgpPeerV2Plain(GetBgpPeerV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:networking/getBgpPeerV2:getBgpPeerV2", TypeShape.of(GetBgpPeerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpSpeakerV2Result> getBgpSpeakerV2() {
+        return getBgpSpeakerV2(GetBgpSpeakerV2Args.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpSpeakerV2Result> getBgpSpeakerV2Plain() {
+        return getBgpSpeakerV2Plain(GetBgpSpeakerV2PlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpSpeakerV2Result> getBgpSpeakerV2(GetBgpSpeakerV2Args args) {
+        return getBgpSpeakerV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpSpeakerV2Result> getBgpSpeakerV2Plain(GetBgpSpeakerV2PlainArgs args) {
+        return getBgpSpeakerV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpSpeakerV2Result> getBgpSpeakerV2(GetBgpSpeakerV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getBgpSpeakerV2:getBgpSpeakerV2", TypeShape.of(GetBgpSpeakerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetBgpSpeakerV2Result> getBgpSpeakerV2(GetBgpSpeakerV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:networking/getBgpSpeakerV2:getBgpSpeakerV2", TypeShape.of(GetBgpSpeakerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an available OpenStack BGP Speaker.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.networking.NetworkingFunctions;
+     * import com.pulumi.openstack.networking.inputs.GetBgpSpeakerV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var speaker = NetworkingFunctions.getBgpSpeakerV2(GetBgpSpeakerV2Args.builder()
+     *             .name("speaker")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetBgpSpeakerV2Result> getBgpSpeakerV2Plain(GetBgpSpeakerV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:networking/getBgpSpeakerV2:getBgpSpeakerV2", TypeShape.of(GetBgpSpeakerV2Result.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to get the ID of an available OpenStack floating IP.

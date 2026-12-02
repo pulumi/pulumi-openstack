@@ -225,13 +225,13 @@ class RouterRoute(pulumi.CustomResource):
 
         ## Notes
 
-        The `next_hop` IP address must be directly reachable from the router at the ``networking.RouterRoute``
-        resource creation time.  You can ensure that by explicitly specifying a dependency on the ``networking.RouterInterface``
+        The `next_hop` IP address must be directly reachable from the router at the `networking.RouterRoute`
+        resource creation time.  You can ensure that by explicitly specifying a dependency on the `networking.RouterInterface`
         resource that connects the next hop to the router, as in the example above.
 
         ## Import
 
-        Routing entries can be imported using a combined ID using the following format: ``<router_id>-route-<destination_cidr>-<next_hop>``
+        Routing entries can be imported using a combined ID using the following format: `<router_id>-route-<destination_cidr>-<next_hop>`
 
         ```sh
         $ pulumi import openstack:networking/routerRoute:RouterRoute router_route_1 686fe248-386c-4f70-9f6c-281607dad079-route-10.0.1.0/24-192.168.199.25
@@ -288,13 +288,13 @@ class RouterRoute(pulumi.CustomResource):
 
         ## Notes
 
-        The `next_hop` IP address must be directly reachable from the router at the ``networking.RouterRoute``
-        resource creation time.  You can ensure that by explicitly specifying a dependency on the ``networking.RouterInterface``
+        The `next_hop` IP address must be directly reachable from the router at the `networking.RouterRoute`
+        resource creation time.  You can ensure that by explicitly specifying a dependency on the `networking.RouterInterface`
         resource that connects the next hop to the router, as in the example above.
 
         ## Import
 
-        Routing entries can be imported using a combined ID using the following format: ``<router_id>-route-<destination_cidr>-<next_hop>``
+        Routing entries can be imported using a combined ID using the following format: `<router_id>-route-<destination_cidr>-<next_hop>`
 
         ```sh
         $ pulumi import openstack:networking/routerRoute:RouterRoute router_route_1 686fe248-386c-4f70-9f6c-281607dad079-route-10.0.1.0/24-192.168.199.25

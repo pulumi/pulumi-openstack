@@ -142,7 +142,7 @@ func GetKey(ctx *pulumi.Context) string {
 	return config.Get(ctx, "openstack:key")
 }
 
-// How many times HTTP connection should be retried until giving up.
+// How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
 func GetMaxRetries(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "openstack:maxRetries")
 }

@@ -108,6 +108,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import openstack:keymanager/containerV1:ContainerV1 container_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
  * ```
+ *
+ * [barbican-containers]: https://docs.openstack.org/barbican/latest/api/reference/containers.html
  */
 export class ContainerV1 extends pulumi.CustomResource {
     /**

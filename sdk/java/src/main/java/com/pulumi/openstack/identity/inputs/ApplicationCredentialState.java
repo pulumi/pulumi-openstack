@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.openstack.identity.inputs.ApplicationCredentialAccessRuleArgs;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -173,6 +174,44 @@ public final class ApplicationCredentialState extends com.pulumi.resources.Resou
     }
 
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     * 
+     */
+    @Import(name="secretWo")
+    private @Nullable Output<String> secretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     * 
+     */
+    public Optional<Output<String>> secretWo() {
+        return Optional.ofNullable(this.secretWo);
+    }
+
+    /**
+     * The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     * 
+     */
+    @Import(name="secretWoVersion")
+    private @Nullable Output<Integer> secretWoVersion;
+
+    /**
+     * @return The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     * 
+     */
+    public Optional<Output<Integer>> secretWoVersion() {
+        return Optional.ofNullable(this.secretWoVersion);
+    }
+
+    /**
      * A flag indicating whether the application
      * credential may be used for creation or destruction of other application
      * credentials or trusts. Changing this creates a new application credential.
@@ -202,6 +241,8 @@ public final class ApplicationCredentialState extends com.pulumi.resources.Resou
         this.region = $.region;
         this.roles = $.roles;
         this.secret = $.secret;
+        this.secretWo = $.secretWo;
+        this.secretWoVersion = $.secretWoVersion;
         this.unrestricted = $.unrestricted;
     }
 
@@ -449,6 +490,56 @@ public final class ApplicationCredentialState extends com.pulumi.resources.Resou
          */
         public Builder secret(String secret) {
             return secret(Output.of(secret));
+        }
+
+        /**
+         * @param secretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The secret for the application credential using the
+         * write only semantics in combination with `ephemeral` resources.
+         * Changing this creates a new application credential.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretWo(@Nullable Output<String> secretWo) {
+            $.secretWo = secretWo;
+            return this;
+        }
+
+        /**
+         * @param secretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The secret for the application credential using the
+         * write only semantics in combination with `ephemeral` resources.
+         * Changing this creates a new application credential.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretWo(String secretWo) {
+            return secretWo(Output.of(secretWo));
+        }
+
+        /**
+         * @param secretWoVersion The version of the write only secret, update it only if
+         * you have updated the `secretWo` or you want to update the secret value on Openstack.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretWoVersion(@Nullable Output<Integer> secretWoVersion) {
+            $.secretWoVersion = secretWoVersion;
+            return this;
+        }
+
+        /**
+         * @param secretWoVersion The version of the write only secret, update it only if
+         * you have updated the `secretWo` or you want to update the secret value on Openstack.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretWoVersion(Integer secretWoVersion) {
+            return secretWoVersion(Output.of(secretWoVersion));
         }
 
         /**

@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * Manages a V2 Neutron BGP Speaker resource within OpenStack.
  * 
  * This resource allows you to configure a BGP speaker that can be associated with
- * a BGP peer to exchange routing information.
+ * a BGP peer and a dynamic routing agent to exchange routing information.
  * 
  * ## Example Usage
  * 
@@ -70,6 +70,7 @@ import javax.annotation.Nullable;
  *             .localAs(65000)
  *             .networks(network1.id())
  *             .peers(peer1OpestackNetworkingBgpPeerV2.get("id"))
+ *             .dragents("0a06490e-3ab9-4dda-9588-e8b7215ff6f1")
  *             .build());
  * 
  *     }
@@ -139,6 +140,20 @@ public class BgpSpeakerV2 extends com.pulumi.resources.CustomResource {
      */
     public Output<List<BgpSpeakerV2AdvertisedRoute>> advertisedRoutes() {
         return this.advertisedRoutes;
+    }
+    /**
+     * A list of dynamic routing agent IDs to associate with the BGP speaker.
+     * 
+     */
+    @Export(name="dragents", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> dragents;
+
+    /**
+     * @return A list of dynamic routing agent IDs to associate with the BGP speaker.
+     * 
+     */
+    public Output<Optional<List<String>>> dragents() {
+        return Codegen.optional(this.dragents);
     }
     /**
      * The IP version of the BGP speaker. Valid values are

@@ -12,6 +12,7 @@ import com.pulumi.openstack.identity.ApplicationCredentialArgs;
 import com.pulumi.openstack.identity.inputs.ApplicationCredentialState;
 import com.pulumi.openstack.identity.outputs.ApplicationCredentialAccessRule;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -319,6 +320,42 @@ public class ApplicationCredential extends com.pulumi.resources.CustomResource {
         return this.secret;
     }
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     * 
+     */
+    @Export(name="secretWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> secretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The secret for the application credential using the
+     * write only semantics in combination with `ephemeral` resources.
+     * Changing this creates a new application credential.
+     * 
+     */
+    public Output<Optional<String>> secretWo() {
+        return Codegen.optional(this.secretWo);
+    }
+    /**
+     * The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     * 
+     */
+    @Export(name="secretWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> secretWoVersion;
+
+    /**
+     * @return The version of the write only secret, update it only if
+     * you have updated the `secretWo` or you want to update the secret value on Openstack.
+     * 
+     */
+    public Output<Optional<Integer>> secretWoVersion() {
+        return Codegen.optional(this.secretWoVersion);
+    }
+    /**
      * A flag indicating whether the application
      * credential may be used for creation or destruction of other application
      * credentials or trusts. Changing this creates a new application credential.
@@ -377,7 +414,8 @@ public class ApplicationCredential extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "secret"
+                "secret",
+                "secretWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

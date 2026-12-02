@@ -19,6 +19,10 @@ import com.pulumi.openstack.loadbalancer.inputs.GetListenerV2Args;
 import com.pulumi.openstack.loadbalancer.inputs.GetListenerV2PlainArgs;
 import com.pulumi.openstack.loadbalancer.inputs.GetLoadbalancerV2Args;
 import com.pulumi.openstack.loadbalancer.inputs.GetLoadbalancerV2PlainArgs;
+import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2PlainArgs;
+import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2PlainArgs;
 import com.pulumi.openstack.loadbalancer.inputs.GetPoolV2Args;
 import com.pulumi.openstack.loadbalancer.inputs.GetPoolV2PlainArgs;
 import com.pulumi.openstack.loadbalancer.outputs.GetFlavorV2Result;
@@ -26,6 +30,8 @@ import com.pulumi.openstack.loadbalancer.outputs.GetFlavorprofileV2Result;
 import com.pulumi.openstack.loadbalancer.outputs.GetLbFlavorDeprecatedResult;
 import com.pulumi.openstack.loadbalancer.outputs.GetListenerV2Result;
 import com.pulumi.openstack.loadbalancer.outputs.GetLoadbalancerV2Result;
+import com.pulumi.openstack.loadbalancer.outputs.GetMemberV2Result;
+import com.pulumi.openstack.loadbalancer.outputs.GetMonitorV2Result;
 import com.pulumi.openstack.loadbalancer.outputs.GetPoolV2Result;
 import java.util.concurrent.CompletableFuture;
 
@@ -1457,6 +1463,486 @@ public final class LoadbalancerFunctions {
      */
     public static CompletableFuture<GetLoadbalancerV2Result> getLoadbalancerV2Plain(GetLoadbalancerV2PlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("openstack:loadbalancer/getLoadbalancerV2:getLoadbalancerV2", TypeShape.of(GetLoadbalancerV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer member.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var member1 = LoadbalancerFunctions.getMemberV2(GetMemberV2Args.builder()
+     *             .name("member_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMemberV2Result> getMemberV2(GetMemberV2Args args) {
+        return getMemberV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer member.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var member1 = LoadbalancerFunctions.getMemberV2(GetMemberV2Args.builder()
+     *             .name("member_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMemberV2Result> getMemberV2Plain(GetMemberV2PlainArgs args) {
+        return getMemberV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer member.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var member1 = LoadbalancerFunctions.getMemberV2(GetMemberV2Args.builder()
+     *             .name("member_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMemberV2Result> getMemberV2(GetMemberV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:loadbalancer/getMemberV2:getMemberV2", TypeShape.of(GetMemberV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer member.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var member1 = LoadbalancerFunctions.getMemberV2(GetMemberV2Args.builder()
+     *             .name("member_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMemberV2Result> getMemberV2(GetMemberV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:loadbalancer/getMemberV2:getMemberV2", TypeShape.of(GetMemberV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer member.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMemberV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var member1 = LoadbalancerFunctions.getMemberV2(GetMemberV2Args.builder()
+     *             .name("member_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMemberV2Result> getMemberV2Plain(GetMemberV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:loadbalancer/getMemberV2:getMemberV2", TypeShape.of(GetMemberV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMonitorV2Result> getMonitorV2() {
+        return getMonitorV2(GetMonitorV2Args.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMonitorV2Result> getMonitorV2Plain() {
+        return getMonitorV2Plain(GetMonitorV2PlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMonitorV2Result> getMonitorV2(GetMonitorV2Args args) {
+        return getMonitorV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMonitorV2Result> getMonitorV2Plain(GetMonitorV2PlainArgs args) {
+        return getMonitorV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMonitorV2Result> getMonitorV2(GetMonitorV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:loadbalancer/getMonitorV2:getMonitorV2", TypeShape.of(GetMonitorV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMonitorV2Result> getMonitorV2(GetMonitorV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:loadbalancer/getMonitorV2:getMonitorV2", TypeShape.of(GetMonitorV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to get the ID of an OpenStack Load Balancer monitor.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.loadbalancer.LoadbalancerFunctions;
+     * import com.pulumi.openstack.loadbalancer.inputs.GetMonitorV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var monitor1 = LoadbalancerFunctions.getMonitorV2(GetMonitorV2Args.builder()
+     *             .name("monitor_1")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMonitorV2Result> getMonitorV2Plain(GetMonitorV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:loadbalancer/getMonitorV2:getMonitorV2", TypeShape.of(GetMonitorV2Result.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to get the ID of an OpenStack Load Balancer pool.

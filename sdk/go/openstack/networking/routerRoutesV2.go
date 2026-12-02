@@ -86,9 +86,9 @@ import (
 // ## Notes
 //
 // The `nextHop` IP address must be directly reachable from the router at the
-// “networking.RouterRoutesV2“ resource creation time.  You can
+// `networking.RouterRoutesV2` resource creation time.  You can
 // ensure that by explicitly specifying a dependency on the
-// “networking.RouterInterface“ resource that connects the next
+// `networking.RouterInterface` resource that connects the next
 // hop to the router, as in the example above.
 //
 // ## Import

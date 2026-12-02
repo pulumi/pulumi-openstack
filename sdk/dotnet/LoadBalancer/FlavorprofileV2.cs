@@ -63,6 +63,7 @@ namespace Pulumi.OpenStack.LoadBalancer
     /// ## Import
     /// 
     /// flavorprofiles can be imported using their `Id`. Example:
+    /// 
     /// ```sh
     /// $ pulumi import openstack:loadbalancer/flavorprofileV2:FlavorprofileV2 flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b
     /// ```

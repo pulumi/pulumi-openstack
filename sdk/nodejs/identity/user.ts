@@ -47,6 +47,8 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * Example with ephemerals using `passwordWo` attribute
+ *
  * ## Import
  *
  * Users can be imported using the `id`, e.g.
@@ -151,6 +153,15 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password using write only semantics in order to not be persisted in the state
+     */
+    declare public readonly passwordWo: pulumi.Output<string | undefined>;
+    /**
+     * Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+     */
+    declare public readonly passwordWoVersion: pulumi.Output<number | undefined>;
+    /**
      * The region in which to obtain the V3 Keystone client.
      * If omitted, the `region` argument of the provider is used. Changing this
      * creates a new User.
@@ -182,6 +193,8 @@ export class User extends pulumi.CustomResource {
             resourceInputs["multiFactorAuthRules"] = state?.multiFactorAuthRules;
             resourceInputs["name"] = state?.name;
             resourceInputs["password"] = state?.password;
+            resourceInputs["passwordWo"] = state?.passwordWo;
+            resourceInputs["passwordWoVersion"] = state?.passwordWoVersion;
             resourceInputs["region"] = state?.region;
         } else {
             const args = argsOrState as UserArgs | undefined;
@@ -197,10 +210,12 @@ export class User extends pulumi.CustomResource {
             resourceInputs["multiFactorAuthRules"] = args?.multiFactorAuthRules;
             resourceInputs["name"] = args?.name;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["passwordWo"] = args?.passwordWo ? pulumi.secret(args.passwordWo) : undefined;
+            resourceInputs["passwordWoVersion"] = args?.passwordWoVersion;
             resourceInputs["region"] = args?.region;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["password"] };
+        const secretOpts = { additionalSecretOutputs: ["password", "passwordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(User.__pulumiType, name, resourceInputs, opts);
     }
@@ -266,6 +281,15 @@ export interface UserState {
      * The password for the user.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password using write only semantics in order to not be persisted in the state
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The region in which to obtain the V3 Keystone client.
      * If omitted, the `region` argument of the provider is used. Changing this
@@ -334,6 +358,15 @@ export interface UserArgs {
      * The password for the user.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The password using write only semantics in order to not be persisted in the state
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * Used in combination to the `passwordWo` to persist the password version in the state, if changed will update the password of the user on Openstack
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * The region in which to obtain the V3 Keystone client.
      * If omitted, the `region` argument of the provider is used. Changing this

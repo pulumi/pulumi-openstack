@@ -40,6 +40,21 @@ export const getAddressScope: typeof import("./getAddressScope").getAddressScope
 export const getAddressScopeOutput: typeof import("./getAddressScope").getAddressScopeOutput = null as any;
 utilities.lazyLoad(exports, ["getAddressScope","getAddressScopeOutput"], () => require("./getAddressScope"));
 
+export { GetAgentV2Args, GetAgentV2Result, GetAgentV2OutputArgs } from "./getAgentV2";
+export const getAgentV2: typeof import("./getAgentV2").getAgentV2 = null as any;
+export const getAgentV2Output: typeof import("./getAgentV2").getAgentV2Output = null as any;
+utilities.lazyLoad(exports, ["getAgentV2","getAgentV2Output"], () => require("./getAgentV2"));
+
+export { GetBgpPeerV2Args, GetBgpPeerV2Result, GetBgpPeerV2OutputArgs } from "./getBgpPeerV2";
+export const getBgpPeerV2: typeof import("./getBgpPeerV2").getBgpPeerV2 = null as any;
+export const getBgpPeerV2Output: typeof import("./getBgpPeerV2").getBgpPeerV2Output = null as any;
+utilities.lazyLoad(exports, ["getBgpPeerV2","getBgpPeerV2Output"], () => require("./getBgpPeerV2"));
+
+export { GetBgpSpeakerV2Args, GetBgpSpeakerV2Result, GetBgpSpeakerV2OutputArgs } from "./getBgpSpeakerV2";
+export const getBgpSpeakerV2: typeof import("./getBgpSpeakerV2").getBgpSpeakerV2 = null as any;
+export const getBgpSpeakerV2Output: typeof import("./getBgpSpeakerV2").getBgpSpeakerV2Output = null as any;
+utilities.lazyLoad(exports, ["getBgpSpeakerV2","getBgpSpeakerV2Output"], () => require("./getBgpSpeakerV2"));
+
 export { GetFloatingIpArgs, GetFloatingIpResult, GetFloatingIpOutputArgs } from "./getFloatingIp";
 export const getFloatingIp: typeof import("./getFloatingIp").getFloatingIp = null as any;
 export const getFloatingIpOutput: typeof import("./getFloatingIp").getFloatingIpOutput = null as any;

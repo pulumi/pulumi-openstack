@@ -13,7 +13,7 @@ namespace Pulumi.OpenStack.Networking
     /// Manages a V2 Neutron BGP Speaker resource within OpenStack.
     /// 
     /// This resource allows you to configure a BGP speaker that can be associated with
-    /// a BGP peer to exchange routing information.
+    /// a BGP peer and a dynamic routing agent to exchange routing information.
     /// 
     /// ## Example Usage
     /// 
@@ -51,6 +51,10 @@ namespace Pulumi.OpenStack.Networking
     ///         Peers = new[]
     ///         {
     ///             peer1OpestackNetworkingBgpPeerV2.Id,
+    ///         },
+    ///         Dragents = new[]
+    ///         {
+    ///             "0a06490e-3ab9-4dda-9588-e8b7215ff6f1",
     ///         },
     ///     });
     /// 
@@ -90,6 +94,12 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         [Output("advertisedRoutes")]
         public Output<ImmutableArray<Outputs.BgpSpeakerV2AdvertisedRoute>> AdvertisedRoutes { get; private set; } = null!;
+
+        /// <summary>
+        /// A list of dynamic routing agent IDs to associate with the BGP speaker.
+        /// </summary>
+        [Output("dragents")]
+        public Output<ImmutableArray<string>> Dragents { get; private set; } = null!;
 
         /// <summary>
         /// The IP version of the BGP speaker. Valid values are
@@ -200,6 +210,18 @@ namespace Pulumi.OpenStack.Networking
         [Input("advertiseTenantNetworks")]
         public Input<bool>? AdvertiseTenantNetworks { get; set; }
 
+        [Input("dragents")]
+        private InputList<string>? _dragents;
+
+        /// <summary>
+        /// A list of dynamic routing agent IDs to associate with the BGP speaker.
+        /// </summary>
+        public InputList<string> Dragents
+        {
+            get => _dragents ?? (_dragents = new InputList<string>());
+            set => _dragents = value;
+        }
+
         /// <summary>
         /// The IP version of the BGP speaker. Valid values are
         /// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
@@ -296,6 +318,18 @@ namespace Pulumi.OpenStack.Networking
         {
             get => _advertisedRoutes ?? (_advertisedRoutes = new InputList<Inputs.BgpSpeakerV2AdvertisedRouteGetArgs>());
             set => _advertisedRoutes = value;
+        }
+
+        [Input("dragents")]
+        private InputList<string>? _dragents;
+
+        /// <summary>
+        /// A list of dynamic routing agent IDs to associate with the BGP speaker.
+        /// </summary>
+        public InputList<string> Dragents
+        {
+            get => _dragents ?? (_dragents = new InputList<string>());
+            set => _dragents = value;
         }
 
         /// <summary>

@@ -33,6 +33,8 @@ class UserArgs:
                  multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input['UserMultiFactorAuthRuleArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a User resource.
@@ -57,6 +59,9 @@ class UserArgs:
                for more information on how to use mulit-factor rules.
         :param pulumi.Input[_builtins.str] name: The name of the user.
         :param pulumi.Input[_builtins.str] password: The password for the user.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The password using write only semantics in order to not be persisted in the state
+        :param pulumi.Input[_builtins.int] password_wo_version: Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V3 Keystone client.
                If omitted, the `region` argument of the provider is used. Changing this
                creates a new User.
@@ -85,6 +90,10 @@ class UserArgs:
             pulumi.set(__self__, "name", name)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if region is not None:
             pulumi.set(__self__, "region", region)
 
@@ -239,6 +248,31 @@ class UserArgs:
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The password using write only semantics in order to not be persisted in the state
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -270,6 +304,8 @@ class _UserState:
                  multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input['UserMultiFactorAuthRuleArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering User resources.
@@ -294,6 +330,9 @@ class _UserState:
                for more information on how to use mulit-factor rules.
         :param pulumi.Input[_builtins.str] name: The name of the user.
         :param pulumi.Input[_builtins.str] password: The password for the user.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The password using write only semantics in order to not be persisted in the state
+        :param pulumi.Input[_builtins.int] password_wo_version: Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V3 Keystone client.
                If omitted, the `region` argument of the provider is used. Changing this
                creates a new User.
@@ -322,6 +361,10 @@ class _UserState:
             pulumi.set(__self__, "name", name)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if password_wo is not None:
+            pulumi.set(__self__, "password_wo", password_wo)
+        if password_wo_version is not None:
+            pulumi.set(__self__, "password_wo_version", password_wo_version)
         if region is not None:
             pulumi.set(__self__, "region", region)
 
@@ -476,6 +519,31 @@ class _UserState:
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The password using write only semantics in order to not be persisted in the state
+        """
+        return pulumi.get(self, "password_wo")
+
+    @password_wo.setter
+    def password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        """
+        return pulumi.get(self, "password_wo_version")
+
+    @password_wo_version.setter
+    def password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -510,6 +578,8 @@ class User(pulumi.CustomResource):
                  multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserMultiFactorAuthRuleArgs', 'UserMultiFactorAuthRuleArgsDict', 'outputs.UserMultiFactorAuthRule']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -552,6 +622,8 @@ class User(pulumi.CustomResource):
             })
         ```
 
+        Example with ephemerals using `password_wo` attribute
+
         ## Import
 
         Users can be imported using the `id`, e.g.
@@ -583,6 +655,9 @@ class User(pulumi.CustomResource):
                for more information on how to use mulit-factor rules.
         :param pulumi.Input[_builtins.str] name: The name of the user.
         :param pulumi.Input[_builtins.str] password: The password for the user.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The password using write only semantics in order to not be persisted in the state
+        :param pulumi.Input[_builtins.int] password_wo_version: Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V3 Keystone client.
                If omitted, the `region` argument of the provider is used. Changing this
                creates a new User.
@@ -633,6 +708,8 @@ class User(pulumi.CustomResource):
             })
         ```
 
+        Example with ephemerals using `password_wo` attribute
+
         ## Import
 
         Users can be imported using the `id`, e.g.
@@ -669,6 +746,8 @@ class User(pulumi.CustomResource):
                  multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserMultiFactorAuthRuleArgs', 'UserMultiFactorAuthRuleArgsDict', 'outputs.UserMultiFactorAuthRule']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -691,8 +770,10 @@ class User(pulumi.CustomResource):
             __props__.__dict__["multi_factor_auth_rules"] = multi_factor_auth_rules
             __props__.__dict__["name"] = name
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["password_wo"] = None if password_wo is None else pulumi.Output.secret(password_wo)
+            __props__.__dict__["password_wo_version"] = password_wo_version
             __props__.__dict__["region"] = region
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password", "passwordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(User, __self__).__init__(
             'openstack:identity/user:User',
@@ -716,6 +797,8 @@ class User(pulumi.CustomResource):
             multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserMultiFactorAuthRuleArgs', 'UserMultiFactorAuthRuleArgsDict', 'outputs.UserMultiFactorAuthRule']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None) -> 'User':
         """
         Get an existing User resource's state with the given name, id, and optional extra
@@ -744,6 +827,9 @@ class User(pulumi.CustomResource):
                for more information on how to use mulit-factor rules.
         :param pulumi.Input[_builtins.str] name: The name of the user.
         :param pulumi.Input[_builtins.str] password: The password for the user.
+        :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The password using write only semantics in order to not be persisted in the state
+        :param pulumi.Input[_builtins.int] password_wo_version: Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V3 Keystone client.
                If omitted, the `region` argument of the provider is used. Changing this
                creates a new User.
@@ -764,6 +850,8 @@ class User(pulumi.CustomResource):
         __props__.__dict__["multi_factor_auth_rules"] = multi_factor_auth_rules
         __props__.__dict__["name"] = name
         __props__.__dict__["password"] = password
+        __props__.__dict__["password_wo"] = password_wo
+        __props__.__dict__["password_wo_version"] = password_wo_version
         __props__.__dict__["region"] = region
         return User(resource_name, opts=opts, __props__=__props__)
 
@@ -782,6 +870,8 @@ class User(pulumi.CustomResource):
             multi_factor_auth_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserMultiFactorAuthRuleArgs', 'UserMultiFactorAuthRuleArgsDict', 'outputs.UserMultiFactorAuthRule']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["defaultProjectId"] = default_project_id
@@ -796,6 +886,8 @@ class User(pulumi.CustomResource):
         __props__["multiFactorAuthRules"] = multi_factor_auth_rules
         __props__["name"] = name
         __props__["password"] = password
+        __props__["passwordWo"] = password_wo
+        __props__["passwordWoVersion"] = password_wo_version
         __props__["region"] = region
         return pulumi.runtime.exists_resource(None, 'openstack:identity/user:User', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -902,6 +994,23 @@ class User(pulumi.CustomResource):
         The password for the user.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWo")
+    def password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The password using write only semantics in order to not be persisted in the state
+        """
+        return pulumi.get(self, "password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordWoVersion")
+    def password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Used in combination to the `password_wo` to persist the password version in the state, if changed will update the password of the user on Openstack
+        """
+        return pulumi.get(self, "password_wo_version")
 
     @_builtins.property
     @pulumi.getter

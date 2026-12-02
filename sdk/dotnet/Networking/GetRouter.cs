@@ -112,6 +112,12 @@ namespace Pulumi.OpenStack.Networking
         public bool? EnableSnat { get; set; }
 
         /// <summary>
+        /// The flavor ID of the router.
+        /// </summary>
+        [Input("flavorId")]
+        public string? FlavorId { get; set; }
+
+        /// <summary>
         /// The name of the router.
         /// </summary>
         [Input("name")]
@@ -186,6 +192,12 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         [Input("enableSnat")]
         public Input<bool>? EnableSnat { get; set; }
+
+        /// <summary>
+        /// The flavor ID of the router.
+        /// </summary>
+        [Input("flavorId")]
+        public Input<string>? FlavorId { get; set; }
 
         /// <summary>
         /// The name of the router.
@@ -269,6 +281,10 @@ namespace Pulumi.OpenStack.Networking
         /// </summary>
         public readonly string ExternalQosPolicyId;
         /// <summary>
+        /// The flavor ID of the router.
+        /// </summary>
+        public readonly string FlavorId;
+        /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
@@ -303,6 +319,8 @@ namespace Pulumi.OpenStack.Networking
 
             string externalQosPolicyId,
 
+            string flavorId,
+
             string id,
 
             string? name,
@@ -328,6 +346,7 @@ namespace Pulumi.OpenStack.Networking
             ExternalFixedIps = externalFixedIps;
             ExternalNetworkId = externalNetworkId;
             ExternalQosPolicyId = externalQosPolicyId;
+            FlavorId = flavorId;
             Id = id;
             Name = name;
             Region = region;

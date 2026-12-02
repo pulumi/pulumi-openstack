@@ -125,7 +125,7 @@ export class L7PolicyV2 extends pulumi.CustomResource {
      */
     declare public readonly position: pulumi.Output<number>;
     /**
-     * Integer. Requests matching this policy will be\
+     * Integer. Requests matching this policy will be
      * redirected to the specified URL or Prefix URL with the HTTP response code.
      * Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
      * 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9
@@ -244,7 +244,7 @@ export interface L7PolicyV2State {
      */
     position?: pulumi.Input<number | undefined>;
     /**
-     * Integer. Requests matching this policy will be\
+     * Integer. Requests matching this policy will be
      * redirected to the specified URL or Prefix URL with the HTTP response code.
      * Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
      * 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9
@@ -313,7 +313,7 @@ export interface L7PolicyV2Args {
      */
     position?: pulumi.Input<number | undefined>;
     /**
-     * Integer. Requests matching this policy will be\
+     * Integer. Requests matching this policy will be
      * redirected to the specified URL or Prefix URL with the HTTP response code.
      * Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are:
      * 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9

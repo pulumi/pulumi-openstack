@@ -129,10 +129,9 @@ type VolumeSchedulerHint struct {
 	// An instance UUID. The volume should be
 	// scheduled on the same host as the instance.
 	LocalToInstance *string `pulumi:"localToInstance"`
-	// A conditional query that a back-end must pass in
-	// order to host a volume. The query must use the `JsonFilter` syntax
-	// which is described
-	// [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+	// A conditional query that a back-end must satisfy in order
+	// to host a volume. The query must use the `JsonFilter` syntax which is described in the
+	// [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
 	// At this time, only simple queries are supported. Compound queries using
 	// `and`, `or`, or `not` are not supported. An example of a simple query is:
 	Query *string `pulumi:"query"`
@@ -162,10 +161,9 @@ type VolumeSchedulerHintArgs struct {
 	// An instance UUID. The volume should be
 	// scheduled on the same host as the instance.
 	LocalToInstance pulumi.StringPtrInput `pulumi:"localToInstance"`
-	// A conditional query that a back-end must pass in
-	// order to host a volume. The query must use the `JsonFilter` syntax
-	// which is described
-	// [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+	// A conditional query that a back-end must satisfy in order
+	// to host a volume. The query must use the `JsonFilter` syntax which is described in the
+	// [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
 	// At this time, only simple queries are supported. Compound queries using
 	// `and`, `or`, or `not` are not supported. An example of a simple query is:
 	Query pulumi.StringPtrInput `pulumi:"query"`
@@ -243,10 +241,9 @@ func (o VolumeSchedulerHintOutput) LocalToInstance() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VolumeSchedulerHint) *string { return v.LocalToInstance }).(pulumi.StringPtrOutput)
 }
 
-// A conditional query that a back-end must pass in
-// order to host a volume. The query must use the `JsonFilter` syntax
-// which is described
-// [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+// A conditional query that a back-end must satisfy in order
+// to host a volume. The query must use the `JsonFilter` syntax which is described in the
+// [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
 // At this time, only simple queries are supported. Compound queries using
 // `and`, `or`, or `not` are not supported. An example of a simple query is:
 func (o VolumeSchedulerHintOutput) Query() pulumi.StringPtrOutput {

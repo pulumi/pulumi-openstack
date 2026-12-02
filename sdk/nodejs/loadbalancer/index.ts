@@ -40,6 +40,16 @@ export const getLoadbalancerV2: typeof import("./getLoadbalancerV2").getLoadbala
 export const getLoadbalancerV2Output: typeof import("./getLoadbalancerV2").getLoadbalancerV2Output = null as any;
 utilities.lazyLoad(exports, ["getLoadbalancerV2","getLoadbalancerV2Output"], () => require("./getLoadbalancerV2"));
 
+export { GetMemberV2Args, GetMemberV2Result, GetMemberV2OutputArgs } from "./getMemberV2";
+export const getMemberV2: typeof import("./getMemberV2").getMemberV2 = null as any;
+export const getMemberV2Output: typeof import("./getMemberV2").getMemberV2Output = null as any;
+utilities.lazyLoad(exports, ["getMemberV2","getMemberV2Output"], () => require("./getMemberV2"));
+
+export { GetMonitorV2Args, GetMonitorV2Result, GetMonitorV2OutputArgs } from "./getMonitorV2";
+export const getMonitorV2: typeof import("./getMonitorV2").getMonitorV2 = null as any;
+export const getMonitorV2Output: typeof import("./getMonitorV2").getMonitorV2Output = null as any;
+utilities.lazyLoad(exports, ["getMonitorV2","getMonitorV2Output"], () => require("./getMonitorV2"));
+
 export { GetPoolV2Args, GetPoolV2Result, GetPoolV2OutputArgs } from "./getPoolV2";
 export const getPoolV2: typeof import("./getPoolV2").getPoolV2 = null as any;
 export const getPoolV2Output: typeof import("./getPoolV2").getPoolV2Output = null as any;

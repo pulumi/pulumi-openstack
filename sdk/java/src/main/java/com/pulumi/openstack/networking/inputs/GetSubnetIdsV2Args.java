@@ -143,23 +143,31 @@ public final class GetSubnetIdsV2Args extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The name of the subnet.
+     * The name of the subnet. If used, then `nameRegex` cannot be used.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the subnet.
+     * @return The name of the subnet. If used, then `nameRegex` cannot be used.
      * 
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Use regex to match subnet names. If used, then `name` cannot be used.
+     * 
+     */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
+    /**
+     * @return Use regex to match subnet names. If used, then `name` cannot be used.
+     * 
+     */
     public Optional<Output<String>> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -506,7 +514,7 @@ public final class GetSubnetIdsV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name The name of the subnet.
+         * @param name The name of the subnet. If used, then `nameRegex` cannot be used.
          * 
          * @return builder
          * 
@@ -517,7 +525,7 @@ public final class GetSubnetIdsV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name The name of the subnet.
+         * @param name The name of the subnet. If used, then `nameRegex` cannot be used.
          * 
          * @return builder
          * 
@@ -526,11 +534,23 @@ public final class GetSubnetIdsV2Args extends com.pulumi.resources.InvokeArgs {
             return name(Output.of(name));
         }
 
+        /**
+         * @param nameRegex Use regex to match subnet names. If used, then `name` cannot be used.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(@Nullable Output<String> nameRegex) {
             $.nameRegex = nameRegex;
             return this;
         }
 
+        /**
+         * @param nameRegex Use regex to match subnet names. If used, then `name` cannot be used.
+         * 
+         * @return builder
+         * 
+         */
         public Builder nameRegex(String nameRegex) {
             return nameRegex(Output.of(nameRegex));
         }

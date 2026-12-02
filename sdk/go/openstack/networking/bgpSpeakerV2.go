@@ -15,7 +15,7 @@ import (
 // Manages a V2 Neutron BGP Speaker resource within OpenStack.
 //
 // This resource allows you to configure a BGP speaker that can be associated with
-// a BGP peer to exchange routing information.
+// a BGP peer and a dynamic routing agent to exchange routing information.
 //
 // ## Example Usage
 //
@@ -57,6 +57,9 @@ import (
 //				Peers: pulumi.StringArray{
 //					peer1OpestackNetworkingBgpPeerV2.Id,
 //				},
+//				Dragents: pulumi.StringArray{
+//					pulumi.String("0a06490e-3ab9-4dda-9588-e8b7215ff6f1"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -88,6 +91,8 @@ type BgpSpeakerV2 struct {
 	// only populated after the BGP speaker has been created and has established BGP
 	// sessions with its peers.
 	AdvertisedRoutes BgpSpeakerV2AdvertisedRouteArrayOutput `pulumi:"advertisedRoutes"`
+	// A list of dynamic routing agent IDs to associate with the BGP speaker.
+	Dragents pulumi.StringArrayOutput `pulumi:"dragents"`
 	// The IP version of the BGP speaker. Valid values are
 	// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
 	IpVersion pulumi.IntPtrOutput `pulumi:"ipVersion"`
@@ -155,6 +160,8 @@ type bgpSpeakerV2State struct {
 	// only populated after the BGP speaker has been created and has established BGP
 	// sessions with its peers.
 	AdvertisedRoutes []BgpSpeakerV2AdvertisedRoute `pulumi:"advertisedRoutes"`
+	// A list of dynamic routing agent IDs to associate with the BGP speaker.
+	Dragents []string `pulumi:"dragents"`
 	// The IP version of the BGP speaker. Valid values are
 	// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
 	IpVersion *int `pulumi:"ipVersion"`
@@ -190,6 +197,8 @@ type BgpSpeakerV2State struct {
 	// only populated after the BGP speaker has been created and has established BGP
 	// sessions with its peers.
 	AdvertisedRoutes BgpSpeakerV2AdvertisedRouteArrayInput
+	// A list of dynamic routing agent IDs to associate with the BGP speaker.
+	Dragents pulumi.StringArrayInput
 	// The IP version of the BGP speaker. Valid values are
 	// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
 	IpVersion pulumi.IntPtrInput
@@ -230,6 +239,8 @@ type bgpSpeakerV2Args struct {
 	// A boolean value indicating whether to
 	// advertise tenant networks. Defaults to `true`.
 	AdvertiseTenantNetworks *bool `pulumi:"advertiseTenantNetworks"`
+	// A list of dynamic routing agent IDs to associate with the BGP speaker.
+	Dragents []string `pulumi:"dragents"`
 	// The IP version of the BGP speaker. Valid values are
 	// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
 	IpVersion *int `pulumi:"ipVersion"`
@@ -261,6 +272,8 @@ type BgpSpeakerV2Args struct {
 	// A boolean value indicating whether to
 	// advertise tenant networks. Defaults to `true`.
 	AdvertiseTenantNetworks pulumi.BoolPtrInput
+	// A list of dynamic routing agent IDs to associate with the BGP speaker.
+	Dragents pulumi.StringArrayInput
 	// The IP version of the BGP speaker. Valid values are
 	// `4` or `6`. Defaults to `4`. Changing this creates a new BGP speaker.
 	IpVersion pulumi.IntPtrInput
@@ -389,6 +402,11 @@ func (o BgpSpeakerV2Output) AdvertiseTenantNetworks() pulumi.BoolOutput {
 // sessions with its peers.
 func (o BgpSpeakerV2Output) AdvertisedRoutes() BgpSpeakerV2AdvertisedRouteArrayOutput {
 	return o.ApplyT(func(v *BgpSpeakerV2) BgpSpeakerV2AdvertisedRouteArrayOutput { return v.AdvertisedRoutes }).(BgpSpeakerV2AdvertisedRouteArrayOutput)
+}
+
+// A list of dynamic routing agent IDs to associate with the BGP speaker.
+func (o BgpSpeakerV2Output) Dragents() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *BgpSpeakerV2) pulumi.StringArrayOutput { return v.Dragents }).(pulumi.StringArrayOutput)
 }
 
 // The IP version of the BGP speaker. Valid values are

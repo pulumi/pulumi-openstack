@@ -44,12 +44,12 @@ public final class InstanceSchedulerHint {
      */
     private @Nullable String group;
     /**
-     * @return A conditional query that a compute node must pass in
-     * order to host an instance. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-     * At this time, only simple queries are supported. Compound queries using
-     * `and`, `or`, or `not` are not supported. An example of a simple query is:
+     * @return A conditional query that a compute node must satisfy in
+     * order to host an instance. The query must use the `JsonFilter` syntax, which is
+     * described in the
+     * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+     * At this time, only simple queries are supported. Compound queries using `and`,
+     * `or`, or `not` are not supported. An example of a simple query is:
      * 
      */
     private @Nullable List<String> queries;
@@ -107,12 +107,12 @@ public final class InstanceSchedulerHint {
         return Optional.ofNullable(this.group);
     }
     /**
-     * @return A conditional query that a compute node must pass in
-     * order to host an instance. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-     * At this time, only simple queries are supported. Compound queries using
-     * `and`, `or`, or `not` are not supported. An example of a simple query is:
+     * @return A conditional query that a compute node must satisfy in
+     * order to host an instance. The query must use the `JsonFilter` syntax, which is
+     * described in the
+     * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+     * At this time, only simple queries are supported. Compound queries using `and`,
+     * `or`, or `not` are not supported. An example of a simple query is:
      * 
      */
     public List<String> queries() {

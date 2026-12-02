@@ -101,15 +101,14 @@ export namespace blockstorage {
          */
         localToInstance?: string;
         /**
-         * A conditional query that a back-end must pass in
-         * order to host a volume. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+         * A conditional query that a back-end must satisfy in order
+         * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+         * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
          * At this time, only simple queries are supported. Compound queries using
          * `and`, `or`, or `not` are not supported. An example of a simple query is:
          *
-         * ```
-         * [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+         * ```json
+         * ["=", "$backend_id", "rbd:vol@ceph#cloud"]
          * ```
          */
         query?: string;
@@ -290,14 +289,14 @@ export namespace compute {
          */
         group?: string;
         /**
-         * A conditional query that a compute node must pass in
-         * order to host an instance. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-         * At this time, only simple queries are supported. Compound queries using
-         * `and`, `or`, or `not` are not supported. An example of a simple query is:
+         * A conditional query that a compute node must satisfy in
+         * order to host an instance. The query must use the `JsonFilter` syntax, which is
+         * described in the
+         * [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+         * At this time, only simple queries are supported. Compound queries using `and`,
+         * `or`, or `not` are not supported. An example of a simple query is:
          *
-         * ```
+         * ```json
          * [">=", "$free_ram_mb", "1024"]
          * ```
          */
@@ -585,7 +584,9 @@ export namespace keymanager {
 
     export interface ContainerV1SecretRef {
         /**
-         * The name of the secret reference. The reference names must correspond the container type, more details are available [here](https://docs.openstack.org/barbican/stein/api/reference/containers.html).
+         * The name of the secret reference.
+         * The reference name must correspond the container type. See the
+         * [Barbican container reference documentation][barbican-containers].
          */
         name?: string;
         /**
@@ -739,6 +740,10 @@ export namespace loadbalancer {
         id: string;
     }
 
+    export interface GetMonitorV2Pool {
+        id: string;
+    }
+
     export interface GetPoolV2Listener {
         id: string;
     }
@@ -863,6 +868,11 @@ export namespace loadbalancer {
 
 export namespace networking {
     export interface BgpSpeakerV2AdvertisedRoute {
+        destination: string;
+        nextHop: string;
+    }
+
+    export interface GetBgpSpeakerV2AdvertisedRoute {
         destination: string;
         nextHop: string;
     }

@@ -145,6 +145,8 @@ import javax.annotation.Nullable;
  * $ pulumi import openstack:loadbalancer/listener:Listener listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a
  * ```
  * 
+ * [octavia-tls-guide]: https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer
+ * 
  */
 @ResourceType(type="openstack:loadbalancer/listener:Listener")
 public class Listener extends com.pulumi.resources.CustomResource {
@@ -294,10 +296,9 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * A reference to a Barbican Secrets
-     * container which stores TLS information. This is required if the protocol is
-     * `TERMINATED_HTTPS`. See
-     * [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-     * for more information.
+     * container that stores TLS information. This is required when the protocol is
+     * `TERMINATED_HTTPS`. For more information, see the
+     * [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
      * 
      */
     @Export(name="defaultTlsContainerRef", refs={String.class}, tree="[0]")
@@ -305,10 +306,9 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return A reference to a Barbican Secrets
-     * container which stores TLS information. This is required if the protocol is
-     * `TERMINATED_HTTPS`. See
-     * [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-     * for more information.
+     * container that stores TLS information. This is required when the protocol is
+     * `TERMINATED_HTTPS`. For more information, see the
+     * [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
      * 
      */
     public Output<Optional<String>> defaultTlsContainerRef() {
@@ -502,9 +502,8 @@ public class Listener extends com.pulumi.resources.CustomResource {
     }
     /**
      * A list of references to Barbican Secrets
-     * containers which store SNI information. See
-     * [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-     * for more information.
+     * containers that store SNI information. For more information, see the
+     * [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
      * 
      */
     @Export(name="sniContainerRefs", refs={List.class,String.class}, tree="[0,1]")
@@ -512,9 +511,8 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     /**
      * @return A list of references to Barbican Secrets
-     * containers which store SNI information. See
-     * [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer)
-     * for more information.
+     * containers that store SNI information. For more information, see the
+     * [Octavia TLS-terminated HTTPS load balancer guide][octavia-tls-guide].
      * 
      */
     public Output<Optional<List<String>>> sniContainerRefs() {
@@ -621,7 +619,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     /**
      * List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */
@@ -631,7 +629,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     /**
      * @return List of ciphers in OpenSSL format
      * (colon-separated). See
-     * https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+     * &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
      * Supported only in **Octavia minor version &gt;= 2.15**.
      * 
      */

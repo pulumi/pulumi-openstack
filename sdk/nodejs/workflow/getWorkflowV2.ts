@@ -2,10 +2,10 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as utilities from "./utilities";
+import * as utilities from "../utilities";
 
 /**
- * Use this data source to get the ID of an available workflow.
+ * Use this data source to get the ID of an available Mistral workflow.
  *
  * ## Example Usage
  *
@@ -13,15 +13,15 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as openstack from "@pulumi/openstack";
  *
- * const workflow1 = openstack.getWorkflowWorkflowV2({
- *     name: "workflow_1",
+ * const helloWorkflow = openstack.workflow.getWorkflowV2({
+ *     name: "hello_workflow",
  * });
  * ```
  */
-export function getWorkflowWorkflowV2(args?: GetWorkflowWorkflowV2Args, opts?: pulumi.InvokeOptions): Promise<GetWorkflowWorkflowV2Result> {
+export function getWorkflowV2(args?: GetWorkflowV2Args, opts?: pulumi.InvokeOptions): Promise<GetWorkflowV2Result> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2", {
+    return pulumi.runtime.invoke("openstack:workflow/getWorkflowV2:getWorkflowV2", {
         "name": args.name,
         "namespace": args.namespace,
         "projectId": args.projectId,
@@ -30,9 +30,9 @@ export function getWorkflowWorkflowV2(args?: GetWorkflowWorkflowV2Args, opts?: p
 }
 
 /**
- * A collection of arguments for invoking getWorkflowWorkflowV2.
+ * A collection of arguments for invoking getWorkflowV2.
  */
-export interface GetWorkflowWorkflowV2Args {
+export interface GetWorkflowV2Args {
     /**
      * The name of the workflow.
      */
@@ -53,9 +53,9 @@ export interface GetWorkflowWorkflowV2Args {
 }
 
 /**
- * A collection of values returned by getWorkflowWorkflowV2.
+ * A collection of values returned by getWorkflowV2.
  */
-export interface GetWorkflowWorkflowV2Result {
+export interface GetWorkflowV2Result {
     /**
      * The date the workflow was created.
      */
@@ -98,7 +98,7 @@ export interface GetWorkflowWorkflowV2Result {
     readonly tags: string[];
 }
 /**
- * Use this data source to get the ID of an available workflow.
+ * Use this data source to get the ID of an available Mistral workflow.
  *
  * ## Example Usage
  *
@@ -106,15 +106,15 @@ export interface GetWorkflowWorkflowV2Result {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as openstack from "@pulumi/openstack";
  *
- * const workflow1 = openstack.getWorkflowWorkflowV2({
- *     name: "workflow_1",
+ * const helloWorkflow = openstack.workflow.getWorkflowV2({
+ *     name: "hello_workflow",
  * });
  * ```
  */
-export function getWorkflowWorkflowV2Output(args?: GetWorkflowWorkflowV2OutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWorkflowWorkflowV2Result> {
+export function getWorkflowV2Output(args?: GetWorkflowV2OutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWorkflowV2Result> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("openstack:index/getWorkflowWorkflowV2:getWorkflowWorkflowV2", {
+    return pulumi.runtime.invokeOutput("openstack:workflow/getWorkflowV2:getWorkflowV2", {
         "name": args.name,
         "namespace": args.namespace,
         "projectId": args.projectId,
@@ -123,9 +123,9 @@ export function getWorkflowWorkflowV2Output(args?: GetWorkflowWorkflowV2OutputAr
 }
 
 /**
- * A collection of arguments for invoking getWorkflowWorkflowV2.
+ * A collection of arguments for invoking getWorkflowV2.
  */
-export interface GetWorkflowWorkflowV2OutputArgs {
+export interface GetWorkflowV2OutputArgs {
     /**
      * The name of the workflow.
      */

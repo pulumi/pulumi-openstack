@@ -156,7 +156,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         /// <summary>
         /// List of ciphers in OpenSSL format
         /// (colon-separated). See
-        /// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        /// &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
         /// Supported only in **Octavia minor version &gt;= 2.15**.
         /// </summary>
         [Output("tlsCiphers")]
@@ -349,7 +349,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         /// <summary>
         /// List of ciphers in OpenSSL format
         /// (colon-separated). See
-        /// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        /// &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
         /// Supported only in **Octavia minor version &gt;= 2.15**.
         /// </summary>
         [Input("tlsCiphers")]
@@ -510,7 +510,7 @@ namespace Pulumi.OpenStack.LoadBalancer
         /// <summary>
         /// List of ciphers in OpenSSL format
         /// (colon-separated). See
-        /// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+        /// &lt;https://docs.openssl.org/1.1.1/man1/ciphers/&gt; for more information.
         /// Supported only in **Octavia minor version &gt;= 2.15**.
         /// </summary>
         [Input("tlsCiphers")]

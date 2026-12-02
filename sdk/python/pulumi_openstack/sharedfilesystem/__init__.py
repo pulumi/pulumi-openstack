@@ -14,5 +14,7 @@ from .security_service import *
 from .share import *
 from .share_access import *
 from .share_network import *
+from .sharetype_access_v2 import *
+from .sharetype_v2 import *
 from ._inputs import *
 from . import outputs

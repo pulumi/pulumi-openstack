@@ -69,10 +69,9 @@ public final class VolumeSchedulerHintArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * A conditional query that a back-end must pass in
-     * order to host a volume. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+     * A conditional query that a back-end must satisfy in order
+     * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+     * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
      * At this time, only simple queries are supported. Compound queries using
      * `and`, `or`, or `not` are not supported. An example of a simple query is:
      * 
@@ -81,10 +80,9 @@ public final class VolumeSchedulerHintArgs extends com.pulumi.resources.Resource
     private @Nullable Output<String> query;
 
     /**
-     * @return A conditional query that a back-end must pass in
-     * order to host a volume. The query must use the `JsonFilter` syntax
-     * which is described
-     * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+     * @return A conditional query that a back-end must satisfy in order
+     * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+     * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
      * At this time, only simple queries are supported. Compound queries using
      * `and`, `or`, or `not` are not supported. An example of a simple query is:
      * 
@@ -219,10 +217,9 @@ public final class VolumeSchedulerHintArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param query A conditional query that a back-end must pass in
-         * order to host a volume. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+         * @param query A conditional query that a back-end must satisfy in order
+         * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+         * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
          * At this time, only simple queries are supported. Compound queries using
          * `and`, `or`, or `not` are not supported. An example of a simple query is:
          * 
@@ -235,10 +232,9 @@ public final class VolumeSchedulerHintArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param query A conditional query that a back-end must pass in
-         * order to host a volume. The query must use the `JsonFilter` syntax
-         * which is described
-         * [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+         * @param query A conditional query that a back-end must satisfy in order
+         * to host a volume. The query must use the `JsonFilter` syntax which is described in the
+         * [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
          * At this time, only simple queries are supported. Compound queries using
          * `and`, `or`, or `not` are not supported. An example of a simple query is:
          * 

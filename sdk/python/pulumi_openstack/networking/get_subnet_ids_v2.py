@@ -264,7 +264,8 @@ def get_subnet_ids_v2(cidr: Optional[_builtins.str] = None,
            `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
     :param _builtins.str ipv6_ra_mode: The IPv6 Router Advertisement mode. Valid values
            are `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
-    :param _builtins.str name: The name of the subnet.
+    :param _builtins.str name: The name of the subnet. If used, then `name_regex` cannot be used.
+    :param _builtins.str name_regex: Use regex to match subnet names. If used, then `name` cannot be used.
     :param _builtins.str network_id: The ID of the network the subnet belongs to.
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve subnet ids. If omitted, the
@@ -365,7 +366,8 @@ def get_subnet_ids_v2_output(cidr: pulumi.Input[Optional[Optional[_builtins.str]
            `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
     :param _builtins.str ipv6_ra_mode: The IPv6 Router Advertisement mode. Valid values
            are `dhcpv6-stateful`, `dhcpv6-stateless`, or `slaac`.
-    :param _builtins.str name: The name of the subnet.
+    :param _builtins.str name: The name of the subnet. If used, then `name_regex` cannot be used.
+    :param _builtins.str name_regex: Use regex to match subnet names. If used, then `name` cannot be used.
     :param _builtins.str network_id: The ID of the network the subnet belongs to.
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve subnet ids. If omitted, the

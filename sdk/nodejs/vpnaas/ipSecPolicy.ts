@@ -66,11 +66,11 @@ export class IpSecPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
-    declare public readonly authAlgorithm: pulumi.Output<string>;
+    declare public readonly authAlgorithm: pulumi.Output<string | undefined>;
     /**
      * The human-readable description for the policy.
      * Changing this updates the description of the existing policy.
@@ -82,11 +82,11 @@ export class IpSecPolicy extends pulumi.CustomResource {
      */
     declare public readonly encapsulationMode: pulumi.Output<string>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */
-    declare public readonly encryptionAlgorithm: pulumi.Output<string>;
+    declare public readonly encryptionAlgorithm: pulumi.Output<string | undefined>;
     /**
      * The lifetime of the security association. Consists of Unit and Value.
      */
@@ -171,8 +171,8 @@ export class IpSecPolicy extends pulumi.CustomResource {
  */
 export interface IpSecPolicyState {
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
     authAlgorithm?: pulumi.Input<string | undefined>;
@@ -187,7 +187,7 @@ export interface IpSecPolicyState {
      */
     encapsulationMode?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */
@@ -234,8 +234,8 @@ export interface IpSecPolicyState {
  */
 export interface IpSecPolicyArgs {
     /**
-     * The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-     * aes-xcbc, aes-cmac. Default is sha1.
+     * The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+     * aes-xcbc, aes-cmac. Default is sha256.
      * Changing this updates the algorithm of the existing policy.
      */
     authAlgorithm?: pulumi.Input<string | undefined>;
@@ -250,7 +250,7 @@ export interface IpSecPolicyArgs {
      */
     encapsulationMode?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+     * The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
      * aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
      * The default value is aes-128. Changing this updates the existing policy.
      */

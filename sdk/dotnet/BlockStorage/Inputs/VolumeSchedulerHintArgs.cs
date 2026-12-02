@@ -46,15 +46,14 @@ namespace Pulumi.OpenStack.BlockStorage.Inputs
         public Input<string>? LocalToInstance { get; set; }
 
         /// <summary>
-        /// A conditional query that a back-end must pass in
-        /// order to host a volume. The query must use the `JsonFilter` syntax
-        /// which is described
-        /// [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter).
+        /// A conditional query that a back-end must satisfy in order
+        /// to host a volume. The query must use the `JsonFilter` syntax which is described in the
+        /// [Cinder scheduler JsonFilter documentation][cinder-jsonfilter].
         /// At this time, only simple queries are supported. Compound queries using
         /// `And`, `Or`, or `Not` are not supported. An example of a simple query is:
         /// 
-        /// ```
-        /// [“=”, “$backend_id”, “rbd:vol@ceph#cloud”]
+        /// ```json
+        /// ["=", "$backend_id", "rbd:vol@ceph#cloud"]
         /// ```
         /// </summary>
         [Input("query")]

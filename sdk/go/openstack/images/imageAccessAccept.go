@@ -57,7 +57,7 @@ import (
 // Image access acceptance status can be imported using the `imageId`, e.g.
 //
 // ```sh
-// $ terraform import openstack_images_image_access_accept_v2 89c60255-9bd6-460c-822a-e2b959ede9d2
+// terraform import openstack_images_image_access_accept_v2 89c60255-9bd6-460c-822a-e2b959ede9d2
 // ```
 type ImageAccessAccept struct {
 	pulumi.CustomResourceState

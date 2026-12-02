@@ -849,6 +849,100 @@ func (o GetLoadbalancerV2PoolArrayOutput) Index(i pulumi.IntInput) GetLoadbalanc
 	}).(GetLoadbalancerV2PoolOutput)
 }
 
+type GetMonitorV2Pool struct {
+	Id string `pulumi:"id"`
+}
+
+// GetMonitorV2PoolInput is an input type that accepts GetMonitorV2PoolArgs and GetMonitorV2PoolOutput values.
+// You can construct a concrete instance of `GetMonitorV2PoolInput` via:
+//
+//	GetMonitorV2PoolArgs{...}
+type GetMonitorV2PoolInput interface {
+	pulumi.Input
+
+	ToGetMonitorV2PoolOutput() GetMonitorV2PoolOutput
+	ToGetMonitorV2PoolOutputWithContext(context.Context) GetMonitorV2PoolOutput
+}
+
+type GetMonitorV2PoolArgs struct {
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetMonitorV2PoolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorV2Pool)(nil)).Elem()
+}
+
+func (i GetMonitorV2PoolArgs) ToGetMonitorV2PoolOutput() GetMonitorV2PoolOutput {
+	return i.ToGetMonitorV2PoolOutputWithContext(context.Background())
+}
+
+func (i GetMonitorV2PoolArgs) ToGetMonitorV2PoolOutputWithContext(ctx context.Context) GetMonitorV2PoolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorV2PoolOutput)
+}
+
+// GetMonitorV2PoolArrayInput is an input type that accepts GetMonitorV2PoolArray and GetMonitorV2PoolArrayOutput values.
+// You can construct a concrete instance of `GetMonitorV2PoolArrayInput` via:
+//
+//	GetMonitorV2PoolArray{ GetMonitorV2PoolArgs{...} }
+type GetMonitorV2PoolArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorV2PoolArrayOutput() GetMonitorV2PoolArrayOutput
+	ToGetMonitorV2PoolArrayOutputWithContext(context.Context) GetMonitorV2PoolArrayOutput
+}
+
+type GetMonitorV2PoolArray []GetMonitorV2PoolInput
+
+func (GetMonitorV2PoolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorV2Pool)(nil)).Elem()
+}
+
+func (i GetMonitorV2PoolArray) ToGetMonitorV2PoolArrayOutput() GetMonitorV2PoolArrayOutput {
+	return i.ToGetMonitorV2PoolArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorV2PoolArray) ToGetMonitorV2PoolArrayOutputWithContext(ctx context.Context) GetMonitorV2PoolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorV2PoolArrayOutput)
+}
+
+type GetMonitorV2PoolOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorV2PoolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorV2Pool)(nil)).Elem()
+}
+
+func (o GetMonitorV2PoolOutput) ToGetMonitorV2PoolOutput() GetMonitorV2PoolOutput {
+	return o
+}
+
+func (o GetMonitorV2PoolOutput) ToGetMonitorV2PoolOutputWithContext(ctx context.Context) GetMonitorV2PoolOutput {
+	return o
+}
+
+func (o GetMonitorV2PoolOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorV2Pool) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetMonitorV2PoolArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorV2PoolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorV2Pool)(nil)).Elem()
+}
+
+func (o GetMonitorV2PoolArrayOutput) ToGetMonitorV2PoolArrayOutput() GetMonitorV2PoolArrayOutput {
+	return o
+}
+
+func (o GetMonitorV2PoolArrayOutput) ToGetMonitorV2PoolArrayOutputWithContext(ctx context.Context) GetMonitorV2PoolArrayOutput {
+	return o
+}
+
+func (o GetMonitorV2PoolArrayOutput) Index(i pulumi.IntInput) GetMonitorV2PoolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorV2Pool {
+		return vs[0].([]GetMonitorV2Pool)[vs[1].(int)]
+	}).(GetMonitorV2PoolOutput)
+}
+
 type GetPoolV2Listener struct {
 	Id string `pulumi:"id"`
 }
@@ -1363,6 +1457,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2ListenerArrayInput)(nil)).Elem(), GetLoadbalancerV2ListenerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2PoolInput)(nil)).Elem(), GetLoadbalancerV2PoolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2PoolArrayInput)(nil)).Elem(), GetLoadbalancerV2PoolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorV2PoolInput)(nil)).Elem(), GetMonitorV2PoolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorV2PoolArrayInput)(nil)).Elem(), GetMonitorV2PoolArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2ListenerInput)(nil)).Elem(), GetPoolV2ListenerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2ListenerArrayInput)(nil)).Elem(), GetPoolV2ListenerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2LoadbalancerInput)(nil)).Elem(), GetPoolV2LoadbalancerArgs{})
@@ -1385,6 +1481,8 @@ func init() {
 	pulumi.RegisterOutputType(GetLoadbalancerV2ListenerArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerV2PoolOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerV2PoolArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorV2PoolOutput{})
+	pulumi.RegisterOutputType(GetMonitorV2PoolArrayOutput{})
 	pulumi.RegisterOutputType(GetPoolV2ListenerOutput{})
 	pulumi.RegisterOutputType(GetPoolV2ListenerArrayOutput{})
 	pulumi.RegisterOutputType(GetPoolV2LoadbalancerOutput{})

@@ -162,6 +162,7 @@ namespace Pulumi.OpenStack.ObjectStorage
     /// This resource can be imported by specifying the name of the container:
     /// 
     /// Some attributes can't be imported :
+    /// 
     /// * `ForceDestroy`
     /// * `ContentType`
     /// * `Metadata`

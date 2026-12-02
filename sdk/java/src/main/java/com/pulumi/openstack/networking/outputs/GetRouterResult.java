@@ -50,6 +50,11 @@ public final class GetRouterResult {
      */
     private String externalQosPolicyId;
     /**
+     * @return The flavor ID of the router.
+     * 
+     */
+    private String flavorId;
+    /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
@@ -119,6 +124,13 @@ public final class GetRouterResult {
         return this.externalQosPolicyId;
     }
     /**
+     * @return The flavor ID of the router.
+     * 
+     */
+    public String flavorId() {
+        return this.flavorId;
+    }
+    /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
@@ -169,6 +181,7 @@ public final class GetRouterResult {
         private List<GetRouterExternalFixedIp> externalFixedIps;
         private String externalNetworkId;
         private String externalQosPolicyId;
+        private String flavorId;
         private String id;
         private @Nullable String name;
         private @Nullable String region;
@@ -189,6 +202,7 @@ public final class GetRouterResult {
     	      this.externalFixedIps = defaults.externalFixedIps;
     	      this.externalNetworkId = defaults.externalNetworkId;
     	      this.externalQosPolicyId = defaults.externalQosPolicyId;
+    	      this.flavorId = defaults.flavorId;
     	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.region = defaults.region;
@@ -275,6 +289,14 @@ public final class GetRouterResult {
             return this;
         }
         @CustomType.Setter
+        public Builder flavorId(String flavorId) {
+            if (flavorId == null) {
+              throw new MissingRequiredPropertyException("GetRouterResult", "flavorId");
+            }
+            this.flavorId = flavorId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetRouterResult", "id");
@@ -343,6 +365,7 @@ public final class GetRouterResult {
             _resultValue.externalFixedIps = externalFixedIps;
             _resultValue.externalNetworkId = externalNetworkId;
             _resultValue.externalQosPolicyId = externalQosPolicyId;
+            _resultValue.flavorId = flavorId;
             _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.region = region;

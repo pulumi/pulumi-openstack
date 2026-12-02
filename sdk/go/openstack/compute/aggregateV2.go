@@ -79,11 +79,13 @@ import (
 // ## Import
 //
 // You can import an existing Host Aggregate by their ID.
+//
 // ```sh
 // $ pulumi import openstack:compute/aggregateV2:AggregateV2 myaggregate 24
 // ```
 //
 // The ID can be obtained with an openstack command:
+//
 // ```sh
 // $ openstack aggregate list
 // +----+------+-------------------+

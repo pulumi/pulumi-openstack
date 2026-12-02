@@ -74,7 +74,7 @@ class ProviderArgs:
                from the Keystone catalog
         :param pulumi.Input[_builtins.bool] insecure: Trust self-signed certificates.
         :param pulumi.Input[_builtins.str] key: A client private key to authenticate with.
-        :param pulumi.Input[_builtins.int] max_retries: How many times HTTP connection should be retried until giving up.
+        :param pulumi.Input[_builtins.int] max_retries: How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
         :param pulumi.Input[_builtins.str] password: Password to login with.
         :param pulumi.Input[_builtins.str] project_domain_id: The ID of the domain where the proejct resides (Identity v3).
         :param pulumi.Input[_builtins.str] project_domain_name: The name of the domain where the project resides (Identity v3).
@@ -391,7 +391,7 @@ class ProviderArgs:
     @pulumi.getter(name="maxRetries")
     def max_retries(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How many times HTTP connection should be retried until giving up.
+        How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
         """
         return pulumi.get(self, "max_retries")
 
@@ -627,7 +627,7 @@ class Provider(pulumi.ProviderResource):
                from the Keystone catalog
         :param pulumi.Input[_builtins.bool] insecure: Trust self-signed certificates.
         :param pulumi.Input[_builtins.str] key: A client private key to authenticate with.
-        :param pulumi.Input[_builtins.int] max_retries: How many times HTTP connection should be retried until giving up.
+        :param pulumi.Input[_builtins.int] max_retries: How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
         :param pulumi.Input[_builtins.str] password: Password to login with.
         :param pulumi.Input[_builtins.str] project_domain_id: The ID of the domain where the proejct resides (Identity v3).
         :param pulumi.Input[_builtins.str] project_domain_name: The name of the domain where the project resides (Identity v3).

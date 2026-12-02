@@ -128,6 +128,13 @@ namespace Pulumi.OpenStack.Networking
         public Output<ImmutableArray<string>> ExternalSubnetIds { get; private set; } = null!;
 
         /// <summary>
+        /// The flavor ID to use for the router. Changing this
+        /// creates a new router.
+        /// </summary>
+        [Output("flavorId")]
+        public Output<string?> FlavorId { get; private set; } = null!;
+
+        /// <summary>
         /// A unique name for the router. Changing this
         /// updates the `Name` of an existing router.
         /// </summary>
@@ -311,6 +318,13 @@ namespace Pulumi.OpenStack.Networking
         }
 
         /// <summary>
+        /// The flavor ID to use for the router. Changing this
+        /// creates a new router.
+        /// </summary>
+        [Input("flavorId")]
+        public Input<string>? FlavorId { get; set; }
+
+        /// <summary>
         /// A unique name for the router. Changing this
         /// updates the `Name` of an existing router.
         /// </summary>
@@ -479,6 +493,13 @@ namespace Pulumi.OpenStack.Networking
             get => _externalSubnetIds ?? (_externalSubnetIds = new InputList<string>());
             set => _externalSubnetIds = value;
         }
+
+        /// <summary>
+        /// The flavor ID to use for the router. Changing this
+        /// creates a new router.
+        /// </summary>
+        [Input("flavorId")]
+        public Input<string>? FlavorId { get; set; }
 
         /// <summary>
         /// A unique name for the router. Changing this

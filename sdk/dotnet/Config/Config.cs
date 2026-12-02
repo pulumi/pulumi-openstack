@@ -214,7 +214,7 @@ namespace Pulumi.OpenStack
 
         private static readonly __Value<int?> _maxRetries = new __Value<int?>(() => __config.GetInt32("maxRetries"));
         /// <summary>
-        /// How many times HTTP connection should be retried until giving up.
+        /// How many times HTTP connections, 429 Too Many Requests responses and 408 Request Timeout responses to GET/HEAD requests should be retried until giving up.
         /// </summary>
         public static int? MaxRetries
         {

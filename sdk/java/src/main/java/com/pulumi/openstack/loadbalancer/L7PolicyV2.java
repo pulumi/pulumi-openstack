@@ -202,7 +202,7 @@ public class L7PolicyV2 extends com.pulumi.resources.CustomResource {
         return this.position;
     }
     /**
-     * Integer. Requests matching this policy will be&#92;
+     * Integer. Requests matching this policy will be
      * redirected to the specified URL or Prefix URL with the HTTP response code.
      * Valid if action is REDIRECT&#92;_TO&#92;_URL or REDIRECT&#92;_PREFIX. Valid options are:
      * 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9
@@ -212,7 +212,7 @@ public class L7PolicyV2 extends com.pulumi.resources.CustomResource {
     private Output<Integer> redirectHttpCode;
 
     /**
-     * @return Integer. Requests matching this policy will be&#92;
+     * @return Integer. Requests matching this policy will be
      * redirected to the specified URL or Prefix URL with the HTTP response code.
      * Valid if action is REDIRECT&#92;_TO&#92;_URL or REDIRECT&#92;_PREFIX. Valid options are:
      * 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9

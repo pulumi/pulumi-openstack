@@ -15,7 +15,7 @@ import (
 //
 // ## Example Usage
 //
-// ### Compute service API version 2.63 or below:
+// ### Compute service API version 2.63 or below
 //
 // ```go
 // package main
@@ -60,7 +60,7 @@ import (
 //
 // ```
 //
-// ### Compute service API version 2.64 or above:
+// ### Compute service API version 2.64 or above
 //
 // ```go
 // package main

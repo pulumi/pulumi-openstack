@@ -172,6 +172,8 @@ import javax.annotation.Nullable;
  * $ pulumi import openstack:keymanager/containerV1:ContainerV1 container_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
  * ```
  * 
+ * [barbican-containers]: https://docs.openstack.org/barbican/latest/api/reference/containers.html
+ * 
  */
 @ResourceType(type="openstack:keymanager/containerV1:ContainerV1")
 public class ContainerV1 extends com.pulumi.resources.CustomResource {

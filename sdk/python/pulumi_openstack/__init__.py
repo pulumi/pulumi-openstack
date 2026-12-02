@@ -13,7 +13,6 @@ from .bgpvpn_v2 import *
 from .get_fw_group_v2 import *
 from .get_fw_policy_v2 import *
 from .get_fw_rule_v2 import *
-from .get_workflow_workflow_v2 import *
 from .lb_flavorprofile_v2 import *
 from .lb_loadbalancer_v2 import *
 from .provider import *
@@ -58,6 +57,8 @@ if typing.TYPE_CHECKING:
     sharedfilesystem = __sharedfilesystem
     import pulumi_openstack.vpnaas as __vpnaas
     vpnaas = __vpnaas
+    import pulumi_openstack.workflow as __workflow
+    workflow = __workflow
 else:
     bgpvpn = _utilities.lazy_import('pulumi_openstack.bgpvpn')
     blockstorage = _utilities.lazy_import('pulumi_openstack.blockstorage')
@@ -76,6 +77,7 @@ else:
     orchestration = _utilities.lazy_import('pulumi_openstack.orchestration')
     sharedfilesystem = _utilities.lazy_import('pulumi_openstack.sharedfilesystem')
     vpnaas = _utilities.lazy_import('pulumi_openstack.vpnaas')
+    workflow = _utilities.lazy_import('pulumi_openstack.workflow')
 
 _utilities.register(
     resource_modules="""
@@ -954,6 +956,22 @@ _utilities.register(
  },
  {
   "pkg": "openstack",
+  "mod": "sharedfilesystem/sharetypeAccessV2",
+  "fqn": "pulumi_openstack.sharedfilesystem",
+  "classes": {
+   "openstack:sharedfilesystem/sharetypeAccessV2:SharetypeAccessV2": "SharetypeAccessV2"
+  }
+ },
+ {
+  "pkg": "openstack",
+  "mod": "sharedfilesystem/sharetypeV2",
+  "fqn": "pulumi_openstack.sharedfilesystem",
+  "classes": {
+   "openstack:sharedfilesystem/sharetypeV2:SharetypeV2": "SharetypeV2"
+  }
+ },
+ {
+  "pkg": "openstack",
   "mod": "vpnaas/endpointGroup",
   "fqn": "pulumi_openstack.vpnaas",
   "classes": {
@@ -990,6 +1008,14 @@ _utilities.register(
   "fqn": "pulumi_openstack.vpnaas",
   "classes": {
    "openstack:vpnaas/siteConnection:SiteConnection": "SiteConnection"
+  }
+ },
+ {
+  "pkg": "openstack",
+  "mod": "workflow/cronTriggerV2",
+  "fqn": "pulumi_openstack.workflow",
+  "classes": {
+   "openstack:workflow/cronTriggerV2:CronTriggerV2": "CronTriggerV2"
   }
  }
 ]

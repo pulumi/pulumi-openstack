@@ -549,14 +549,14 @@ class InstanceSchedulerHintArgsDict(TypedDict):
     """
     queries: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A conditional query that a compute node must pass in
-    order to host an instance. The query must use the `JsonFilter` syntax
-    which is described
-    [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-    At this time, only simple queries are supported. Compound queries using
-    `and`, `or`, or `not` are not supported. An example of a simple query is:
+    A conditional query that a compute node must satisfy in
+    order to host an instance. The query must use the `JsonFilter` syntax, which is
+    described in the
+    [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+    At this time, only simple queries are supported. Compound queries using `and`,
+    `or`, or `not` are not supported. An example of a simple query is:
 
-    ```
+    ```json
     [">=", "$free_ram_mb", "1024"]
     ```
     """
@@ -592,14 +592,14 @@ class InstanceSchedulerHintArgs:
         :param pulumi.Input[_builtins.str] group: A UUID of a Server Group. The instance will be placed
                into that group. See reference
                for details on managing servergroup resources
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] queries: A conditional query that a compute node must pass in
-               order to host an instance. The query must use the `JsonFilter` syntax
-               which is described
-               [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-               At this time, only simple queries are supported. Compound queries using
-               `and`, `or`, or `not` are not supported. An example of a simple query is:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] queries: A conditional query that a compute node must satisfy in
+               order to host an instance. The query must use the `JsonFilter` syntax, which is
+               described in the
+               [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+               At this time, only simple queries are supported. Compound queries using `and`,
+               `or`, or `not` are not supported. An example of a simple query is:
                
-               ```
+               ```json
                [">=", "$free_ram_mb", "1024"]
                ```
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] same_hosts: A list of instance UUIDs. The instance will be
@@ -692,14 +692,14 @@ class InstanceSchedulerHintArgs:
     @pulumi.getter
     def queries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A conditional query that a compute node must pass in
-        order to host an instance. The query must use the `JsonFilter` syntax
-        which is described
-        [here](https://docs.openstack.org/nova/latest/admin/configuration/schedulers.html#jsonfilter).
-        At this time, only simple queries are supported. Compound queries using
-        `and`, `or`, or `not` are not supported. An example of a simple query is:
+        A conditional query that a compute node must satisfy in
+        order to host an instance. The query must use the `JsonFilter` syntax, which is
+        described in the
+        [Nova scheduler JsonFilter documentation][nova-jsonfilter].
+        At this time, only simple queries are supported. Compound queries using `and`,
+        `or`, or `not` are not supported. An example of a simple query is:
 
-        ```
+        ```json
         [">=", "$free_ram_mb", "1024"]
         ```
         """

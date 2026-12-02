@@ -117,7 +117,7 @@ public final class SiteConnectionState extends com.pulumi.resources.ResourceArgs
     /**
      * The ID for the endpoint group that contains private subnets for the local side of the connection.
      * You must specify this parameter with the peerEpGroupId parameter unless
-     * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+     * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
      * Changing this updates the existing connection.
      * 
      */
@@ -127,7 +127,7 @@ public final class SiteConnectionState extends com.pulumi.resources.ResourceArgs
     /**
      * @return The ID for the endpoint group that contains private subnets for the local side of the connection.
      * You must specify this parameter with the peerEpGroupId parameter unless
-     * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+     * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
      * Changing this updates the existing connection.
      * 
      */
@@ -524,7 +524,7 @@ public final class SiteConnectionState extends com.pulumi.resources.ResourceArgs
         /**
          * @param localEpGroupId The ID for the endpoint group that contains private subnets for the local side of the connection.
          * You must specify this parameter with the peerEpGroupId parameter unless
-         * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+         * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
          * Changing this updates the existing connection.
          * 
          * @return builder
@@ -538,7 +538,7 @@ public final class SiteConnectionState extends com.pulumi.resources.ResourceArgs
         /**
          * @param localEpGroupId The ID for the endpoint group that contains private subnets for the local side of the connection.
          * You must specify this parameter with the peerEpGroupId parameter unless
-         * in backward- compatible mode where peerCidrs is provided with a subnetId for the VPN service.
+         * in backward-compatible mode where peerCidrs is provided with a subnetId for the VPN service.
          * Changing this updates the existing connection.
          * 
          * @return builder
