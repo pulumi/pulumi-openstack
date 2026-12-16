@@ -210,7 +210,7 @@ def get_segment_v2(description: Optional[_builtins.str] = None,
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve networks ids. If omitted, the
            `region` argument of the provider is used.
-    :param _builtins.int revision_number: See Argument Reference above.
+    :param _builtins.int revision_number: The revision number of the network segment.
     :param _builtins.str segment_id: The ID of the network segment
     :param _builtins.int segmentation_id: The segmentation ID of the network segment.
     """
@@ -272,7 +272,7 @@ def get_segment_v2_output(description: pulumi.Input[Optional[Optional[_builtins.
     :param _builtins.str region: The region in which to obtain the V2 Neutron client.
            A Neutron client is needed to retrieve networks ids. If omitted, the
            `region` argument of the provider is used.
-    :param _builtins.int revision_number: See Argument Reference above.
+    :param _builtins.int revision_number: The revision number of the network segment.
     :param _builtins.str segment_id: The ID of the network segment
     :param _builtins.int segmentation_id: The segmentation ID of the network segment.
     """

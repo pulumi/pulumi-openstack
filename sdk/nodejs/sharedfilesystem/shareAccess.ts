@@ -175,6 +175,12 @@ export class ShareAccess extends pulumi.CustomResource {
      */
     declare public readonly accessType: pulumi.Output<string>;
     /**
+     * One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     */
+    declare public readonly metadata: pulumi.Output<{[key: string]: string} | undefined>;
+    /**
      * The region in which to obtain the V2 Shared File System
      * client. A Shared File System client is needed to create a share access.
      * Changing this creates a new share access.
@@ -206,6 +212,7 @@ export class ShareAccess extends pulumi.CustomResource {
             resourceInputs["accessLevel"] = state?.accessLevel;
             resourceInputs["accessTo"] = state?.accessTo;
             resourceInputs["accessType"] = state?.accessType;
+            resourceInputs["metadata"] = state?.metadata;
             resourceInputs["region"] = state?.region;
             resourceInputs["shareId"] = state?.shareId;
             resourceInputs["state"] = state?.state;
@@ -226,6 +233,7 @@ export class ShareAccess extends pulumi.CustomResource {
             resourceInputs["accessLevel"] = args?.accessLevel;
             resourceInputs["accessTo"] = args?.accessTo;
             resourceInputs["accessType"] = args?.accessType;
+            resourceInputs["metadata"] = args?.metadata;
             resourceInputs["region"] = args?.region;
             resourceInputs["shareId"] = args?.shareId;
             resourceInputs["accessKey"] = undefined /*out*/;
@@ -262,6 +270,12 @@ export interface ShareAccessState {
      */
     accessType?: pulumi.Input<string | undefined>;
     /**
+     * One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     */
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
      * The region in which to obtain the V2 Shared File System
      * client. A Shared File System client is needed to create a share access.
      * Changing this creates a new share access.
@@ -296,6 +310,12 @@ export interface ShareAccessArgs {
      * Shared Filesystem microversion 2.13 (Mitaka) or later.
      */
     accessType: pulumi.Input<string>;
+    /**
+     * One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     */
+    metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The region in which to obtain the V2 Shared File System
      * client. A Shared File System client is needed to create a share access.

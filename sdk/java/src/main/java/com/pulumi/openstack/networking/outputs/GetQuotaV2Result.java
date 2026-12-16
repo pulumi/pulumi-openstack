@@ -63,10 +63,13 @@ public final class GetQuotaV2Result {
     private Integer securityGroupRule;
     /**
      * @return The number of allowed subnets.
-     * * `subnetpool-` - The number of allowed subnet pools.
      * 
      */
     private Integer subnet;
+    /**
+     * @return The number of allowed subnet pools.
+     * 
+     */
     private Integer subnetpool;
 
     private GetQuotaV2Result() {}
@@ -142,12 +145,15 @@ public final class GetQuotaV2Result {
     }
     /**
      * @return The number of allowed subnets.
-     * * `subnetpool-` - The number of allowed subnet pools.
      * 
      */
     public Integer subnet() {
         return this.subnet;
     }
+    /**
+     * @return The number of allowed subnet pools.
+     * 
+     */
     public Integer subnetpool() {
         return this.subnetpool;
     }

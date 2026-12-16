@@ -65,7 +65,7 @@ type LookupSegmentV2Args struct {
 	// A Neutron client is needed to retrieve networks ids. If omitted, the
 	// `region` argument of the provider is used.
 	Region *string `pulumi:"region"`
-	// See Argument Reference above.
+	// The revision number of the network segment.
 	RevisionNumber *int `pulumi:"revisionNumber"`
 	// The ID of the network segment
 	SegmentId *string `pulumi:"segmentId"`
@@ -122,7 +122,7 @@ type LookupSegmentV2OutputArgs struct {
 	// A Neutron client is needed to retrieve networks ids. If omitted, the
 	// `region` argument of the provider is used.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// See Argument Reference above.
+	// The revision number of the network segment.
 	RevisionNumber pulumi.IntPtrInput `pulumi:"revisionNumber"`
 	// The ID of the network segment
 	SegmentId pulumi.StringPtrInput `pulumi:"segmentId"`

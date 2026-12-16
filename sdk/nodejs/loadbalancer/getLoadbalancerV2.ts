@@ -90,10 +90,10 @@ export interface GetLoadbalancerV2Args {
  */
 export interface GetLoadbalancerV2Result {
     /**
-     * A list of additional VIP IP addresses associated with
-     * the loadbalancer.
+     * A list of additional VIPs of the loadbalancer. Each
+     * entry has a `subnetId` and an `ipAddress`.
      */
-    readonly additionalVips: string[];
+    readonly additionalVips: outputs.loadbalancer.GetLoadbalancerV2AdditionalVip[];
     /**
      * The administrative state of the loadbalancer (true/false).
      */
@@ -168,6 +168,11 @@ export interface GetLoadbalancerV2Result {
      * The QoS policy ID associated with the VIP, if any.
      */
     readonly vipQosPolicyId: string;
+    /**
+     * The list of custom security group IDs Octavia applies to the
+     * VIP, if any. Requires Octavia **minor version 2.29 or later**.
+     */
+    readonly vipSgIds: string[];
     /**
      * The subnet ID associated with the VIP.
      */

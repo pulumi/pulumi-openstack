@@ -26,6 +26,8 @@ class IkePolicyLifetime(dict):
                  units: Optional[_builtins.str] = None,
                  value: Optional[_builtins.int] = None):
         """
+        :param _builtins.str units: The units for the lifetime of the security association. Can be either seconds or kilobytes.
+               Default is seconds.
         :param _builtins.int value: The value for the lifetime of the security association. Must be a positive integer.
                Default is 3600.
         """
@@ -37,6 +39,10 @@ class IkePolicyLifetime(dict):
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[_builtins.str]:
+        """
+        The units for the lifetime of the security association. Can be either seconds or kilobytes.
+        Default is seconds.
+        """
         return pulumi.get(self, "units")
 
     @_builtins.property
@@ -55,6 +61,8 @@ class IpSecPolicyLifetime(dict):
                  units: Optional[_builtins.str] = None,
                  value: Optional[_builtins.int] = None):
         """
+        :param _builtins.str units: The units for the lifetime of the security association. Can be either seconds or kilobytes.
+               Default is seconds.
         :param _builtins.int value: The value for the lifetime of the security association. Must be a positive integer.
                Default is 3600.
         """
@@ -66,6 +74,10 @@ class IpSecPolicyLifetime(dict):
     @_builtins.property
     @pulumi.getter
     def units(self) -> Optional[_builtins.str]:
+        """
+        The units for the lifetime of the security association. Can be either seconds or kilobytes.
+        Default is seconds.
+        """
         return pulumi.get(self, "units")
 
     @_builtins.property

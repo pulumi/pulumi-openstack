@@ -78,7 +78,7 @@ type TransferAccept struct {
 	Key pulumi.StringOutput `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Map of additional options. Changing this creates a
 	// new transfer accept.
@@ -131,7 +131,7 @@ type transferAcceptState struct {
 	Key *string `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region *string `pulumi:"region"`
 	// Map of additional options. Changing this creates a
 	// new transfer accept.
@@ -149,7 +149,7 @@ type TransferAcceptState struct {
 	Key pulumi.StringPtrInput
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region pulumi.StringPtrInput
 	// Map of additional options. Changing this creates a
 	// new transfer accept.
@@ -177,7 +177,7 @@ type transferAcceptArgs struct {
 	Key string `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region *string `pulumi:"region"`
 	// Map of additional options. Changing this creates a
 	// new transfer accept.
@@ -196,7 +196,7 @@ type TransferAcceptArgs struct {
 	Key pulumi.StringInput
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region pulumi.StringPtrInput
 	// Map of additional options. Changing this creates a
 	// new transfer accept.
@@ -306,7 +306,7 @@ func (o TransferAcceptOutput) Key() pulumi.StringOutput {
 
 // The region in which to obtain the V2 DNS client.
 // If omitted, the `region` argument of the provider is used.
-// Changing this creates a new DNS zone zone transfer accept.
+// Changing this creates a new DNS zone transfer accept.
 func (o TransferAcceptOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransferAccept) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }

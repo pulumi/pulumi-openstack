@@ -83,7 +83,7 @@ type QosPolicy struct {
 	Shared pulumi.BoolPtrOutput `pulumi:"shared"`
 	// A set of string tags for the QoS policy.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
-	// The time at which QoS policy was created.
+	// The time at which QoS policy was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// Map of additional options.
 	ValueSpecs pulumi.StringMapOutput `pulumi:"valueSpecs"`
@@ -150,7 +150,7 @@ type qosPolicyState struct {
 	Shared *bool `pulumi:"shared"`
 	// A set of string tags for the QoS policy.
 	Tags []string `pulumi:"tags"`
-	// The time at which QoS policy was created.
+	// The time at which QoS policy was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// Map of additional options.
 	ValueSpecs map[string]string `pulumi:"valueSpecs"`
@@ -188,7 +188,7 @@ type QosPolicyState struct {
 	Shared pulumi.BoolPtrInput
 	// A set of string tags for the QoS policy.
 	Tags pulumi.StringArrayInput
-	// The time at which QoS policy was created.
+	// The time at which QoS policy was last updated.
 	UpdatedAt pulumi.StringPtrInput
 	// Map of additional options.
 	ValueSpecs pulumi.StringMapInput
@@ -411,7 +411,7 @@ func (o QosPolicyOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *QosPolicy) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// The time at which QoS policy was created.
+// The time at which QoS policy was last updated.
 func (o QosPolicyOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *QosPolicy) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

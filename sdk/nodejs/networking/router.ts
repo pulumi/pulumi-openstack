@@ -155,7 +155,7 @@ export class Router extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
-     * The owner of the floating IP. Required if admin wants
+     * The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      */
     declare public readonly tenantId: pulumi.Output<string>;
@@ -314,7 +314,7 @@ export interface RouterState {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The owner of the floating IP. Required if admin wants
+     * The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      */
     tenantId?: pulumi.Input<string | undefined>;
@@ -414,7 +414,7 @@ export interface RouterArgs {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The owner of the floating IP. Required if admin wants
+     * The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      */
     tenantId?: pulumi.Input<string | undefined>;

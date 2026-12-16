@@ -13,12 +13,15 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['LbLoadbalancerV2Args', 'LbLoadbalancerV2']
 
 @pulumi.input_type
 class LbLoadbalancerV2Args:
     def __init__(__self__, *,
+                 additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]] = None,
                  admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,10 +36,16 @@ class LbLoadbalancerV2Args:
                  vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a LbLoadbalancerV2 resource.
 
+        :param pulumi.Input[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]] additional_vips: A list of additional VIPs for the
+               loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+               must be on the same network as the primary VIP. Changing this creates a
+               new loadbalancer. Available only for Octavia **minor version 2.26 or
+               later**. Each entry supports:
         :param pulumi.Input[_builtins.bool] admin_state_up: The administrative state of the Loadbalancer.
                A valid value is true (UP) or false (DOWN).
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the Loadbalancer.
@@ -56,6 +65,11 @@ class LbLoadbalancerV2Args:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group IDs to apply to the
                loadbalancer. The security groups must be specified by ID and not name (as
                opposed to how they are configured with the Compute Instance).
+               
+               > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+               With the `amphora` provider the VIP port is unbound and traffic reaches the
+               amphora through its VRRP port, so these security groups may not filter
+               traffic. Use `vip_sg_ids` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the loadbalancer.
                Available only for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -73,12 +87,23 @@ class LbLoadbalancerV2Args:
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         :param pulumi.Input[_builtins.str] vip_qos_policy_id: The ID of the QoS Policy which will
                be applied to the Virtual IP (VIP).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vip_sg_ids: A list of security group IDs that Octavia applies
+               to the load balancer's VIP. Setting an empty list removes the custom
+               security groups. Available only for Octavia **minor version 2.29 or
+               later**.
+               
+               > **Note:** The security groups must explicitly allow traffic to the
+               listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+               the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+               supported with SR-IOV VIPs or by some provider drivers.
         :param pulumi.Input[_builtins.str] vip_subnet_id: The subnet on which to allocate the
                Loadbalancer's address. A tenant can only create Loadbalancers on networks
                authorized by policy (e.g. networks that belong to them or networks that
                are shared).  Changing this creates a new loadbalancer. Exactly one of
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         """
+        if additional_vips is not None:
+            pulumi.set(__self__, "additional_vips", additional_vips)
         if admin_state_up is not None:
             pulumi.set(__self__, "admin_state_up", admin_state_up)
         if availability_zone is not None:
@@ -107,8 +132,26 @@ class LbLoadbalancerV2Args:
             pulumi.set(__self__, "vip_port_id", vip_port_id)
         if vip_qos_policy_id is not None:
             pulumi.set(__self__, "vip_qos_policy_id", vip_qos_policy_id)
+        if vip_sg_ids is not None:
+            pulumi.set(__self__, "vip_sg_ids", vip_sg_ids)
         if vip_subnet_id is not None:
             pulumi.set(__self__, "vip_subnet_id", vip_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalVips")
+    def additional_vips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]]:
+        """
+        A list of additional VIPs for the
+        loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        must be on the same network as the primary VIP. Changing this creates a
+        new loadbalancer. Available only for Octavia **minor version 2.26 or
+        later**. Each entry supports:
+        """
+        return pulumi.get(self, "additional_vips")
+
+    @additional_vips.setter
+    def additional_vips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]]):
+        pulumi.set(self, "additional_vips", value)
 
     @_builtins.property
     @pulumi.getter(name="adminStateUp")
@@ -210,6 +253,11 @@ class LbLoadbalancerV2Args:
         A list of security group IDs to apply to the
         loadbalancer. The security groups must be specified by ID and not name (as
         opposed to how they are configured with the Compute Instance).
+
+        > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+        With the `amphora` provider the VIP port is unbound and traffic reaches the
+        amphora through its VRRP port, so these security groups may not filter
+        traffic. Use `vip_sg_ids` instead.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -299,6 +347,26 @@ class LbLoadbalancerV2Args:
     @vip_qos_policy_id.setter
     def vip_qos_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vip_qos_policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vipSgIds")
+    def vip_sg_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of security group IDs that Octavia applies
+        to the load balancer's VIP. Setting an empty list removes the custom
+        security groups. Available only for Octavia **minor version 2.29 or
+        later**.
+
+        > **Note:** The security groups must explicitly allow traffic to the
+        listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+        the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+        supported with SR-IOV VIPs or by some provider drivers.
+        """
+        return pulumi.get(self, "vip_sg_ids")
+
+    @vip_sg_ids.setter
+    def vip_sg_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vip_sg_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="vipSubnetId")
@@ -320,6 +388,7 @@ class LbLoadbalancerV2Args:
 @pulumi.input_type
 class _LbLoadbalancerV2State:
     def __init__(__self__, *,
+                 additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]] = None,
                  admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -334,10 +403,16 @@ class _LbLoadbalancerV2State:
                  vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering LbLoadbalancerV2 resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]] additional_vips: A list of additional VIPs for the
+               loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+               must be on the same network as the primary VIP. Changing this creates a
+               new loadbalancer. Available only for Octavia **minor version 2.26 or
+               later**. Each entry supports:
         :param pulumi.Input[_builtins.bool] admin_state_up: The administrative state of the Loadbalancer.
                A valid value is true (UP) or false (DOWN).
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the Loadbalancer.
@@ -357,6 +432,11 @@ class _LbLoadbalancerV2State:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group IDs to apply to the
                loadbalancer. The security groups must be specified by ID and not name (as
                opposed to how they are configured with the Compute Instance).
+               
+               > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+               With the `amphora` provider the VIP port is unbound and traffic reaches the
+               amphora through its VRRP port, so these security groups may not filter
+               traffic. Use `vip_sg_ids` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the loadbalancer.
                Available only for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -374,12 +454,23 @@ class _LbLoadbalancerV2State:
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         :param pulumi.Input[_builtins.str] vip_qos_policy_id: The ID of the QoS Policy which will
                be applied to the Virtual IP (VIP).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vip_sg_ids: A list of security group IDs that Octavia applies
+               to the load balancer's VIP. Setting an empty list removes the custom
+               security groups. Available only for Octavia **minor version 2.29 or
+               later**.
+               
+               > **Note:** The security groups must explicitly allow traffic to the
+               listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+               the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+               supported with SR-IOV VIPs or by some provider drivers.
         :param pulumi.Input[_builtins.str] vip_subnet_id: The subnet on which to allocate the
                Loadbalancer's address. A tenant can only create Loadbalancers on networks
                authorized by policy (e.g. networks that belong to them or networks that
                are shared).  Changing this creates a new loadbalancer. Exactly one of
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         """
+        if additional_vips is not None:
+            pulumi.set(__self__, "additional_vips", additional_vips)
         if admin_state_up is not None:
             pulumi.set(__self__, "admin_state_up", admin_state_up)
         if availability_zone is not None:
@@ -408,8 +499,26 @@ class _LbLoadbalancerV2State:
             pulumi.set(__self__, "vip_port_id", vip_port_id)
         if vip_qos_policy_id is not None:
             pulumi.set(__self__, "vip_qos_policy_id", vip_qos_policy_id)
+        if vip_sg_ids is not None:
+            pulumi.set(__self__, "vip_sg_ids", vip_sg_ids)
         if vip_subnet_id is not None:
             pulumi.set(__self__, "vip_subnet_id", vip_subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalVips")
+    def additional_vips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]]:
+        """
+        A list of additional VIPs for the
+        loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        must be on the same network as the primary VIP. Changing this creates a
+        new loadbalancer. Available only for Octavia **minor version 2.26 or
+        later**. Each entry supports:
+        """
+        return pulumi.get(self, "additional_vips")
+
+    @additional_vips.setter
+    def additional_vips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LbLoadbalancerV2AdditionalVipArgs']]]]):
+        pulumi.set(self, "additional_vips", value)
 
     @_builtins.property
     @pulumi.getter(name="adminStateUp")
@@ -511,6 +620,11 @@ class _LbLoadbalancerV2State:
         A list of security group IDs to apply to the
         loadbalancer. The security groups must be specified by ID and not name (as
         opposed to how they are configured with the Compute Instance).
+
+        > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+        With the `amphora` provider the VIP port is unbound and traffic reaches the
+        amphora through its VRRP port, so these security groups may not filter
+        traffic. Use `vip_sg_ids` instead.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -600,6 +714,26 @@ class _LbLoadbalancerV2State:
     @vip_qos_policy_id.setter
     def vip_qos_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vip_qos_policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vipSgIds")
+    def vip_sg_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of security group IDs that Octavia applies
+        to the load balancer's VIP. Setting an empty list removes the custom
+        security groups. Available only for Octavia **minor version 2.29 or
+        later**.
+
+        > **Note:** The security groups must explicitly allow traffic to the
+        listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+        the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+        supported with SR-IOV VIPs or by some provider drivers.
+        """
+        return pulumi.get(self, "vip_sg_ids")
+
+    @vip_sg_ids.setter
+    def vip_sg_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vip_sg_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="vipSubnetId")
@@ -629,6 +763,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]]] = None,
                  admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -643,6 +778,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
                  vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -671,6 +807,11 @@ class LbLoadbalancerV2(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]] additional_vips: A list of additional VIPs for the
+               loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+               must be on the same network as the primary VIP. Changing this creates a
+               new loadbalancer. Available only for Octavia **minor version 2.26 or
+               later**. Each entry supports:
         :param pulumi.Input[_builtins.bool] admin_state_up: The administrative state of the Loadbalancer.
                A valid value is true (UP) or false (DOWN).
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the Loadbalancer.
@@ -690,6 +831,11 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group IDs to apply to the
                loadbalancer. The security groups must be specified by ID and not name (as
                opposed to how they are configured with the Compute Instance).
+               
+               > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+               With the `amphora` provider the VIP port is unbound and traffic reaches the
+               amphora through its VRRP port, so these security groups may not filter
+               traffic. Use `vip_sg_ids` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the loadbalancer.
                Available only for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -707,6 +853,15 @@ class LbLoadbalancerV2(pulumi.CustomResource):
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         :param pulumi.Input[_builtins.str] vip_qos_policy_id: The ID of the QoS Policy which will
                be applied to the Virtual IP (VIP).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vip_sg_ids: A list of security group IDs that Octavia applies
+               to the load balancer's VIP. Setting an empty list removes the custom
+               security groups. Available only for Octavia **minor version 2.29 or
+               later**.
+               
+               > **Note:** The security groups must explicitly allow traffic to the
+               listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+               the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+               supported with SR-IOV VIPs or by some provider drivers.
         :param pulumi.Input[_builtins.str] vip_subnet_id: The subnet on which to allocate the
                Loadbalancer's address. A tenant can only create Loadbalancers on networks
                authorized by policy (e.g. networks that belong to them or networks that
@@ -758,6 +913,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]]] = None,
                  admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -772,6 +928,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
                  vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         pulumi.log.warn("""LbLoadbalancerV2 is deprecated: openstack.index/lbloadbalancerv2.LbLoadbalancerV2 has been deprecated in favor of openstack.loadbalancer/loadbalancer.LoadBalancer""")
@@ -783,6 +940,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = LbLoadbalancerV2Args.__new__(LbLoadbalancerV2Args)
 
+            __props__.__dict__["additional_vips"] = additional_vips
             __props__.__dict__["admin_state_up"] = admin_state_up
             __props__.__dict__["availability_zone"] = availability_zone
             __props__.__dict__["description"] = description
@@ -797,6 +955,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
             __props__.__dict__["vip_network_id"] = vip_network_id
             __props__.__dict__["vip_port_id"] = vip_port_id
             __props__.__dict__["vip_qos_policy_id"] = vip_qos_policy_id
+            __props__.__dict__["vip_sg_ids"] = vip_sg_ids
             __props__.__dict__["vip_subnet_id"] = vip_subnet_id
         super(LbLoadbalancerV2, __self__).__init__(
             'openstack:index/lbLoadbalancerV2:LbLoadbalancerV2',
@@ -808,6 +967,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]]] = None,
             admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
             availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -822,6 +982,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
             vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
             vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
             vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'LbLoadbalancerV2':
         """
         Get an existing LbLoadbalancerV2 resource's state with the given name, id, and optional extra
@@ -830,6 +991,11 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]] additional_vips: A list of additional VIPs for the
+               loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+               must be on the same network as the primary VIP. Changing this creates a
+               new loadbalancer. Available only for Octavia **minor version 2.26 or
+               later**. Each entry supports:
         :param pulumi.Input[_builtins.bool] admin_state_up: The administrative state of the Loadbalancer.
                A valid value is true (UP) or false (DOWN).
         :param pulumi.Input[_builtins.str] availability_zone: The availability zone of the Loadbalancer.
@@ -849,6 +1015,11 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group IDs to apply to the
                loadbalancer. The security groups must be specified by ID and not name (as
                opposed to how they are configured with the Compute Instance).
+               
+               > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+               With the `amphora` provider the VIP port is unbound and traffic reaches the
+               amphora through its VRRP port, so these security groups may not filter
+               traffic. Use `vip_sg_ids` instead.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of simple strings assigned to the loadbalancer.
                Available only for Octavia **minor version 2.5 or later**.
         :param pulumi.Input[_builtins.str] tenant_id: Required for admins. The UUID of the tenant who owns
@@ -866,6 +1037,15 @@ class LbLoadbalancerV2(pulumi.CustomResource):
                `vip_subnet_id`, `vip_network_id` or `vip_port_id` has to be defined.
         :param pulumi.Input[_builtins.str] vip_qos_policy_id: The ID of the QoS Policy which will
                be applied to the Virtual IP (VIP).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vip_sg_ids: A list of security group IDs that Octavia applies
+               to the load balancer's VIP. Setting an empty list removes the custom
+               security groups. Available only for Octavia **minor version 2.29 or
+               later**.
+               
+               > **Note:** The security groups must explicitly allow traffic to the
+               listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+               the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+               supported with SR-IOV VIPs or by some provider drivers.
         :param pulumi.Input[_builtins.str] vip_subnet_id: The subnet on which to allocate the
                Loadbalancer's address. A tenant can only create Loadbalancers on networks
                authorized by policy (e.g. networks that belong to them or networks that
@@ -876,6 +1056,7 @@ class LbLoadbalancerV2(pulumi.CustomResource):
 
         __props__ = _LbLoadbalancerV2State.__new__(_LbLoadbalancerV2State)
 
+        __props__.__dict__["additional_vips"] = additional_vips
         __props__.__dict__["admin_state_up"] = admin_state_up
         __props__.__dict__["availability_zone"] = availability_zone
         __props__.__dict__["description"] = description
@@ -890,12 +1071,14 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         __props__.__dict__["vip_network_id"] = vip_network_id
         __props__.__dict__["vip_port_id"] = vip_port_id
         __props__.__dict__["vip_qos_policy_id"] = vip_qos_policy_id
+        __props__.__dict__["vip_sg_ids"] = vip_sg_ids
         __props__.__dict__["vip_subnet_id"] = vip_subnet_id
         return LbLoadbalancerV2(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_vips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LbLoadbalancerV2AdditionalVipArgs', 'LbLoadbalancerV2AdditionalVipArgsDict', 'outputs.LbLoadbalancerV2AdditionalVip']]]]] = None,
             admin_state_up: pulumi.Input[Optional[_builtins.bool]] = None,
             availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -910,8 +1093,10 @@ class LbLoadbalancerV2(pulumi.CustomResource):
             vip_network_id: pulumi.Input[Optional[_builtins.str]] = None,
             vip_port_id: pulumi.Input[Optional[_builtins.str]] = None,
             vip_qos_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vip_sg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             vip_subnet_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["additionalVips"] = additional_vips
         __props__["adminStateUp"] = admin_state_up
         __props__["availabilityZone"] = availability_zone
         __props__["description"] = description
@@ -926,8 +1111,21 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         __props__["vipNetworkId"] = vip_network_id
         __props__["vipPortId"] = vip_port_id
         __props__["vipQosPolicyId"] = vip_qos_policy_id
+        __props__["vipSgIds"] = vip_sg_ids
         __props__["vipSubnetId"] = vip_subnet_id
         return pulumi.runtime.exists_resource(None, 'openstack:index/lbLoadbalancerV2:LbLoadbalancerV2', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="additionalVips")
+    def additional_vips(self) -> pulumi.Output[Sequence['outputs.LbLoadbalancerV2AdditionalVip']]:
+        """
+        A list of additional VIPs for the
+        loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        must be on the same network as the primary VIP. Changing this creates a
+        new loadbalancer. Available only for Octavia **minor version 2.26 or
+        later**. Each entry supports:
+        """
+        return pulumi.get(self, "additional_vips")
 
     @_builtins.property
     @pulumi.getter(name="adminStateUp")
@@ -1001,6 +1199,11 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         A list of security group IDs to apply to the
         loadbalancer. The security groups must be specified by ID and not name (as
         opposed to how they are configured with the Compute Instance).
+
+        > **Note:** `security_group_ids` modifies the Neutron VIP port directly.
+        With the `amphora` provider the VIP port is unbound and traffic reaches the
+        amphora through its VRRP port, so these security groups may not filter
+        traffic. Use `vip_sg_ids` instead.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -1062,6 +1265,22 @@ class LbLoadbalancerV2(pulumi.CustomResource):
         be applied to the Virtual IP (VIP).
         """
         return pulumi.get(self, "vip_qos_policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vipSgIds")
+    def vip_sg_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        A list of security group IDs that Octavia applies
+        to the load balancer's VIP. Setting an empty list removes the custom
+        security groups. Available only for Octavia **minor version 2.29 or
+        later**.
+
+        > **Note:** The security groups must explicitly allow traffic to the
+        listener ports. According to Octavia, `vip_sg_ids` is incompatible with
+        the `allowed_cidrs` argument of `loadbalancer.Listener`, and is not
+        supported with SR-IOV VIPs or by some provider drivers.
+        """
+        return pulumi.get(self, "vip_sg_ids")
 
     @_builtins.property
     @pulumi.getter(name="vipSubnetId")

@@ -276,7 +276,11 @@ type InstanceNetwork struct {
 	// name of the network. Changing this creates a new server.
 	Name *string `pulumi:"name"`
 	// The port UUID of a
-	// network to attach to the server. Changing this creates a new server.
+	// network to attach to the server. Changing this creates a new server. A
+	// change to the port itself, such as `macAddress`, replaces the port and
+	// therefore the server; attach the port with
+	// `compute.InterfaceAttach` to replace it without recreating
+	// the server.
 	Port *string `pulumi:"port"`
 	// The network UUID to
 	// attach to the server. Changing this creates a new server.
@@ -307,7 +311,11 @@ type InstanceNetworkArgs struct {
 	// name of the network. Changing this creates a new server.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// The port UUID of a
-	// network to attach to the server. Changing this creates a new server.
+	// network to attach to the server. Changing this creates a new server. A
+	// change to the port itself, such as `macAddress`, replaces the port and
+	// therefore the server; attach the port with
+	// `compute.InterfaceAttach` to replace it without recreating
+	// the server.
 	Port pulumi.StringPtrInput `pulumi:"port"`
 	// The network UUID to
 	// attach to the server. Changing this creates a new server.
@@ -392,7 +400,11 @@ func (o InstanceNetworkOutput) Name() pulumi.StringPtrOutput {
 }
 
 // The port UUID of a
-// network to attach to the server. Changing this creates a new server.
+// network to attach to the server. Changing this creates a new server. A
+// change to the port itself, such as `macAddress`, replaces the port and
+// therefore the server; attach the port with
+// `compute.InterfaceAttach` to replace it without recreating
+// the server.
 func (o InstanceNetworkOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceNetwork) *string { return v.Port }).(pulumi.StringPtrOutput)
 }

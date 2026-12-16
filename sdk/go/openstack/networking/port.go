@@ -226,7 +226,11 @@ type Port struct {
 	// this port. The structure is described below.
 	FixedIps PortFixedIpArrayOutput `pulumi:"fixedIps"`
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (`PortBound`), and the default policy limits `update_port:mac_address` to
+	// the admin and network-owner manager roles. Use
+	// `compute.InterfaceAttach` to replace the port without
+	// recreating the instance.
 	MacAddress pulumi.StringOutput `pulumi:"macAddress"`
 	// A unique name for the port. Changing this
 	// updates the `name` of an existing port.
@@ -347,7 +351,11 @@ type portState struct {
 	// this port. The structure is described below.
 	FixedIps []PortFixedIp `pulumi:"fixedIps"`
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (`PortBound`), and the default policy limits `update_port:mac_address` to
+	// the admin and network-owner manager roles. Use
+	// `compute.InterfaceAttach` to replace the port without
+	// recreating the instance.
 	MacAddress *string `pulumi:"macAddress"`
 	// A unique name for the port. Changing this
 	// updates the `name` of an existing port.
@@ -436,7 +444,11 @@ type PortState struct {
 	// this port. The structure is described below.
 	FixedIps PortFixedIpArrayInput
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (`PortBound`), and the default policy limits `update_port:mac_address` to
+	// the admin and network-owner manager roles. Use
+	// `compute.InterfaceAttach` to replace the port without
+	// recreating the instance.
 	MacAddress pulumi.StringPtrInput
 	// A unique name for the port. Changing this
 	// updates the `name` of an existing port.
@@ -524,7 +536,11 @@ type portArgs struct {
 	// this port. The structure is described below.
 	FixedIps []PortFixedIp `pulumi:"fixedIps"`
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (`PortBound`), and the default policy limits `update_port:mac_address` to
+	// the admin and network-owner manager roles. Use
+	// `compute.InterfaceAttach` to replace the port without
+	// recreating the instance.
 	MacAddress *string `pulumi:"macAddress"`
 	// A unique name for the port. Changing this
 	// updates the `name` of an existing port.
@@ -603,7 +619,11 @@ type PortArgs struct {
 	// this port. The structure is described below.
 	FixedIps PortFixedIpArrayInput
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (`PortBound`), and the default policy limits `update_port:mac_address` to
+	// the admin and network-owner manager roles. Use
+	// `compute.InterfaceAttach` to replace the port without
+	// recreating the instance.
 	MacAddress pulumi.StringPtrInput
 	// A unique name for the port. Changing this
 	// updates the `name` of an existing port.
@@ -817,7 +837,11 @@ func (o PortOutput) FixedIps() PortFixedIpArrayOutput {
 }
 
 // Specify a specific MAC address for the port. Changing
-// this creates a new port.
+// this creates a new port. Neutron rejects MAC changes on a bound port
+// (`PortBound`), and the default policy limits `update_port:mac_address` to
+// the admin and network-owner manager roles. Use
+// `compute.InterfaceAttach` to replace the port without
+// recreating the instance.
 func (o PortOutput) MacAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *Port) pulumi.StringOutput { return v.MacAddress }).(pulumi.StringOutput)
 }

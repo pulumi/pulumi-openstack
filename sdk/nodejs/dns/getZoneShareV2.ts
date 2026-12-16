@@ -90,7 +90,7 @@ export interface GetZoneShareV2Result {
      */
     readonly region: string;
     /**
-     * The ID of the zone share.
+     * See Argument Reference above.
      */
     readonly shareId: string;
     /**

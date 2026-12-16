@@ -46,7 +46,7 @@ import * as utilities from "../utilities";
  * * `name` - See Argument Reference above.
  * * `projectId` - See Argument Reference above.
  * * `createdAt` - The time at which cluster template was created.
- * * `updatedAt` - The time at which cluster template was created.
+ * * `updatedAt` - The time at which cluster template was last updated.
  * * `apiserverPort` - See Argument Reference above.
  * * `coe` - See Argument Reference above.
  * * `clusterDistro` - See Argument Reference above.
@@ -65,7 +65,6 @@ import * as utilities from "../utilities";
  * * `insecureRegistry` - See Argument Reference above.
  * * `keypairId` - See Argument Reference above.
  * * `labels` - See Argument Reference above.
- * * `links` - A list containing associated cluster template links.
  * * `masterLbEnabled` - See Argument Reference above.
  * * `networkDriver` - See Argument Reference above.
  * * `noProxy` - See Argument Reference above.

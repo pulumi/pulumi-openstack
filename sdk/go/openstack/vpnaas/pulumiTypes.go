@@ -14,6 +14,8 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type IkePolicyLifetime struct {
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units *string `pulumi:"units"`
 	// The value for the lifetime of the security association. Must be a positive integer.
 	// Default is 3600.
@@ -32,6 +34,8 @@ type IkePolicyLifetimeInput interface {
 }
 
 type IkePolicyLifetimeArgs struct {
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units pulumi.StringPtrInput `pulumi:"units"`
 	// The value for the lifetime of the security association. Must be a positive integer.
 	// Default is 3600.
@@ -89,6 +93,8 @@ func (o IkePolicyLifetimeOutput) ToIkePolicyLifetimeOutputWithContext(ctx contex
 	return o
 }
 
+// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+// Default is seconds.
 func (o IkePolicyLifetimeOutput) Units() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IkePolicyLifetime) *string { return v.Units }).(pulumi.StringPtrOutput)
 }
@@ -120,6 +126,8 @@ func (o IkePolicyLifetimeArrayOutput) Index(i pulumi.IntInput) IkePolicyLifetime
 }
 
 type IpSecPolicyLifetime struct {
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units *string `pulumi:"units"`
 	// The value for the lifetime of the security association. Must be a positive integer.
 	// Default is 3600.
@@ -138,6 +146,8 @@ type IpSecPolicyLifetimeInput interface {
 }
 
 type IpSecPolicyLifetimeArgs struct {
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units pulumi.StringPtrInput `pulumi:"units"`
 	// The value for the lifetime of the security association. Must be a positive integer.
 	// Default is 3600.
@@ -195,6 +205,8 @@ func (o IpSecPolicyLifetimeOutput) ToIpSecPolicyLifetimeOutputWithContext(ctx co
 	return o
 }
 
+// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+// Default is seconds.
 func (o IpSecPolicyLifetimeOutput) Units() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IpSecPolicyLifetime) *string { return v.Units }).(pulumi.StringPtrOutput)
 }

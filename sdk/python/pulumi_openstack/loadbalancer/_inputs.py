@@ -15,11 +15,64 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'LoadBalancerAdditionalVipArgs',
+    'LoadBalancerAdditionalVipArgsDict',
     'MembersMemberArgs',
     'MembersMemberArgsDict',
     'PoolPersistenceArgs',
     'PoolPersistenceArgsDict',
 ]
+
+class LoadBalancerAdditionalVipArgsDict(TypedDict):
+    subnet_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the subnet for the additional VIP.
+    """
+    ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IP address of the additional VIP. If
+    omitted, an address is allocated from the subnet.
+    """
+
+@pulumi.input_type
+class LoadBalancerAdditionalVipArgs:
+    def __init__(__self__, *,
+                 subnet_id: pulumi.Input[_builtins.str],
+                 ip_address: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] subnet_id: The ID of the subnet for the additional VIP.
+        :param pulumi.Input[_builtins.str] ip_address: The IP address of the additional VIP. If
+               omitted, an address is allocated from the subnet.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the subnet for the additional VIP.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @subnet_id.setter
+    def subnet_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subnet_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP address of the additional VIP. If
+        omitted, an address is allocated from the subnet.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ip_address", value)
+
 
 class MembersMemberArgsDict(TypedDict):
     address: pulumi.Input[_builtins.str]

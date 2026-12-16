@@ -212,8 +212,12 @@ public class Network extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don&#39;t set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      * 
      */
     @Export(name="external", refs={Boolean.class}, tree="[0]")
@@ -221,8 +225,12 @@ public class Network extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don&#39;t set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      * 
      */
     public Output<Boolean> external() {

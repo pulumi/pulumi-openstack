@@ -12,6 +12,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class IkePolicyLifetime {
+    /**
+     * @return The units for the lifetime of the security association. Can be either seconds or kilobytes.
+     * Default is seconds.
+     * 
+     */
     private @Nullable String units;
     /**
      * @return The value for the lifetime of the security association. Must be a positive integer.
@@ -21,6 +26,11 @@ public final class IkePolicyLifetime {
     private @Nullable Integer value;
 
     private IkePolicyLifetime() {}
+    /**
+     * @return The units for the lifetime of the security association. Can be either seconds or kilobytes.
+     * Default is seconds.
+     * 
+     */
     public Optional<String> units() {
         return Optional.ofNullable(this.units);
     }

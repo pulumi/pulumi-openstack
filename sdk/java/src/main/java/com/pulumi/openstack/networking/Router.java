@@ -323,7 +323,7 @@ public class Router extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The owner of the floating IP. Required if admin wants
+     * The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      * 
      */
@@ -331,7 +331,7 @@ public class Router extends com.pulumi.resources.CustomResource {
     private Output<String> tenantId;
 
     /**
-     * @return The owner of the floating IP. Required if admin wants
+     * @return The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      * 
      */

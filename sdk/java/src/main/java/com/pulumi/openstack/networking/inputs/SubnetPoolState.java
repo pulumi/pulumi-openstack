@@ -329,14 +329,14 @@ public final class SubnetPoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time at which subnetpool was created.
+     * The time at which subnetpool was last updated.
      * 
      */
     @Import(name="updatedAt")
     private @Nullable Output<String> updatedAt;
 
     /**
-     * @return The time at which subnetpool was created.
+     * @return The time at which subnetpool was last updated.
      * 
      */
     public Optional<Output<String>> updatedAt() {
@@ -847,7 +847,7 @@ public final class SubnetPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The time at which subnetpool was created.
+         * @param updatedAt The time at which subnetpool was last updated.
          * 
          * @return builder
          * 
@@ -858,7 +858,7 @@ public final class SubnetPoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The time at which subnetpool was created.
+         * @param updatedAt The time at which subnetpool was last updated.
          * 
          * @return builder
          * 

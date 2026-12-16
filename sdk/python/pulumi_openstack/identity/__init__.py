@@ -12,6 +12,7 @@ from .endpoint_v3 import *
 from .get_auth_scope import *
 from .get_endpoint import *
 from .get_group import *
+from .get_mapping_v3 import *
 from .get_project import *
 from .get_project_ids_v3 import *
 from .get_role import *
@@ -20,6 +21,7 @@ from .get_user import *
 from .group_v3 import *
 from .inherit_role_assignment import *
 from .limit_v3 import *
+from .mapping_v3 import *
 from .project import *
 from .registered_limit_v3 import *
 from .role import *

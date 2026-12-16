@@ -101,7 +101,7 @@ public final class GetSubnetPoolResult {
     private Boolean shared;
     private @Nullable List<String> tags;
     /**
-     * @return The time at which subnetpool was created.
+     * @return The time at which subnetpool was last updated.
      * 
      */
     private String updatedAt;
@@ -230,7 +230,7 @@ public final class GetSubnetPoolResult {
         return this.tags == null ? List.of() : this.tags;
     }
     /**
-     * @return The time at which subnetpool was created.
+     * @return The time at which subnetpool was last updated.
      * 
      */
     public String updatedAt() {

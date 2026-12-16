@@ -19,6 +19,8 @@ __all__ = [
     'VolumeAttachmentArgsDict',
     'VolumeSchedulerHintArgs',
     'VolumeSchedulerHintArgsDict',
+    'VolumeTypeV3EncryptionArgs',
+    'VolumeTypeV3EncryptionArgsDict',
 ]
 
 class VolumeAttachmentArgsDict(TypedDict):
@@ -210,5 +212,104 @@ class VolumeSchedulerHintArgs:
     @same_hosts.setter
     def same_hosts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "same_hosts", value)
+
+
+class VolumeTypeV3EncryptionArgsDict(TypedDict):
+    control_location: pulumi.Input[_builtins.str]
+    """
+    Notional service where encryption is
+    performed. Valid values are `front-end` and `back-end`.
+    """
+    provider: pulumi.Input[_builtins.str]
+    """
+    The class that provides encryption support, such
+    as `luks` or `plain`.
+    """
+    cipher: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The encryption algorithm or mode, such as
+    `aes-xts-plain64`. If omitted, the provider's default is used.
+    """
+    key_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Size of the encryption key, in bits. If omitted,
+    the provider's default is used.
+    """
+
+@pulumi.input_type
+class VolumeTypeV3EncryptionArgs:
+    def __init__(__self__, *,
+                 control_location: pulumi.Input[_builtins.str],
+                 provider: pulumi.Input[_builtins.str],
+                 cipher: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_size: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] control_location: Notional service where encryption is
+               performed. Valid values are `front-end` and `back-end`.
+        :param pulumi.Input[_builtins.str] provider: The class that provides encryption support, such
+               as `luks` or `plain`.
+        :param pulumi.Input[_builtins.str] cipher: The encryption algorithm or mode, such as
+               `aes-xts-plain64`. If omitted, the provider's default is used.
+        :param pulumi.Input[_builtins.int] key_size: Size of the encryption key, in bits. If omitted,
+               the provider's default is used.
+        """
+        pulumi.set(__self__, "control_location", control_location)
+        pulumi.set(__self__, "provider", provider)
+        if cipher is not None:
+            pulumi.set(__self__, "cipher", cipher)
+        if key_size is not None:
+            pulumi.set(__self__, "key_size", key_size)
+
+    @_builtins.property
+    @pulumi.getter(name="controlLocation")
+    def control_location(self) -> pulumi.Input[_builtins.str]:
+        """
+        Notional service where encryption is
+        performed. Valid values are `front-end` and `back-end`.
+        """
+        return pulumi.get(self, "control_location")
+
+    @control_location.setter
+    def control_location(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "control_location", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        """
+        The class that provides encryption support, such
+        as `luks` or `plain`.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cipher(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The encryption algorithm or mode, such as
+        `aes-xts-plain64`. If omitted, the provider's default is used.
+        """
+        return pulumi.get(self, "cipher")
+
+    @cipher.setter
+    def cipher(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cipher", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keySize")
+    def key_size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Size of the encryption key, in bits. If omitted,
+        the provider's default is used.
+        """
+        return pulumi.get(self, "key_size")
+
+    @key_size.setter
+    def key_size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "key_size", value)
 
 

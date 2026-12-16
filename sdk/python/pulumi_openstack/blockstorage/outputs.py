@@ -17,6 +17,7 @@ from .. import _utilities
 __all__ = [
     'VolumeAttachment',
     'VolumeSchedulerHint',
+    'VolumeTypeV3Encryption',
     'GetVolumeV3AttachmentResult',
 ]
 
@@ -178,6 +179,86 @@ class VolumeSchedulerHint(dict):
         scheduled on the same host as another volume specified in the list provided.
         """
         return pulumi.get(self, "same_hosts")
+
+
+@pulumi.output_type
+class VolumeTypeV3Encryption(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "controlLocation":
+            suggest = "control_location"
+        elif key == "keySize":
+            suggest = "key_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VolumeTypeV3Encryption. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VolumeTypeV3Encryption.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VolumeTypeV3Encryption.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 control_location: _builtins.str,
+                 provider: _builtins.str,
+                 cipher: Optional[_builtins.str] = None,
+                 key_size: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str control_location: Notional service where encryption is
+               performed. Valid values are `front-end` and `back-end`.
+        :param _builtins.str provider: The class that provides encryption support, such
+               as `luks` or `plain`.
+        :param _builtins.str cipher: The encryption algorithm or mode, such as
+               `aes-xts-plain64`. If omitted, the provider's default is used.
+        :param _builtins.int key_size: Size of the encryption key, in bits. If omitted,
+               the provider's default is used.
+        """
+        pulumi.set(__self__, "control_location", control_location)
+        pulumi.set(__self__, "provider", provider)
+        if cipher is not None:
+            pulumi.set(__self__, "cipher", cipher)
+        if key_size is not None:
+            pulumi.set(__self__, "key_size", key_size)
+
+    @_builtins.property
+    @pulumi.getter(name="controlLocation")
+    def control_location(self) -> _builtins.str:
+        """
+        Notional service where encryption is
+        performed. Valid values are `front-end` and `back-end`.
+        """
+        return pulumi.get(self, "control_location")
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        The class that provides encryption support, such
+        as `luks` or `plain`.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def cipher(self) -> Optional[_builtins.str]:
+        """
+        The encryption algorithm or mode, such as
+        `aes-xts-plain64`. If omitted, the provider's default is used.
+        """
+        return pulumi.get(self, "cipher")
+
+    @_builtins.property
+    @pulumi.getter(name="keySize")
+    def key_size(self) -> Optional[_builtins.int]:
+        """
+        Size of the encryption key, in bits. If omitted,
+        the provider's default is used.
+        """
+        return pulumi.get(self, "key_size")
 
 
 @pulumi.output_type

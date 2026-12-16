@@ -150,7 +150,7 @@ class GetQosPolicyResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         """
-        The time at which QoS policy was created.
+        The time at which QoS policy was last updated.
         """
         return pulumi.get(self, "updated_at")
 

@@ -173,9 +173,11 @@ namespace Pulumi.OpenStack.Networking
         public readonly int SecurityGroupRule;
         /// <summary>
         /// The number of allowed subnets.
-        /// * `subnetpool-` - The number of allowed subnet pools.
         /// </summary>
         public readonly int Subnet;
+        /// <summary>
+        /// The number of allowed subnet pools.
+        /// </summary>
         public readonly int Subnetpool;
 
         [OutputConstructor]

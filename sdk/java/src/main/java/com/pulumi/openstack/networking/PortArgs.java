@@ -184,7 +184,11 @@ public final class PortArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      * 
      */
     @Import(name="macAddress")
@@ -192,7 +196,11 @@ public final class PortArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      * 
      */
     public Optional<Output<String>> macAddress() {
@@ -698,7 +706,11 @@ public final class PortArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param macAddress Specify a specific MAC address for the port. Changing
-         * this creates a new port.
+         * this creates a new port. Neutron rejects MAC changes on a bound port
+         * (`PortBound`), and the default policy limits `update_port:mac_address` to
+         * the admin and network-owner manager roles. Use
+         * `openstack.compute.InterfaceAttach` to replace the port without
+         * recreating the instance.
          * 
          * @return builder
          * 
@@ -710,7 +722,11 @@ public final class PortArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param macAddress Specify a specific MAC address for the port. Changing
-         * this creates a new port.
+         * this creates a new port. Neutron rejects MAC changes on a bound port
+         * (`PortBound`), and the default policy limits `update_port:mac_address` to
+         * the admin and network-owner manager roles. Use
+         * `openstack.compute.InterfaceAttach` to replace the port without
+         * recreating the instance.
          * 
          * @return builder
          * 

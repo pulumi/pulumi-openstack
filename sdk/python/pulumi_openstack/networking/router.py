@@ -81,7 +81,7 @@ class RouterArgs:
                `region` argument of the provider is used. Changing this creates a new
                router.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the router.
-        :param pulumi.Input[_builtins.str] tenant_id: The owner of the floating IP. Required if admin wants
+        :param pulumi.Input[_builtins.str] tenant_id: The owner of the router. Required if admin wants
                to create a router for another tenant. Changing this creates a new router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional driver-specific options.
         :param pulumi.Input['RouterVendorOptionsArgs'] vendor_options: Map of additional vendor-specific options.
@@ -308,7 +308,7 @@ class RouterArgs:
     @pulumi.getter(name="tenantId")
     def tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The owner of the floating IP. Required if admin wants
+        The owner of the router. Required if admin wants
         to create a router for another tenant. Changing this creates a new router.
         """
         return pulumi.get(self, "tenant_id")
@@ -409,7 +409,7 @@ class _RouterState:
                `region` argument of the provider is used. Changing this creates a new
                router.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the router.
-        :param pulumi.Input[_builtins.str] tenant_id: The owner of the floating IP. Required if admin wants
+        :param pulumi.Input[_builtins.str] tenant_id: The owner of the router. Required if admin wants
                to create a router for another tenant. Changing this creates a new router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional driver-specific options.
         :param pulumi.Input['RouterVendorOptionsArgs'] vendor_options: Map of additional vendor-specific options.
@@ -651,7 +651,7 @@ class _RouterState:
     @pulumi.getter(name="tenantId")
     def tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The owner of the floating IP. Required if admin wants
+        The owner of the router. Required if admin wants
         to create a router for another tenant. Changing this creates a new router.
         """
         return pulumi.get(self, "tenant_id")
@@ -776,7 +776,7 @@ class Router(pulumi.CustomResource):
                `region` argument of the provider is used. Changing this creates a new
                router.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the router.
-        :param pulumi.Input[_builtins.str] tenant_id: The owner of the floating IP. Required if admin wants
+        :param pulumi.Input[_builtins.str] tenant_id: The owner of the router. Required if admin wants
                to create a router for another tenant. Changing this creates a new router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional driver-specific options.
         :param pulumi.Input[Union['RouterVendorOptionsArgs', 'RouterVendorOptionsArgsDict', 'outputs.RouterVendorOptions']] vendor_options: Map of additional vendor-specific options.
@@ -946,7 +946,7 @@ class Router(pulumi.CustomResource):
                `region` argument of the provider is used. Changing this creates a new
                router.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the router.
-        :param pulumi.Input[_builtins.str] tenant_id: The owner of the floating IP. Required if admin wants
+        :param pulumi.Input[_builtins.str] tenant_id: The owner of the router. Required if admin wants
                to create a router for another tenant. Changing this creates a new router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional driver-specific options.
         :param pulumi.Input[Union['RouterVendorOptionsArgs', 'RouterVendorOptionsArgsDict', 'outputs.RouterVendorOptions']] vendor_options: Map of additional vendor-specific options.
@@ -1160,7 +1160,7 @@ class Router(pulumi.CustomResource):
     @pulumi.getter(name="tenantId")
     def tenant_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The owner of the floating IP. Required if admin wants
+        The owner of the router. Required if admin wants
         to create a router for another tenant. Changing this creates a new router.
         """
         return pulumi.get(self, "tenant_id")

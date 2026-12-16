@@ -70,9 +70,17 @@ public final class RbacPolicyV2State extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.objectType);
     }
 
+    /**
+     * The owner of the RBAC policy.
+     * 
+     */
     @Import(name="projectId")
     private @Nullable Output<String> projectId;
 
+    /**
+     * @return The owner of the RBAC policy.
+     * 
+     */
     public Optional<Output<String>> projectId() {
         return Optional.ofNullable(this.projectId);
     }
@@ -217,11 +225,23 @@ public final class RbacPolicyV2State extends com.pulumi.resources.ResourceArgs {
             return objectType(Output.of(objectType));
         }
 
+        /**
+         * @param projectId The owner of the RBAC policy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder projectId(@Nullable Output<String> projectId) {
             $.projectId = projectId;
             return this;
         }
 
+        /**
+         * @param projectId The owner of the RBAC policy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder projectId(String projectId) {
             return projectId(Output.of(projectId));
         }

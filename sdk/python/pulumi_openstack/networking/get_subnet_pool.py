@@ -230,7 +230,7 @@ class GetSubnetPoolResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         """
-        The time at which subnetpool was created.
+        The time at which subnetpool was last updated.
         """
         return pulumi.get(self, "updated_at")
 

@@ -79,9 +79,9 @@ type GetLoadbalancerV2Args struct {
 
 // A collection of values returned by getLoadbalancerV2.
 type GetLoadbalancerV2Result struct {
-	// A list of additional VIP IP addresses associated with
-	// the loadbalancer.
-	AdditionalVips []string `pulumi:"additionalVips"`
+	// A list of additional VIPs of the loadbalancer. Each
+	// entry has a `subnetId` and an `ipAddress`.
+	AdditionalVips []GetLoadbalancerV2AdditionalVip `pulumi:"additionalVips"`
 	// The administrative state of the loadbalancer (true/false).
 	AdminStateUp bool `pulumi:"adminStateUp"`
 	// The availability zone of the loadbalancer.
@@ -122,6 +122,9 @@ type GetLoadbalancerV2Result struct {
 	VipPortId string `pulumi:"vipPortId"`
 	// The QoS policy ID associated with the VIP, if any.
 	VipQosPolicyId string `pulumi:"vipQosPolicyId"`
+	// The list of custom security group IDs Octavia applies to the
+	// VIP, if any. Requires Octavia **minor version 2.29 or later**.
+	VipSgIds []string `pulumi:"vipSgIds"`
 	// The subnet ID associated with the VIP.
 	VipSubnetId string `pulumi:"vipSubnetId"`
 }
@@ -179,10 +182,10 @@ func (o GetLoadbalancerV2ResultOutput) ToGetLoadbalancerV2ResultOutputWithContex
 	return o
 }
 
-// A list of additional VIP IP addresses associated with
-// the loadbalancer.
-func (o GetLoadbalancerV2ResultOutput) AdditionalVips() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetLoadbalancerV2Result) []string { return v.AdditionalVips }).(pulumi.StringArrayOutput)
+// A list of additional VIPs of the loadbalancer. Each
+// entry has a `subnetId` and an `ipAddress`.
+func (o GetLoadbalancerV2ResultOutput) AdditionalVips() GetLoadbalancerV2AdditionalVipArrayOutput {
+	return o.ApplyT(func(v GetLoadbalancerV2Result) []GetLoadbalancerV2AdditionalVip { return v.AdditionalVips }).(GetLoadbalancerV2AdditionalVipArrayOutput)
 }
 
 // The administrative state of the loadbalancer (true/false).
@@ -289,6 +292,12 @@ func (o GetLoadbalancerV2ResultOutput) VipPortId() pulumi.StringOutput {
 // The QoS policy ID associated with the VIP, if any.
 func (o GetLoadbalancerV2ResultOutput) VipQosPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadbalancerV2Result) string { return v.VipQosPolicyId }).(pulumi.StringOutput)
+}
+
+// The list of custom security group IDs Octavia applies to the
+// VIP, if any. Requires Octavia **minor version 2.29 or later**.
+func (o GetLoadbalancerV2ResultOutput) VipSgIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLoadbalancerV2Result) []string { return v.VipSgIds }).(pulumi.StringArrayOutput)
 }
 
 // The subnet ID associated with the VIP.

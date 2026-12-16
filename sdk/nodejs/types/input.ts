@@ -29,6 +29,18 @@ export interface BgpvpnPortAssociateV2Route {
     type: pulumi.Input<string>;
 }
 
+export interface LbLoadbalancerV2AdditionalVip {
+    /**
+     * The IP address of the additional VIP. If
+     * omitted, an address is allocated from the subnet.
+     */
+    ipAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the subnet for the additional VIP.
+     */
+    subnetId: pulumi.Input<string>;
+}
+
 export interface TaasTapMirrorV2Directions {
     /**
      * Declares ingress traffic to the port will be mirrored. The value
@@ -109,6 +121,29 @@ export namespace blockstorage {
          * scheduled on the same host as another volume specified in the list provided.
          */
         sameHosts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface VolumeTypeV3Encryption {
+        /**
+         * The encryption algorithm or mode, such as
+         * `aes-xts-plain64`. If omitted, the provider's default is used.
+         */
+        cipher?: pulumi.Input<string | undefined>;
+        /**
+         * Notional service where encryption is
+         * performed. Valid values are `front-end` and `back-end`.
+         */
+        controlLocation: pulumi.Input<string>;
+        /**
+         * Size of the encryption key, in bits. If omitted,
+         * the provider's default is used.
+         */
+        keySize?: pulumi.Input<number | undefined>;
+        /**
+         * The class that provides encryption support, such
+         * as `luks` or `plain`.
+         */
+        provider: pulumi.Input<string>;
     }
 }
 
@@ -255,7 +290,11 @@ export namespace compute {
         name?: pulumi.Input<string | undefined>;
         /**
          * The port UUID of a
-         * network to attach to the server. Changing this creates a new server.
+         * network to attach to the server. Changing this creates a new server. A
+         * change to the port itself, such as `macAddress`, replaces the port and
+         * therefore the server; attach the port with
+         * `openstack.compute.InterfaceAttach` to replace it without recreating
+         * the server.
          */
         port?: pulumi.Input<string | undefined>;
         /**
@@ -604,6 +643,18 @@ export namespace keymanager {
 }
 
 export namespace loadbalancer {
+    export interface LoadBalancerAdditionalVip {
+        /**
+         * The IP address of the additional VIP. If
+         * omitted, an address is allocated from the subnet.
+         */
+        ipAddress?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the subnet for the additional VIP.
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
     export interface MembersMember {
         /**
          * The IP address of the members to receive traffic from
@@ -852,6 +903,10 @@ export namespace sharedfilesystem {
 
 export namespace vpnaas {
     export interface IkePolicyLifetime {
+        /**
+         * The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         */
         units?: pulumi.Input<string | undefined>;
         /**
          * The value for the lifetime of the security association. Must be a positive integer.
@@ -861,6 +916,10 @@ export namespace vpnaas {
     }
 
     export interface IpSecPolicyLifetime {
+        /**
+         * The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         */
         units?: pulumi.Input<string | undefined>;
         /**
          * The value for the lifetime of the security association. Must be a positive integer.

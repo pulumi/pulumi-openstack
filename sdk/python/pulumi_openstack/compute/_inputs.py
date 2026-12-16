@@ -345,7 +345,11 @@ class InstanceNetworkArgsDict(TypedDict):
     port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The port UUID of a
-    network to attach to the server. Changing this creates a new server.
+    network to attach to the server. Changing this creates a new server. A
+    change to the port itself, such as `mac_address`, replaces the port and
+    therefore the server; attach the port with
+    `compute.InterfaceAttach` to replace it without recreating
+    the server.
     """
     uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -371,7 +375,11 @@ class InstanceNetworkArgs:
         :param pulumi.Input[_builtins.str] name: The human-readable
                name of the network. Changing this creates a new server.
         :param pulumi.Input[_builtins.str] port: The port UUID of a
-               network to attach to the server. Changing this creates a new server.
+               network to attach to the server. Changing this creates a new server. A
+               change to the port itself, such as `mac_address`, replaces the port and
+               therefore the server; attach the port with
+               `compute.InterfaceAttach` to replace it without recreating
+               the server.
         :param pulumi.Input[_builtins.str] uuid: The network UUID to
                attach to the server. Changing this creates a new server.
         """
@@ -452,7 +460,11 @@ class InstanceNetworkArgs:
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The port UUID of a
-        network to attach to the server. Changing this creates a new server.
+        network to attach to the server. Changing this creates a new server. A
+        change to the port itself, such as `mac_address`, replaces the port and
+        therefore the server; attach the port with
+        `compute.InterfaceAttach` to replace it without recreating
+        the server.
         """
         return pulumi.get(self, "port")
 

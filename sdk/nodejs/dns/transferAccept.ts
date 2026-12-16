@@ -92,7 +92,7 @@ export class TransferAccept extends pulumi.CustomResource {
     /**
      * The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer accept.
      */
     declare public readonly region: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export interface TransferAcceptState {
     /**
      * The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer accept.
      */
     region?: pulumi.Input<string | undefined>;
     /**
@@ -190,7 +190,7 @@ export interface TransferAcceptArgs {
     /**
      * The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer accept.
      */
     region?: pulumi.Input<string | undefined>;
     /**

@@ -80,8 +80,8 @@ type LookupQuotaV2Result struct {
 	// The number of allowed security group rules.
 	SecurityGroupRule int `pulumi:"securityGroupRule"`
 	// The number of allowed subnets.
-	// * `subnetpool-` - The number of allowed subnet pools.
-	Subnet     int `pulumi:"subnet"`
+	Subnet int `pulumi:"subnet"`
+	// The number of allowed subnet pools.
 	Subnetpool int `pulumi:"subnetpool"`
 }
 
@@ -169,11 +169,11 @@ func (o LookupQuotaV2ResultOutput) SecurityGroupRule() pulumi.IntOutput {
 }
 
 // The number of allowed subnets.
-// * `subnetpool-` - The number of allowed subnet pools.
 func (o LookupQuotaV2ResultOutput) Subnet() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupQuotaV2Result) int { return v.Subnet }).(pulumi.IntOutput)
 }
 
+// The number of allowed subnet pools.
 func (o LookupQuotaV2ResultOutput) Subnetpool() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupQuotaV2Result) int { return v.Subnetpool }).(pulumi.IntOutput)
 }

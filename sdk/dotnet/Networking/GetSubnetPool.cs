@@ -353,7 +353,7 @@ namespace Pulumi.OpenStack.Networking
         public readonly bool Shared;
         public readonly ImmutableArray<string> Tags;
         /// <summary>
-        /// The time at which subnetpool was created.
+        /// The time at which subnetpool was last updated.
         /// </summary>
         public readonly string UpdatedAt;
 

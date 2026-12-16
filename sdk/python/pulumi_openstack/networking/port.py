@@ -69,7 +69,11 @@ class PortArgs:
         :param pulumi.Input[Sequence[pulumi.Input['PortFixedIpArgs']]] fixed_ips: An array of desired IPs for
                this port. The structure is described below.
         :param pulumi.Input[_builtins.str] mac_address: Specify a specific MAC address for the port. Changing
-               this creates a new port.
+               this creates a new port. Neutron rejects MAC changes on a bound port
+               (`PortBound`), and the default policy limits `update_port:mac_address` to
+               the admin and network-owner manager roles. Use
+               `compute.InterfaceAttach` to replace the port without
+               recreating the instance.
         :param pulumi.Input[_builtins.str] name: A unique name for the port. Changing this
                updates the `name` of an existing port.
         :param pulumi.Input[_builtins.bool] no_fixed_ip: Create a port with no fixed
@@ -280,7 +284,11 @@ class PortArgs:
     def mac_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify a specific MAC address for the port. Changing
-        this creates a new port.
+        this creates a new port. Neutron rejects MAC changes on a bound port
+        (`PortBound`), and the default policy limits `update_port:mac_address` to
+        the admin and network-owner manager roles. Use
+        `compute.InterfaceAttach` to replace the port without
+        recreating the instance.
         """
         return pulumi.get(self, "mac_address")
 
@@ -488,7 +496,11 @@ class _PortState:
         :param pulumi.Input[Sequence[pulumi.Input['PortFixedIpArgs']]] fixed_ips: An array of desired IPs for
                this port. The structure is described below.
         :param pulumi.Input[_builtins.str] mac_address: Specify a specific MAC address for the port. Changing
-               this creates a new port.
+               this creates a new port. Neutron rejects MAC changes on a bound port
+               (`PortBound`), and the default policy limits `update_port:mac_address` to
+               the admin and network-owner manager roles. Use
+               `compute.InterfaceAttach` to replace the port without
+               recreating the instance.
         :param pulumi.Input[_builtins.str] name: A unique name for the port. Changing this
                updates the `name` of an existing port.
         :param pulumi.Input[_builtins.str] network_id: The ID of the network to attach the port to. Changing
@@ -748,7 +760,11 @@ class _PortState:
     def mac_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify a specific MAC address for the port. Changing
-        this creates a new port.
+        this creates a new port. Neutron rejects MAC changes on a bound port
+        (`PortBound`), and the default policy limits `update_port:mac_address` to
+        the admin and network-owner manager roles. Use
+        `compute.InterfaceAttach` to replace the port without
+        recreating the instance.
         """
         return pulumi.get(self, "mac_address")
 
@@ -1065,7 +1081,11 @@ class Port(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['PortFixedIpArgs', 'PortFixedIpArgsDict', 'outputs.PortFixedIp']]]] fixed_ips: An array of desired IPs for
                this port. The structure is described below.
         :param pulumi.Input[_builtins.str] mac_address: Specify a specific MAC address for the port. Changing
-               this creates a new port.
+               this creates a new port. Neutron rejects MAC changes on a bound port
+               (`PortBound`), and the default policy limits `update_port:mac_address` to
+               the admin and network-owner manager roles. Use
+               `compute.InterfaceAttach` to replace the port without
+               recreating the instance.
         :param pulumi.Input[_builtins.str] name: A unique name for the port. Changing this
                updates the `name` of an existing port.
         :param pulumi.Input[_builtins.str] network_id: The ID of the network to attach the port to. Changing
@@ -1351,7 +1371,11 @@ class Port(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['PortFixedIpArgs', 'PortFixedIpArgsDict', 'outputs.PortFixedIp']]]] fixed_ips: An array of desired IPs for
                this port. The structure is described below.
         :param pulumi.Input[_builtins.str] mac_address: Specify a specific MAC address for the port. Changing
-               this creates a new port.
+               this creates a new port. Neutron rejects MAC changes on a bound port
+               (`PortBound`), and the default policy limits `update_port:mac_address` to
+               the admin and network-owner manager roles. Use
+               `compute.InterfaceAttach` to replace the port without
+               recreating the instance.
         :param pulumi.Input[_builtins.str] name: A unique name for the port. Changing this
                updates the `name` of an existing port.
         :param pulumi.Input[_builtins.str] network_id: The ID of the network to attach the port to. Changing
@@ -1595,7 +1619,11 @@ class Port(pulumi.CustomResource):
     def mac_address(self) -> pulumi.Output[_builtins.str]:
         """
         Specify a specific MAC address for the port. Changing
-        this creates a new port.
+        this creates a new port. Neutron rejects MAC changes on a bound port
+        (`PortBound`), and the default policy limits `update_port:mac_address` to
+        the admin and network-owner manager roles. Use
+        `compute.InterfaceAttach` to replace the port without
+        recreating the instance.
         """
         return pulumi.get(self, "mac_address")
 

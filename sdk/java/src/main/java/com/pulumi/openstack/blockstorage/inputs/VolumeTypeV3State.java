@@ -5,6 +5,7 @@ package com.pulumi.openstack.blockstorage.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.openstack.blockstorage.inputs.VolumeTypeV3EncryptionArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
@@ -32,6 +33,27 @@ public final class VolumeTypeV3State extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> description() {
         return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     * 
+     */
+    @Import(name="encryption")
+    private @Nullable Output<VolumeTypeV3EncryptionArgs> encryption;
+
+    /**
+     * @return The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     * 
+     */
+    public Optional<Output<VolumeTypeV3EncryptionArgs>> encryption() {
+        return Optional.ofNullable(this.encryption);
     }
 
     /**
@@ -106,6 +128,7 @@ public final class VolumeTypeV3State extends com.pulumi.resources.ResourceArgs {
 
     private VolumeTypeV3State(VolumeTypeV3State $) {
         this.description = $.description;
+        this.encryption = $.encryption;
         this.extraSpecs = $.extraSpecs;
         this.isPublic = $.isPublic;
         this.name = $.name;
@@ -151,6 +174,33 @@ public final class VolumeTypeV3State extends com.pulumi.resources.ResourceArgs {
          */
         public Builder description(String description) {
             return description(Output.of(description));
+        }
+
+        /**
+         * @param encryption The encryption spec for volumes created from
+         * this type. The `encryption` object structure is documented below.
+         * Cinder rejects creating, changing or removing the spec while any volume
+         * uses the type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder encryption(@Nullable Output<VolumeTypeV3EncryptionArgs> encryption) {
+            $.encryption = encryption;
+            return this;
+        }
+
+        /**
+         * @param encryption The encryption spec for volumes created from
+         * this type. The `encryption` object structure is documented below.
+         * Cinder rejects creating, changing or removing the spec while any volume
+         * uses the type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder encryption(VolumeTypeV3EncryptionArgs encryption) {
+            return encryption(Output.of(encryption));
         }
 
         /**

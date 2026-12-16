@@ -212,7 +212,7 @@ class _QosPolicyState:
                all projects. Changing this updates the shared status of the existing
                QoS policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the QoS policy.
-        :param pulumi.Input[_builtins.str] updated_at: The time at which QoS policy was created.
+        :param pulumi.Input[_builtins.str] updated_at: The time at which QoS policy was last updated.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options.
         """
         if all_tags is not None:
@@ -375,7 +375,7 @@ class _QosPolicyState:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time at which QoS policy was created.
+        The time at which QoS policy was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -582,7 +582,7 @@ class QosPolicy(pulumi.CustomResource):
                all projects. Changing this updates the shared status of the existing
                QoS policy.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the QoS policy.
-        :param pulumi.Input[_builtins.str] updated_at: The time at which QoS policy was created.
+        :param pulumi.Input[_builtins.str] updated_at: The time at which QoS policy was last updated.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -728,7 +728,7 @@ class QosPolicy(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The time at which QoS policy was created.
+        The time at which QoS policy was last updated.
         """
         return pulumi.get(self, "updated_at")
 

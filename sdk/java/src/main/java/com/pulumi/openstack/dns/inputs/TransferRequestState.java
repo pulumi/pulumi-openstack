@@ -61,7 +61,7 @@ public final class TransferRequestState extends com.pulumi.resources.ResourceArg
     /**
      * The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer request.
      * 
      */
     @Import(name="region")
@@ -70,7 +70,7 @@ public final class TransferRequestState extends com.pulumi.resources.ResourceArg
     /**
      * @return The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer request.
      * 
      */
     public Optional<Output<String>> region() {
@@ -214,7 +214,7 @@ public final class TransferRequestState extends com.pulumi.resources.ResourceArg
         /**
          * @param region The region in which to obtain the V2 DNS client.
          * If omitted, the `region` argument of the provider is used.
-         * Changing this creates a new DNS zone zone transfer accept.
+         * Changing this creates a new DNS zone transfer request.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class TransferRequestState extends com.pulumi.resources.ResourceArg
         /**
          * @param region The region in which to obtain the V2 DNS client.
          * If omitted, the `region` argument of the provider is used.
-         * Changing this creates a new DNS zone zone transfer accept.
+         * Changing this creates a new DNS zone transfer request.
          * 
          * @return builder
          * 

@@ -12,6 +12,10 @@ namespace Pulumi.OpenStack.VPNaaS.Inputs
 
     public sealed class IkePolicyLifetimeArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+        /// Default is seconds.
+        /// </summary>
         [Input("units")]
         public Input<string>? Units { get; set; }
 

@@ -71,6 +71,15 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## Notes
+ * 
+ * &gt; **Note:** Neutron automatically makes a network external when an
+ * `accessAsExternal` policy is created for it, and setting `external = false`
+ * on the network deletes all of its `accessAsExternal` policies. When using
+ * this action, don&#39;t set `external` on the `openstack.networking.Network`
+ * resource: `external = false` removes the policy again on the next apply, and
+ * `external = true` also makes the network external for all projects.
+ * 
  * ## Import
  * 
  * RBAC policies can be imported using the `id`, e.g.
@@ -134,9 +143,17 @@ public class RbacPolicyV2 extends com.pulumi.resources.CustomResource {
     public Output<String> objectType() {
         return this.objectType;
     }
+    /**
+     * The owner of the RBAC policy.
+     * 
+     */
     @Export(name="projectId", refs={String.class}, tree="[0]")
     private Output<String> projectId;
 
+    /**
+     * @return The owner of the RBAC policy.
+     * 
+     */
     public Output<String> projectId() {
         return this.projectId;
     }

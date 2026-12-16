@@ -272,7 +272,7 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The owner of the floating IP. Required if admin wants
+     * The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      * 
      */
@@ -280,7 +280,7 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> tenantId;
 
     /**
-     * @return The owner of the floating IP. Required if admin wants
+     * @return The owner of the router. Required if admin wants
      * to create a router for another tenant. Changing this creates a new router.
      * 
      */
@@ -739,7 +739,7 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tenantId The owner of the floating IP. Required if admin wants
+         * @param tenantId The owner of the router. Required if admin wants
          * to create a router for another tenant. Changing this creates a new router.
          * 
          * @return builder
@@ -751,7 +751,7 @@ public final class RouterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tenantId The owner of the floating IP. Required if admin wants
+         * @param tenantId The owner of the router. Required if admin wants
          * to create a router for another tenant. Changing this creates a new router.
          * 
          * @return builder

@@ -23,6 +23,7 @@ class ShareAccessArgs:
                  access_to: pulumi.Input[_builtins.str],
                  access_type: pulumi.Input[_builtins.str],
                  share_id: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ShareAccess resource.
@@ -34,6 +35,9 @@ class ShareAccessArgs:
                cert, or cephx. cephx support requires an OpenStack environment that supports
                Shared Filesystem microversion 2.13 (Mitaka) or later.
         :param pulumi.Input[_builtins.str] share_id: The UUID of the share to which you are granted access.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: One or more metadata key and value pairs for the share
+               access rule as a dictionary of strings. Requires an OpenStack environment that
+               supports Shared Filesystem microversion 2.45 (Antelope) or later.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 Shared File System
                client. A Shared File System client is needed to create a share access.
                Changing this creates a new share access.
@@ -42,6 +46,8 @@ class ShareAccessArgs:
         pulumi.set(__self__, "access_to", access_to)
         pulumi.set(__self__, "access_type", access_type)
         pulumi.set(__self__, "share_id", share_id)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
         if region is not None:
             pulumi.set(__self__, "region", region)
 
@@ -98,6 +104,20 @@ class ShareAccessArgs:
 
     @_builtins.property
     @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        One or more metadata key and value pairs for the share
+        access rule as a dictionary of strings. Requires an OpenStack environment that
+        supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The region in which to obtain the V2 Shared File System
@@ -118,6 +138,7 @@ class _ShareAccessState:
                  access_level: pulumi.Input[Optional[_builtins.str]] = None,
                  access_to: pulumi.Input[Optional[_builtins.str]] = None,
                  access_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None):
@@ -131,6 +152,9 @@ class _ShareAccessState:
         :param pulumi.Input[_builtins.str] access_type: The access rule type. Can either be an ip, user,
                cert, or cephx. cephx support requires an OpenStack environment that supports
                Shared Filesystem microversion 2.13 (Mitaka) or later.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: One or more metadata key and value pairs for the share
+               access rule as a dictionary of strings. Requires an OpenStack environment that
+               supports Shared Filesystem microversion 2.45 (Antelope) or later.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 Shared File System
                client. A Shared File System client is needed to create a share access.
                Changing this creates a new share access.
@@ -145,6 +169,8 @@ class _ShareAccessState:
             pulumi.set(__self__, "access_to", access_to)
         if access_type is not None:
             pulumi.set(__self__, "access_type", access_type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if share_id is not None:
@@ -205,6 +231,20 @@ class _ShareAccessState:
 
     @_builtins.property
     @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        One or more metadata key and value pairs for the share
+        access rule as a dictionary of strings. Requires an OpenStack environment that
+        supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The region in which to obtain the V2 Shared File System
@@ -251,6 +291,7 @@ class ShareAccess(pulumi.CustomResource):
                  access_level: pulumi.Input[Optional[_builtins.str]] = None,
                  access_to: pulumi.Input[Optional[_builtins.str]] = None,
                  access_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -363,6 +404,9 @@ class ShareAccess(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] access_type: The access rule type. Can either be an ip, user,
                cert, or cephx. cephx support requires an OpenStack environment that supports
                Shared Filesystem microversion 2.13 (Mitaka) or later.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: One or more metadata key and value pairs for the share
+               access rule as a dictionary of strings. Requires an OpenStack environment that
+               supports Shared Filesystem microversion 2.45 (Antelope) or later.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 Shared File System
                client. A Shared File System client is needed to create a share access.
                Changing this creates a new share access.
@@ -493,6 +537,7 @@ class ShareAccess(pulumi.CustomResource):
                  access_level: pulumi.Input[Optional[_builtins.str]] = None,
                  access_to: pulumi.Input[Optional[_builtins.str]] = None,
                  access_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  share_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -513,6 +558,7 @@ class ShareAccess(pulumi.CustomResource):
             if access_type is None and not opts.urn:
                 raise TypeError("Missing required property 'access_type'")
             __props__.__dict__["access_type"] = access_type
+            __props__.__dict__["metadata"] = metadata
             __props__.__dict__["region"] = region
             if share_id is None and not opts.urn:
                 raise TypeError("Missing required property 'share_id'")
@@ -535,6 +581,7 @@ class ShareAccess(pulumi.CustomResource):
             access_level: pulumi.Input[Optional[_builtins.str]] = None,
             access_to: pulumi.Input[Optional[_builtins.str]] = None,
             access_type: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             share_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None) -> 'ShareAccess':
@@ -552,6 +599,9 @@ class ShareAccess(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] access_type: The access rule type. Can either be an ip, user,
                cert, or cephx. cephx support requires an OpenStack environment that supports
                Shared Filesystem microversion 2.13 (Mitaka) or later.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: One or more metadata key and value pairs for the share
+               access rule as a dictionary of strings. Requires an OpenStack environment that
+               supports Shared Filesystem microversion 2.45 (Antelope) or later.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 Shared File System
                client. A Shared File System client is needed to create a share access.
                Changing this creates a new share access.
@@ -566,6 +616,7 @@ class ShareAccess(pulumi.CustomResource):
         __props__.__dict__["access_level"] = access_level
         __props__.__dict__["access_to"] = access_to
         __props__.__dict__["access_type"] = access_type
+        __props__.__dict__["metadata"] = metadata
         __props__.__dict__["region"] = region
         __props__.__dict__["share_id"] = share_id
         __props__.__dict__["state"] = state
@@ -578,6 +629,7 @@ class ShareAccess(pulumi.CustomResource):
             access_level: pulumi.Input[Optional[_builtins.str]] = None,
             access_to: pulumi.Input[Optional[_builtins.str]] = None,
             access_type: pulumi.Input[Optional[_builtins.str]] = None,
+            metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             share_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -586,6 +638,7 @@ class ShareAccess(pulumi.CustomResource):
         __props__["accessLevel"] = access_level
         __props__["accessTo"] = access_to
         __props__["accessType"] = access_type
+        __props__["metadata"] = metadata
         __props__["region"] = region
         __props__["shareId"] = share_id
         __props__["state"] = state
@@ -625,6 +678,16 @@ class ShareAccess(pulumi.CustomResource):
         Shared Filesystem microversion 2.13 (Mitaka) or later.
         """
         return pulumi.get(self, "access_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        One or more metadata key and value pairs for the share
+        access rule as a dictionary of strings. Requires an OpenStack environment that
+        supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        """
+        return pulumi.get(self, "metadata")
 
     @_builtins.property
     @pulumi.getter

@@ -12,6 +12,8 @@ import com.pulumi.openstack.sharedfilesystem.ShareAccessArgs;
 import com.pulumi.openstack.sharedfilesystem.inputs.ShareAccessState;
 import java.lang.String;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -262,6 +264,24 @@ public class ShareAccess extends com.pulumi.resources.CustomResource {
      */
     public Output<String> accessType() {
         return this.accessType;
+    }
+    /**
+     * One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     * 
+     */
+    @Export(name="metadata", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output</* @Nullable */ Map<String,String>> metadata;
+
+    /**
+     * @return One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     * 
+     */
+    public Output<Optional<Map<String,String>>> metadata() {
+        return Codegen.optional(this.metadata);
     }
     /**
      * The region in which to obtain the V2 Shared File System
