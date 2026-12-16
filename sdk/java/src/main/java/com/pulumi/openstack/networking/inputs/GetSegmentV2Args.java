@@ -113,14 +113,14 @@ public final class GetSegmentV2Args extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * See Argument Reference above.
+     * The revision number of the network segment.
      * 
      */
     @Import(name="revisionNumber")
     private @Nullable Output<Integer> revisionNumber;
 
     /**
-     * @return See Argument Reference above.
+     * @return The revision number of the network segment.
      * 
      */
     public Optional<Output<Integer>> revisionNumber() {
@@ -322,7 +322,7 @@ public final class GetSegmentV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param revisionNumber See Argument Reference above.
+         * @param revisionNumber The revision number of the network segment.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class GetSegmentV2Args extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param revisionNumber See Argument Reference above.
+         * @param revisionNumber The revision number of the network segment.
          * 
          * @return builder
          * 

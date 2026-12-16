@@ -51,6 +51,15 @@ namespace Pulumi.OpenStack.Networking
     /// });
     /// ```
     /// 
+    /// ## Notes
+    /// 
+    /// &gt; **Note:** Neutron automatically makes a network external when an
+    /// `AccessAsExternal` policy is created for it, and setting `external = false`
+    /// on the network deletes all of its `AccessAsExternal` policies. When using
+    /// this action, don't set `External` on the `openstack.networking.Network`
+    /// resource: `external = false` removes the policy again on the next apply, and
+    /// `external = true` also makes the network external for all projects.
+    /// 
     /// ## Import
     /// 
     /// RBAC policies can be imported using the `Id`, e.g.
@@ -85,6 +94,9 @@ namespace Pulumi.OpenStack.Networking
         [Output("objectType")]
         public Output<string> ObjectType { get; private set; } = null!;
 
+        /// <summary>
+        /// The owner of the RBAC policy.
+        /// </summary>
         [Output("projectId")]
         public Output<string> ProjectId { get; private set; } = null!;
 
@@ -220,6 +232,9 @@ namespace Pulumi.OpenStack.Networking
         [Input("objectType")]
         public Input<string>? ObjectType { get; set; }
 
+        /// <summary>
+        /// The owner of the RBAC policy.
+        /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
 

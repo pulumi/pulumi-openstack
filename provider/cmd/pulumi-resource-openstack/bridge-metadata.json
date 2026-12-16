@@ -100,7 +100,12 @@
             },
             "openstack_blockstorage_volume_type_v3": {
                 "current": "openstack:blockstorage/volumeTypeV3:VolumeTypeV3",
-                "majorVersion": 5
+                "majorVersion": 5,
+                "fields": {
+                    "encryption": {
+                        "maxItemsOne": true
+                    }
+                }
             },
             "openstack_blockstorage_volume_v3": {
                 "current": "openstack:blockstorage/volume:Volume",
@@ -384,6 +389,10 @@
                 "current": "openstack:identity/limitV3:LimitV3",
                 "majorVersion": 5
             },
+            "openstack_identity_mapping_v3": {
+                "current": "openstack:identity/mappingV3:MappingV3",
+                "majorVersion": 5
+            },
             "openstack_identity_project_v3": {
                 "current": "openstack:identity/project:Project",
                 "majorVersion": 5,
@@ -562,10 +571,16 @@
                 ],
                 "majorVersion": 5,
                 "fields": {
+                    "additional_vips": {
+                        "maxItemsOne": false
+                    },
                     "security_group_ids": {
                         "maxItemsOne": false
                     },
                     "tags": {
+                        "maxItemsOne": false
+                    },
+                    "vip_sg_ids": {
                         "maxItemsOne": false
                     }
                 }
@@ -1223,6 +1238,10 @@
                 "current": "openstack:identity/getGroup:getGroup",
                 "majorVersion": 5
             },
+            "openstack_identity_mapping_v3": {
+                "current": "openstack:identity/getMappingV3:getMappingV3",
+                "majorVersion": 5
+            },
             "openstack_identity_project_ids_v3": {
                 "current": "openstack:identity/getProjectIdsV3:getProjectIdsV3",
                 "majorVersion": 5,
@@ -1390,6 +1409,9 @@
                         "maxItemsOne": false
                     },
                     "tags_not_any": {
+                        "maxItemsOne": false
+                    },
+                    "vip_sg_ids": {
                         "maxItemsOne": false
                     }
                 }

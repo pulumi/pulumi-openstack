@@ -251,7 +251,11 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specify a specific MAC address for the port. Changing
-        /// this creates a new port.
+        /// this creates a new port. Neutron rejects MAC changes on a bound port
+        /// (`PortBound`), and the default policy limits `update_port:mac_address` to
+        /// the admin and network-owner manager roles. Use
+        /// `openstack.compute.InterfaceAttach` to replace the port without
+        /// recreating the instance.
         /// </summary>
         [Output("macAddress")]
         public Output<string> MacAddress { get; private set; } = null!;
@@ -474,7 +478,11 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specify a specific MAC address for the port. Changing
-        /// this creates a new port.
+        /// this creates a new port. Neutron rejects MAC changes on a bound port
+        /// (`PortBound`), and the default policy limits `update_port:mac_address` to
+        /// the admin and network-owner manager roles. Use
+        /// `openstack.compute.InterfaceAttach` to replace the port without
+        /// recreating the instance.
         /// </summary>
         [Input("macAddress")]
         public Input<string>? MacAddress { get; set; }
@@ -728,7 +736,11 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specify a specific MAC address for the port. Changing
-        /// this creates a new port.
+        /// this creates a new port. Neutron rejects MAC changes on a bound port
+        /// (`PortBound`), and the default policy limits `update_port:mac_address` to
+        /// the admin and network-owner manager roles. Use
+        /// `openstack.compute.InterfaceAttach` to replace the port without
+        /// recreating the instance.
         /// </summary>
         [Input("macAddress")]
         public Input<string>? MacAddress { get; set; }

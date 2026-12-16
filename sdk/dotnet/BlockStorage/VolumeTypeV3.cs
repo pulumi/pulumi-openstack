@@ -63,6 +63,31 @@ namespace Pulumi.OpenStack.BlockStorage
     /// });
     /// ```
     /// 
+    /// ### Encrypted Volume Type
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using OpenStack = Pulumi.OpenStack;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var encrypted = new OpenStack.BlockStorage.VolumeTypeV3("encrypted", new()
+    ///     {
+    ///         Name = "encrypted",
+    ///         Encryption = new OpenStack.BlockStorage.Inputs.VolumeTypeV3EncryptionArgs
+    ///         {
+    ///             Provider = "luks",
+    ///             Cipher = "aes-xts-plain64",
+    ///             KeySize = 256,
+    ///             ControlLocation = "front-end",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Volume types can be imported using the `VolumeTypeId`, e.g.
@@ -80,6 +105,15 @@ namespace Pulumi.OpenStack.BlockStorage
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
+
+        /// <summary>
+        /// The encryption spec for volumes created from
+        /// this type. The `Encryption` object structure is documented below.
+        /// Cinder rejects creating, changing or removing the spec while any volume
+        /// uses the type.
+        /// </summary>
+        [Output("encryption")]
+        public Output<Outputs.VolumeTypeV3Encryption?> Encryption { get; private set; } = null!;
 
         /// <summary>
         /// Key/Value pairs of metadata for the volume type.
@@ -162,6 +196,15 @@ namespace Pulumi.OpenStack.BlockStorage
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// The encryption spec for volumes created from
+        /// this type. The `Encryption` object structure is documented below.
+        /// Cinder rejects creating, changing or removing the spec while any volume
+        /// uses the type.
+        /// </summary>
+        [Input("encryption")]
+        public Input<Inputs.VolumeTypeV3EncryptionArgs>? Encryption { get; set; }
+
         [Input("extraSpecs")]
         private InputMap<string>? _extraSpecs;
 
@@ -210,6 +253,15 @@ namespace Pulumi.OpenStack.BlockStorage
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
+
+        /// <summary>
+        /// The encryption spec for volumes created from
+        /// this type. The `Encryption` object structure is documented below.
+        /// Cinder rejects creating, changing or removing the spec while any volume
+        /// uses the type.
+        /// </summary>
+        [Input("encryption")]
+        public Input<Inputs.VolumeTypeV3EncryptionGetArgs>? Encryption { get; set; }
 
         [Input("extraSpecs")]
         private InputMap<string>? _extraSpecs;

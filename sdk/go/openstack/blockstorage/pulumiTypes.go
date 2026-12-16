@@ -276,6 +276,216 @@ func (o VolumeSchedulerHintArrayOutput) Index(i pulumi.IntInput) VolumeScheduler
 	}).(VolumeSchedulerHintOutput)
 }
 
+type VolumeTypeV3Encryption struct {
+	// The encryption algorithm or mode, such as
+	// `aes-xts-plain64`. If omitted, the provider's default is used.
+	Cipher *string `pulumi:"cipher"`
+	// Notional service where encryption is
+	// performed. Valid values are `front-end` and `back-end`.
+	ControlLocation string `pulumi:"controlLocation"`
+	// Size of the encryption key, in bits. If omitted,
+	// the provider's default is used.
+	KeySize *int `pulumi:"keySize"`
+	// The class that provides encryption support, such
+	// as `luks` or `plain`.
+	Provider string `pulumi:"provider"`
+}
+
+// VolumeTypeV3EncryptionInput is an input type that accepts VolumeTypeV3EncryptionArgs and VolumeTypeV3EncryptionOutput values.
+// You can construct a concrete instance of `VolumeTypeV3EncryptionInput` via:
+//
+//	VolumeTypeV3EncryptionArgs{...}
+type VolumeTypeV3EncryptionInput interface {
+	pulumi.Input
+
+	ToVolumeTypeV3EncryptionOutput() VolumeTypeV3EncryptionOutput
+	ToVolumeTypeV3EncryptionOutputWithContext(context.Context) VolumeTypeV3EncryptionOutput
+}
+
+type VolumeTypeV3EncryptionArgs struct {
+	// The encryption algorithm or mode, such as
+	// `aes-xts-plain64`. If omitted, the provider's default is used.
+	Cipher pulumi.StringPtrInput `pulumi:"cipher"`
+	// Notional service where encryption is
+	// performed. Valid values are `front-end` and `back-end`.
+	ControlLocation pulumi.StringInput `pulumi:"controlLocation"`
+	// Size of the encryption key, in bits. If omitted,
+	// the provider's default is used.
+	KeySize pulumi.IntPtrInput `pulumi:"keySize"`
+	// The class that provides encryption support, such
+	// as `luks` or `plain`.
+	Provider pulumi.StringInput `pulumi:"provider"`
+}
+
+func (VolumeTypeV3EncryptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeTypeV3Encryption)(nil)).Elem()
+}
+
+func (i VolumeTypeV3EncryptionArgs) ToVolumeTypeV3EncryptionOutput() VolumeTypeV3EncryptionOutput {
+	return i.ToVolumeTypeV3EncryptionOutputWithContext(context.Background())
+}
+
+func (i VolumeTypeV3EncryptionArgs) ToVolumeTypeV3EncryptionOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeTypeV3EncryptionOutput)
+}
+
+func (i VolumeTypeV3EncryptionArgs) ToVolumeTypeV3EncryptionPtrOutput() VolumeTypeV3EncryptionPtrOutput {
+	return i.ToVolumeTypeV3EncryptionPtrOutputWithContext(context.Background())
+}
+
+func (i VolumeTypeV3EncryptionArgs) ToVolumeTypeV3EncryptionPtrOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeTypeV3EncryptionOutput).ToVolumeTypeV3EncryptionPtrOutputWithContext(ctx)
+}
+
+// VolumeTypeV3EncryptionPtrInput is an input type that accepts VolumeTypeV3EncryptionArgs, VolumeTypeV3EncryptionPtr and VolumeTypeV3EncryptionPtrOutput values.
+// You can construct a concrete instance of `VolumeTypeV3EncryptionPtrInput` via:
+//
+//	        VolumeTypeV3EncryptionArgs{...}
+//
+//	or:
+//
+//	        nil
+type VolumeTypeV3EncryptionPtrInput interface {
+	pulumi.Input
+
+	ToVolumeTypeV3EncryptionPtrOutput() VolumeTypeV3EncryptionPtrOutput
+	ToVolumeTypeV3EncryptionPtrOutputWithContext(context.Context) VolumeTypeV3EncryptionPtrOutput
+}
+
+type volumeTypeV3EncryptionPtrType VolumeTypeV3EncryptionArgs
+
+func VolumeTypeV3EncryptionPtr(v *VolumeTypeV3EncryptionArgs) VolumeTypeV3EncryptionPtrInput {
+	return (*volumeTypeV3EncryptionPtrType)(v)
+}
+
+func (*volumeTypeV3EncryptionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeTypeV3Encryption)(nil)).Elem()
+}
+
+func (i *volumeTypeV3EncryptionPtrType) ToVolumeTypeV3EncryptionPtrOutput() VolumeTypeV3EncryptionPtrOutput {
+	return i.ToVolumeTypeV3EncryptionPtrOutputWithContext(context.Background())
+}
+
+func (i *volumeTypeV3EncryptionPtrType) ToVolumeTypeV3EncryptionPtrOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeTypeV3EncryptionPtrOutput)
+}
+
+type VolumeTypeV3EncryptionOutput struct{ *pulumi.OutputState }
+
+func (VolumeTypeV3EncryptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeTypeV3Encryption)(nil)).Elem()
+}
+
+func (o VolumeTypeV3EncryptionOutput) ToVolumeTypeV3EncryptionOutput() VolumeTypeV3EncryptionOutput {
+	return o
+}
+
+func (o VolumeTypeV3EncryptionOutput) ToVolumeTypeV3EncryptionOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionOutput {
+	return o
+}
+
+func (o VolumeTypeV3EncryptionOutput) ToVolumeTypeV3EncryptionPtrOutput() VolumeTypeV3EncryptionPtrOutput {
+	return o.ToVolumeTypeV3EncryptionPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeTypeV3EncryptionOutput) ToVolumeTypeV3EncryptionPtrOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeTypeV3Encryption) *VolumeTypeV3Encryption {
+		return &v
+	}).(VolumeTypeV3EncryptionPtrOutput)
+}
+
+// The encryption algorithm or mode, such as
+// `aes-xts-plain64`. If omitted, the provider's default is used.
+func (o VolumeTypeV3EncryptionOutput) Cipher() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeTypeV3Encryption) *string { return v.Cipher }).(pulumi.StringPtrOutput)
+}
+
+// Notional service where encryption is
+// performed. Valid values are `front-end` and `back-end`.
+func (o VolumeTypeV3EncryptionOutput) ControlLocation() pulumi.StringOutput {
+	return o.ApplyT(func(v VolumeTypeV3Encryption) string { return v.ControlLocation }).(pulumi.StringOutput)
+}
+
+// Size of the encryption key, in bits. If omitted,
+// the provider's default is used.
+func (o VolumeTypeV3EncryptionOutput) KeySize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v VolumeTypeV3Encryption) *int { return v.KeySize }).(pulumi.IntPtrOutput)
+}
+
+// The class that provides encryption support, such
+// as `luks` or `plain`.
+func (o VolumeTypeV3EncryptionOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v VolumeTypeV3Encryption) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+type VolumeTypeV3EncryptionPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumeTypeV3EncryptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeTypeV3Encryption)(nil)).Elem()
+}
+
+func (o VolumeTypeV3EncryptionPtrOutput) ToVolumeTypeV3EncryptionPtrOutput() VolumeTypeV3EncryptionPtrOutput {
+	return o
+}
+
+func (o VolumeTypeV3EncryptionPtrOutput) ToVolumeTypeV3EncryptionPtrOutputWithContext(ctx context.Context) VolumeTypeV3EncryptionPtrOutput {
+	return o
+}
+
+func (o VolumeTypeV3EncryptionPtrOutput) Elem() VolumeTypeV3EncryptionOutput {
+	return o.ApplyT(func(v *VolumeTypeV3Encryption) VolumeTypeV3Encryption {
+		if v != nil {
+			return *v
+		}
+		var ret VolumeTypeV3Encryption
+		return ret
+	}).(VolumeTypeV3EncryptionOutput)
+}
+
+// The encryption algorithm or mode, such as
+// `aes-xts-plain64`. If omitted, the provider's default is used.
+func (o VolumeTypeV3EncryptionPtrOutput) Cipher() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeTypeV3Encryption) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cipher
+	}).(pulumi.StringPtrOutput)
+}
+
+// Notional service where encryption is
+// performed. Valid values are `front-end` and `back-end`.
+func (o VolumeTypeV3EncryptionPtrOutput) ControlLocation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeTypeV3Encryption) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ControlLocation
+	}).(pulumi.StringPtrOutput)
+}
+
+// Size of the encryption key, in bits. If omitted,
+// the provider's default is used.
+func (o VolumeTypeV3EncryptionPtrOutput) KeySize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *VolumeTypeV3Encryption) *int {
+		if v == nil {
+			return nil
+		}
+		return v.KeySize
+	}).(pulumi.IntPtrOutput)
+}
+
+// The class that provides encryption support, such
+// as `luks` or `plain`.
+func (o VolumeTypeV3EncryptionPtrOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeTypeV3Encryption) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Provider
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetVolumeV3Attachment struct {
 	Device     string `pulumi:"device"`
 	Id         string `pulumi:"id"`
@@ -387,12 +597,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeAttachmentArrayInput)(nil)).Elem(), VolumeAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSchedulerHintInput)(nil)).Elem(), VolumeSchedulerHintArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSchedulerHintArrayInput)(nil)).Elem(), VolumeSchedulerHintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeTypeV3EncryptionInput)(nil)).Elem(), VolumeTypeV3EncryptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeTypeV3EncryptionPtrInput)(nil)).Elem(), VolumeTypeV3EncryptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeV3AttachmentInput)(nil)).Elem(), GetVolumeV3AttachmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeV3AttachmentArrayInput)(nil)).Elem(), GetVolumeV3AttachmentArray{})
 	pulumi.RegisterOutputType(VolumeAttachmentOutput{})
 	pulumi.RegisterOutputType(VolumeAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(VolumeSchedulerHintOutput{})
 	pulumi.RegisterOutputType(VolumeSchedulerHintArrayOutput{})
+	pulumi.RegisterOutputType(VolumeTypeV3EncryptionOutput{})
+	pulumi.RegisterOutputType(VolumeTypeV3EncryptionPtrOutput{})
 	pulumi.RegisterOutputType(GetVolumeV3AttachmentOutput{})
 	pulumi.RegisterOutputType(GetVolumeV3AttachmentArrayOutput{})
 }

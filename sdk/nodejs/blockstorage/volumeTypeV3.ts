@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
@@ -38,6 +40,23 @@ import * as utilities from "../utilities";
  *     description: "Multiattach-enabled volume type",
  *     extraSpecs: {
  *         multiattach: "<is> True",
+ *     },
+ * });
+ * ```
+ *
+ * ### Encrypted Volume Type
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as openstack from "@pulumi/openstack";
+ *
+ * const encrypted = new openstack.blockstorage.VolumeTypeV3("encrypted", {
+ *     name: "encrypted",
+ *     encryption: {
+ *         provider: "luks",
+ *         cipher: "aes-xts-plain64",
+ *         keySize: 256,
+ *         controlLocation: "front-end",
  *     },
  * });
  * ```
@@ -95,6 +114,13 @@ export class VolumeTypeV3 extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
+     * The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     */
+    declare public readonly encryption: pulumi.Output<outputs.blockstorage.VolumeTypeV3Encryption | undefined>;
+    /**
      * Key/Value pairs of metadata for the volume type.
      */
     declare public readonly extraSpecs: pulumi.Output<{[key: string]: string}>;
@@ -129,6 +155,7 @@ export class VolumeTypeV3 extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as VolumeTypeV3State | undefined;
             resourceInputs["description"] = state?.description;
+            resourceInputs["encryption"] = state?.encryption;
             resourceInputs["extraSpecs"] = state?.extraSpecs;
             resourceInputs["isPublic"] = state?.isPublic;
             resourceInputs["name"] = state?.name;
@@ -136,6 +163,7 @@ export class VolumeTypeV3 extends pulumi.CustomResource {
         } else {
             const args = argsOrState as VolumeTypeV3Args | undefined;
             resourceInputs["description"] = args?.description;
+            resourceInputs["encryption"] = args?.encryption;
             resourceInputs["extraSpecs"] = args?.extraSpecs;
             resourceInputs["isPublic"] = args?.isPublic;
             resourceInputs["name"] = args?.name;
@@ -155,6 +183,13 @@ export interface VolumeTypeV3State {
      * this updates the `description` of an existing volume type.
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     */
+    encryption?: pulumi.Input<inputs.blockstorage.VolumeTypeV3Encryption | undefined>;
     /**
      * Key/Value pairs of metadata for the volume type.
      */
@@ -186,6 +221,13 @@ export interface VolumeTypeV3Args {
      * this updates the `description` of an existing volume type.
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     */
+    encryption?: pulumi.Input<inputs.blockstorage.VolumeTypeV3Encryption | undefined>;
     /**
      * Key/Value pairs of metadata for the volume type.
      */

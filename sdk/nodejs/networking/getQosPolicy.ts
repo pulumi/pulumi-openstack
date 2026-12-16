@@ -111,7 +111,7 @@ export interface GetQosPolicyResult {
     readonly shared: boolean;
     readonly tags?: string[];
     /**
-     * The time at which QoS policy was created.
+     * The time at which QoS policy was last updated.
      */
     readonly updatedAt: string;
 }

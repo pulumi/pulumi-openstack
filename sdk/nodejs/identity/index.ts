@@ -35,6 +35,11 @@ export const getGroup: typeof import("./getGroup").getGroup = null as any;
 export const getGroupOutput: typeof import("./getGroup").getGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getGroup","getGroupOutput"], () => require("./getGroup"));
 
+export { GetMappingV3Args, GetMappingV3Result, GetMappingV3OutputArgs } from "./getMappingV3";
+export const getMappingV3: typeof import("./getMappingV3").getMappingV3 = null as any;
+export const getMappingV3Output: typeof import("./getMappingV3").getMappingV3Output = null as any;
+utilities.lazyLoad(exports, ["getMappingV3","getMappingV3Output"], () => require("./getMappingV3"));
+
 export { GetProjectArgs, GetProjectResult, GetProjectOutputArgs } from "./getProject";
 export const getProject: typeof import("./getProject").getProject = null as any;
 export const getProjectOutput: typeof import("./getProject").getProjectOutput = null as any;
@@ -74,6 +79,11 @@ export { LimitV3Args, LimitV3State } from "./limitV3";
 export type LimitV3 = import("./limitV3").LimitV3;
 export const LimitV3: typeof import("./limitV3").LimitV3 = null as any;
 utilities.lazyLoad(exports, ["LimitV3"], () => require("./limitV3"));
+
+export { MappingV3Args, MappingV3State } from "./mappingV3";
+export type MappingV3 = import("./mappingV3").MappingV3;
+export const MappingV3: typeof import("./mappingV3").MappingV3 = null as any;
+utilities.lazyLoad(exports, ["MappingV3"], () => require("./mappingV3"));
 
 export { ProjectArgs, ProjectState } from "./project";
 export type Project = import("./project").Project;
@@ -127,6 +137,8 @@ const _module = {
                 return new InheritRoleAssignment(name, <any>undefined, { urn })
             case "openstack:identity/limitV3:LimitV3":
                 return new LimitV3(name, <any>undefined, { urn })
+            case "openstack:identity/mappingV3:MappingV3":
+                return new MappingV3(name, <any>undefined, { urn })
             case "openstack:identity/project:Project":
                 return new Project(name, <any>undefined, { urn })
             case "openstack:identity/registeredLimitV3:RegisteredLimitV3":
@@ -152,6 +164,7 @@ pulumi.runtime.registerResourceModule("openstack", "identity/endpointV3", _modul
 pulumi.runtime.registerResourceModule("openstack", "identity/groupV3", _module)
 pulumi.runtime.registerResourceModule("openstack", "identity/inheritRoleAssignment", _module)
 pulumi.runtime.registerResourceModule("openstack", "identity/limitV3", _module)
+pulumi.runtime.registerResourceModule("openstack", "identity/mappingV3", _module)
 pulumi.runtime.registerResourceModule("openstack", "identity/project", _module)
 pulumi.runtime.registerResourceModule("openstack", "identity/registeredLimitV3", _module)
 pulumi.runtime.registerResourceModule("openstack", "identity/role", _module)

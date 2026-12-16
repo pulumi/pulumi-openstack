@@ -385,7 +385,7 @@ class _SubnetPoolState:
                all projects. Changing this updates the shared status of the existing
                subnetpool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the subnetpool.
-        :param pulumi.Input[_builtins.str] updated_at: The time at which subnetpool was created.
+        :param pulumi.Input[_builtins.str] updated_at: The time at which subnetpool was last updated.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options.
         """
         if address_scope_id is not None:
@@ -662,7 +662,7 @@ class _SubnetPoolState:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time at which subnetpool was created.
+        The time at which subnetpool was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -991,7 +991,7 @@ class SubnetPool(pulumi.CustomResource):
                all projects. Changing this updates the shared status of the existing
                subnetpool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of string tags for the subnetpool.
-        :param pulumi.Input[_builtins.str] updated_at: The time at which subnetpool was created.
+        :param pulumi.Input[_builtins.str] updated_at: The time at which subnetpool was last updated.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1230,7 +1230,7 @@ class SubnetPool(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The time at which subnetpool was created.
+        The time at which subnetpool was last updated.
         """
         return pulumi.get(self, "updated_at")
 

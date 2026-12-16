@@ -90,7 +90,7 @@ type LookupQosPolicyResult struct {
 	// See Argument Reference above.
 	Shared bool     `pulumi:"shared"`
 	Tags   []string `pulumi:"tags"`
-	// The time at which QoS policy was created.
+	// The time at which QoS policy was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 }
 
@@ -191,7 +191,7 @@ func (o LookupQosPolicyResultOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupQosPolicyResult) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// The time at which QoS policy was created.
+// The time at which QoS policy was last updated.
 func (o LookupQosPolicyResultOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupQosPolicyResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }

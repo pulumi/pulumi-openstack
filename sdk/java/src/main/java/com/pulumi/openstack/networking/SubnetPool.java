@@ -414,14 +414,14 @@ public class SubnetPool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The time at which subnetpool was created.
+     * The time at which subnetpool was last updated.
      * 
      */
     @Export(name="updatedAt", refs={String.class}, tree="[0]")
     private Output<String> updatedAt;
 
     /**
-     * @return The time at which subnetpool was created.
+     * @return The time at which subnetpool was last updated.
      * 
      */
     public Output<String> updatedAt() {

@@ -152,6 +152,115 @@ func (o BgpvpnPortAssociateV2RouteArrayOutput) Index(i pulumi.IntInput) BgpvpnPo
 	}).(BgpvpnPortAssociateV2RouteOutput)
 }
 
+type LbLoadbalancerV2AdditionalVip struct {
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the subnet for the additional VIP.
+	SubnetId string `pulumi:"subnetId"`
+}
+
+// LbLoadbalancerV2AdditionalVipInput is an input type that accepts LbLoadbalancerV2AdditionalVipArgs and LbLoadbalancerV2AdditionalVipOutput values.
+// You can construct a concrete instance of `LbLoadbalancerV2AdditionalVipInput` via:
+//
+//	LbLoadbalancerV2AdditionalVipArgs{...}
+type LbLoadbalancerV2AdditionalVipInput interface {
+	pulumi.Input
+
+	ToLbLoadbalancerV2AdditionalVipOutput() LbLoadbalancerV2AdditionalVipOutput
+	ToLbLoadbalancerV2AdditionalVipOutputWithContext(context.Context) LbLoadbalancerV2AdditionalVipOutput
+}
+
+type LbLoadbalancerV2AdditionalVipArgs struct {
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the subnet for the additional VIP.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (LbLoadbalancerV2AdditionalVipArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LbLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (i LbLoadbalancerV2AdditionalVipArgs) ToLbLoadbalancerV2AdditionalVipOutput() LbLoadbalancerV2AdditionalVipOutput {
+	return i.ToLbLoadbalancerV2AdditionalVipOutputWithContext(context.Background())
+}
+
+func (i LbLoadbalancerV2AdditionalVipArgs) ToLbLoadbalancerV2AdditionalVipOutputWithContext(ctx context.Context) LbLoadbalancerV2AdditionalVipOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LbLoadbalancerV2AdditionalVipOutput)
+}
+
+// LbLoadbalancerV2AdditionalVipArrayInput is an input type that accepts LbLoadbalancerV2AdditionalVipArray and LbLoadbalancerV2AdditionalVipArrayOutput values.
+// You can construct a concrete instance of `LbLoadbalancerV2AdditionalVipArrayInput` via:
+//
+//	LbLoadbalancerV2AdditionalVipArray{ LbLoadbalancerV2AdditionalVipArgs{...} }
+type LbLoadbalancerV2AdditionalVipArrayInput interface {
+	pulumi.Input
+
+	ToLbLoadbalancerV2AdditionalVipArrayOutput() LbLoadbalancerV2AdditionalVipArrayOutput
+	ToLbLoadbalancerV2AdditionalVipArrayOutputWithContext(context.Context) LbLoadbalancerV2AdditionalVipArrayOutput
+}
+
+type LbLoadbalancerV2AdditionalVipArray []LbLoadbalancerV2AdditionalVipInput
+
+func (LbLoadbalancerV2AdditionalVipArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LbLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (i LbLoadbalancerV2AdditionalVipArray) ToLbLoadbalancerV2AdditionalVipArrayOutput() LbLoadbalancerV2AdditionalVipArrayOutput {
+	return i.ToLbLoadbalancerV2AdditionalVipArrayOutputWithContext(context.Background())
+}
+
+func (i LbLoadbalancerV2AdditionalVipArray) ToLbLoadbalancerV2AdditionalVipArrayOutputWithContext(ctx context.Context) LbLoadbalancerV2AdditionalVipArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LbLoadbalancerV2AdditionalVipArrayOutput)
+}
+
+type LbLoadbalancerV2AdditionalVipOutput struct{ *pulumi.OutputState }
+
+func (LbLoadbalancerV2AdditionalVipOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LbLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (o LbLoadbalancerV2AdditionalVipOutput) ToLbLoadbalancerV2AdditionalVipOutput() LbLoadbalancerV2AdditionalVipOutput {
+	return o
+}
+
+func (o LbLoadbalancerV2AdditionalVipOutput) ToLbLoadbalancerV2AdditionalVipOutputWithContext(ctx context.Context) LbLoadbalancerV2AdditionalVipOutput {
+	return o
+}
+
+// The IP address of the additional VIP. If
+// omitted, an address is allocated from the subnet.
+func (o LbLoadbalancerV2AdditionalVipOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LbLoadbalancerV2AdditionalVip) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the subnet for the additional VIP.
+func (o LbLoadbalancerV2AdditionalVipOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v LbLoadbalancerV2AdditionalVip) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type LbLoadbalancerV2AdditionalVipArrayOutput struct{ *pulumi.OutputState }
+
+func (LbLoadbalancerV2AdditionalVipArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LbLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (o LbLoadbalancerV2AdditionalVipArrayOutput) ToLbLoadbalancerV2AdditionalVipArrayOutput() LbLoadbalancerV2AdditionalVipArrayOutput {
+	return o
+}
+
+func (o LbLoadbalancerV2AdditionalVipArrayOutput) ToLbLoadbalancerV2AdditionalVipArrayOutputWithContext(ctx context.Context) LbLoadbalancerV2AdditionalVipArrayOutput {
+	return o
+}
+
+func (o LbLoadbalancerV2AdditionalVipArrayOutput) Index(i pulumi.IntInput) LbLoadbalancerV2AdditionalVipOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LbLoadbalancerV2AdditionalVip {
+		return vs[0].([]LbLoadbalancerV2AdditionalVip)[vs[1].(int)]
+	}).(LbLoadbalancerV2AdditionalVipOutput)
+}
+
 type TaasTapMirrorV2Directions struct {
 	// Declares ingress traffic to the port will be mirrored. The value
 	// is the identifier of the ERSPAN or GRE session between the source and destination,
@@ -327,10 +436,14 @@ func (o TaasTapMirrorV2DirectionsPtrOutput) Out() pulumi.IntPtrOutput {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BgpvpnPortAssociateV2RouteInput)(nil)).Elem(), BgpvpnPortAssociateV2RouteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BgpvpnPortAssociateV2RouteArrayInput)(nil)).Elem(), BgpvpnPortAssociateV2RouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LbLoadbalancerV2AdditionalVipInput)(nil)).Elem(), LbLoadbalancerV2AdditionalVipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LbLoadbalancerV2AdditionalVipArrayInput)(nil)).Elem(), LbLoadbalancerV2AdditionalVipArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaasTapMirrorV2DirectionsInput)(nil)).Elem(), TaasTapMirrorV2DirectionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaasTapMirrorV2DirectionsPtrInput)(nil)).Elem(), TaasTapMirrorV2DirectionsArgs{})
 	pulumi.RegisterOutputType(BgpvpnPortAssociateV2RouteOutput{})
 	pulumi.RegisterOutputType(BgpvpnPortAssociateV2RouteArrayOutput{})
+	pulumi.RegisterOutputType(LbLoadbalancerV2AdditionalVipOutput{})
+	pulumi.RegisterOutputType(LbLoadbalancerV2AdditionalVipArrayOutput{})
 	pulumi.RegisterOutputType(TaasTapMirrorV2DirectionsOutput{})
 	pulumi.RegisterOutputType(TaasTapMirrorV2DirectionsPtrOutput{})
 }

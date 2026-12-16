@@ -192,6 +192,14 @@ namespace Pulumi.OpenStack.SharedFileSystem
         public Output<string> AccessType { get; private set; } = null!;
 
         /// <summary>
+        /// One or more metadata key and value pairs for the share
+        /// access rule as a dictionary of strings. Requires an OpenStack environment that
+        /// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        /// </summary>
+        [Output("metadata")]
+        public Output<ImmutableDictionary<string, string>?> Metadata { get; private set; } = null!;
+
+        /// <summary>
         /// The region in which to obtain the V2 Shared File System
         /// client. A Shared File System client is needed to create a share access.
         /// Changing this creates a new share access.
@@ -282,6 +290,20 @@ namespace Pulumi.OpenStack.SharedFileSystem
         [Input("accessType", required: true)]
         public Input<string> AccessType { get; set; } = null!;
 
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
+        /// <summary>
+        /// One or more metadata key and value pairs for the share
+        /// access rule as a dictionary of strings. Requires an OpenStack environment that
+        /// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        /// </summary>
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
+
         /// <summary>
         /// The region in which to obtain the V2 Shared File System
         /// client. A Shared File System client is needed to create a share access.
@@ -340,6 +362,20 @@ namespace Pulumi.OpenStack.SharedFileSystem
         /// </summary>
         [Input("accessType")]
         public Input<string>? AccessType { get; set; }
+
+        [Input("metadata")]
+        private InputMap<string>? _metadata;
+
+        /// <summary>
+        /// One or more metadata key and value pairs for the share
+        /// access rule as a dictionary of strings. Requires an OpenStack environment that
+        /// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+        /// </summary>
+        public InputMap<string> Metadata
+        {
+            get => _metadata ?? (_metadata = new InputMap<string>());
+            set => _metadata = value;
+        }
 
         /// <summary>
         /// The region in which to obtain the V2 Shared File System

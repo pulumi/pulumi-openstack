@@ -136,8 +136,12 @@ export class Network extends pulumi.CustomResource {
     declare public readonly dnsDomain: pulumi.Output<string>;
     /**
      * Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don't set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      */
     declare public readonly external: pulumi.Output<boolean>;
     /**
@@ -295,8 +299,12 @@ export interface NetworkState {
     dnsDomain?: pulumi.Input<string | undefined>;
     /**
      * Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don't set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      */
     external?: pulumi.Input<boolean | undefined>;
     /**
@@ -395,8 +403,12 @@ export interface NetworkArgs {
     dnsDomain?: pulumi.Input<string | undefined>;
     /**
      * Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don't set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      */
     external?: pulumi.Input<boolean | undefined>;
     /**

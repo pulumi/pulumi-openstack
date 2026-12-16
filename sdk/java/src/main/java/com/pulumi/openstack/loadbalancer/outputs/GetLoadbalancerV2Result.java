@@ -5,6 +5,7 @@ package com.pulumi.openstack.loadbalancer.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.openstack.loadbalancer.outputs.GetLoadbalancerV2AdditionalVip;
 import com.pulumi.openstack.loadbalancer.outputs.GetLoadbalancerV2Listener;
 import com.pulumi.openstack.loadbalancer.outputs.GetLoadbalancerV2Pool;
 import java.lang.Boolean;
@@ -16,11 +17,11 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLoadbalancerV2Result {
     /**
-     * @return A list of additional VIP IP addresses associated with
-     * the loadbalancer.
+     * @return A list of additional VIPs of the loadbalancer. Each
+     * entry has a `subnetId` and an `ipAddress`.
      * 
      */
-    private List<String> additionalVips;
+    private List<GetLoadbalancerV2AdditionalVip> additionalVips;
     /**
      * @return The administrative state of the loadbalancer (true/false).
      * 
@@ -113,6 +114,12 @@ public final class GetLoadbalancerV2Result {
      */
     private String vipQosPolicyId;
     /**
+     * @return The list of custom security group IDs Octavia applies to the
+     * VIP, if any. Requires Octavia **minor version 2.29 or later**.
+     * 
+     */
+    private List<String> vipSgIds;
+    /**
      * @return The subnet ID associated with the VIP.
      * 
      */
@@ -120,11 +127,11 @@ public final class GetLoadbalancerV2Result {
 
     private GetLoadbalancerV2Result() {}
     /**
-     * @return A list of additional VIP IP addresses associated with
-     * the loadbalancer.
+     * @return A list of additional VIPs of the loadbalancer. Each
+     * entry has a `subnetId` and an `ipAddress`.
      * 
      */
-    public List<String> additionalVips() {
+    public List<GetLoadbalancerV2AdditionalVip> additionalVips() {
         return this.additionalVips;
     }
     /**
@@ -263,6 +270,14 @@ public final class GetLoadbalancerV2Result {
         return this.vipQosPolicyId;
     }
     /**
+     * @return The list of custom security group IDs Octavia applies to the
+     * VIP, if any. Requires Octavia **minor version 2.29 or later**.
+     * 
+     */
+    public List<String> vipSgIds() {
+        return this.vipSgIds;
+    }
+    /**
      * @return The subnet ID associated with the VIP.
      * 
      */
@@ -279,7 +294,7 @@ public final class GetLoadbalancerV2Result {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<String> additionalVips;
+        private List<GetLoadbalancerV2AdditionalVip> additionalVips;
         private Boolean adminStateUp;
         private String availabilityZone;
         private String description;
@@ -302,6 +317,7 @@ public final class GetLoadbalancerV2Result {
         private String vipNetworkId;
         private String vipPortId;
         private String vipQosPolicyId;
+        private List<String> vipSgIds;
         private String vipSubnetId;
         public Builder() {}
         public Builder(GetLoadbalancerV2Result defaults) {
@@ -329,18 +345,19 @@ public final class GetLoadbalancerV2Result {
     	      this.vipNetworkId = defaults.vipNetworkId;
     	      this.vipPortId = defaults.vipPortId;
     	      this.vipQosPolicyId = defaults.vipQosPolicyId;
+    	      this.vipSgIds = defaults.vipSgIds;
     	      this.vipSubnetId = defaults.vipSubnetId;
         }
 
         @CustomType.Setter
-        public Builder additionalVips(List<String> additionalVips) {
+        public Builder additionalVips(List<GetLoadbalancerV2AdditionalVip> additionalVips) {
             if (additionalVips == null) {
               throw new MissingRequiredPropertyException("GetLoadbalancerV2Result", "additionalVips");
             }
             this.additionalVips = additionalVips;
             return this;
         }
-        public Builder additionalVips(String... additionalVips) {
+        public Builder additionalVips(GetLoadbalancerV2AdditionalVip... additionalVips) {
             return additionalVips(List.of(additionalVips));
         }
         @CustomType.Setter
@@ -532,6 +549,17 @@ public final class GetLoadbalancerV2Result {
             return this;
         }
         @CustomType.Setter
+        public Builder vipSgIds(List<String> vipSgIds) {
+            if (vipSgIds == null) {
+              throw new MissingRequiredPropertyException("GetLoadbalancerV2Result", "vipSgIds");
+            }
+            this.vipSgIds = vipSgIds;
+            return this;
+        }
+        public Builder vipSgIds(String... vipSgIds) {
+            return vipSgIds(List.of(vipSgIds));
+        }
+        @CustomType.Setter
         public Builder vipSubnetId(String vipSubnetId) {
             if (vipSubnetId == null) {
               throw new MissingRequiredPropertyException("GetLoadbalancerV2Result", "vipSubnetId");
@@ -564,6 +592,7 @@ public final class GetLoadbalancerV2Result {
             _resultValue.vipNetworkId = vipNetworkId;
             _resultValue.vipPortId = vipPortId;
             _resultValue.vipQosPolicyId = vipQosPolicyId;
+            _resultValue.vipSgIds = vipSgIds;
             _resultValue.vipSubnetId = vipSubnetId;
             return _resultValue;
         }

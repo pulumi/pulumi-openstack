@@ -139,6 +139,7 @@ class _RbacPolicyV2State:
         :param pulumi.Input[_builtins.str] object_type: The type of the object that the RBAC policy
                affects. Can be one of the following: `address_scope`, `address_group`,
                `network`, `qos_policy`, `security_group`, `subnetpool` or `bgpvpn`.
+        :param pulumi.Input[_builtins.str] project_id: The owner of the RBAC policy.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to configure a routing entry on a subnet. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -203,6 +204,9 @@ class _RbacPolicyV2State:
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The owner of the RBAC policy.
+        """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
@@ -281,6 +285,15 @@ class RbacPolicyV2(pulumi.CustomResource):
             target_tenant="20415a973c9e45d3917f078950644697")
         ```
 
+        ## Notes
+
+        > **Note:** Neutron automatically makes a network external when an
+        `access_as_external` policy is created for it, and setting `external = false`
+        on the network deletes all of its `access_as_external` policies. When using
+        this action, don't set `external` on the `networking.Network`
+        resource: `external = false` removes the policy again on the next apply, and
+        `external = true` also makes the network external for all projects.
+
         ## Import
 
         RBAC policies can be imported using the `id`, e.g.
@@ -343,6 +356,15 @@ class RbacPolicyV2(pulumi.CustomResource):
             object_type="network",
             target_tenant="20415a973c9e45d3917f078950644697")
         ```
+
+        ## Notes
+
+        > **Note:** Neutron automatically makes a network external when an
+        `access_as_external` policy is created for it, and setting `external = false`
+        on the network deletes all of its `access_as_external` policies. When using
+        this action, don't set `external` on the `networking.Network`
+        resource: `external = false` removes the policy again on the next apply, and
+        `external = true` also makes the network external for all projects.
 
         ## Import
 
@@ -427,6 +449,7 @@ class RbacPolicyV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] object_type: The type of the object that the RBAC policy
                affects. Can be one of the following: `address_scope`, `address_group`,
                `network`, `qos_policy`, `security_group`, `subnetpool` or `bgpvpn`.
+        :param pulumi.Input[_builtins.str] project_id: The owner of the RBAC policy.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 networking client.
                A networking client is needed to configure a routing entry on a subnet. If omitted, the
                `region` argument of the provider is used. Changing this creates a new
@@ -496,6 +519,9 @@ class RbacPolicyV2(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The owner of the RBAC policy.
+        """
         return pulumi.get(self, "project_id")
 
     @_builtins.property

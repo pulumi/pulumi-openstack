@@ -100,8 +100,12 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don&#39;t set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      * 
      */
     @Import(name="external")
@@ -109,8 +113,12 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Specifies whether the network resource has the
-     * external routing facility. Valid values are true and false. Defaults to
-     * false. Changing this updates the external attribute of the existing network.
+     * external routing facility. Valid values are true and false. If not set,
+     * the value reported by Neutron is used (false for new networks). Changing
+     * this updates the external attribute of the existing network. Don&#39;t set
+     * this when sharing the network as external with specific projects using an
+     * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+     * note there.
      * 
      */
     public Optional<Output<Boolean>> external() {
@@ -476,8 +484,12 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param external Specifies whether the network resource has the
-         * external routing facility. Valid values are true and false. Defaults to
-         * false. Changing this updates the external attribute of the existing network.
+         * external routing facility. Valid values are true and false. If not set,
+         * the value reported by Neutron is used (false for new networks). Changing
+         * this updates the external attribute of the existing network. Don&#39;t set
+         * this when sharing the network as external with specific projects using an
+         * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+         * note there.
          * 
          * @return builder
          * 
@@ -489,8 +501,12 @@ public final class NetworkArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param external Specifies whether the network resource has the
-         * external routing facility. Valid values are true and false. Defaults to
-         * false. Changing this updates the external attribute of the existing network.
+         * external routing facility. Valid values are true and false. If not set,
+         * the value reported by Neutron is used (false for new networks). Changing
+         * this updates the external attribute of the existing network. Don&#39;t set
+         * this when sharing the network as external with specific projects using an
+         * `accessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+         * note there.
          * 
          * @return builder
          * 

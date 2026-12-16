@@ -10,9 +10,11 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.openstack.Utilities;
 import com.pulumi.openstack.blockstorage.VolumeTypeV3Args;
 import com.pulumi.openstack.blockstorage.inputs.VolumeTypeV3State;
+import com.pulumi.openstack.blockstorage.outputs.VolumeTypeV3Encryption;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -95,6 +97,46 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Encrypted Volume Type
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.openstack.blockstorage.VolumeTypeV3;
+ * import com.pulumi.openstack.blockstorage.VolumeTypeV3Args;
+ * import com.pulumi.openstack.blockstorage.inputs.VolumeTypeV3EncryptionArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var encrypted = new VolumeTypeV3("encrypted", VolumeTypeV3Args.builder()
+ *             .name("encrypted")
+ *             .encryption(VolumeTypeV3EncryptionArgs.builder()
+ *                 .provider("luks")
+ *                 .cipher("aes-xts-plain64")
+ *                 .keySize(256)
+ *                 .controlLocation("front-end")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Volume types can be imported using the `volumeTypeId`, e.g.
@@ -121,6 +163,26 @@ public class VolumeTypeV3 extends com.pulumi.resources.CustomResource {
      */
     public Output<String> description() {
         return this.description;
+    }
+    /**
+     * The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     * 
+     */
+    @Export(name="encryption", refs={VolumeTypeV3Encryption.class}, tree="[0]")
+    private Output</* @Nullable */ VolumeTypeV3Encryption> encryption;
+
+    /**
+     * @return The encryption spec for volumes created from
+     * this type. The `encryption` object structure is documented below.
+     * Cinder rejects creating, changing or removing the spec while any volume
+     * uses the type.
+     * 
+     */
+    public Output<Optional<VolumeTypeV3Encryption>> encryption() {
+        return Codegen.optional(this.encryption);
     }
     /**
      * Key/Value pairs of metadata for the volume type.

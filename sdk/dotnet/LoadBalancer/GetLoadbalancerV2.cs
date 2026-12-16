@@ -276,10 +276,10 @@ namespace Pulumi.OpenStack.LoadBalancer
     public sealed class GetLoadbalancerV2Result
     {
         /// <summary>
-        /// A list of additional VIP IP addresses associated with
-        /// the loadbalancer.
+        /// A list of additional VIPs of the loadbalancer. Each
+        /// entry has a `SubnetId` and an `IpAddress`.
         /// </summary>
-        public readonly ImmutableArray<string> AdditionalVips;
+        public readonly ImmutableArray<Outputs.GetLoadbalancerV2AdditionalVipResult> AdditionalVips;
         /// <summary>
         /// The administrative state of the loadbalancer (true/false).
         /// </summary>
@@ -355,13 +355,18 @@ namespace Pulumi.OpenStack.LoadBalancer
         /// </summary>
         public readonly string VipQosPolicyId;
         /// <summary>
+        /// The list of custom security group IDs Octavia applies to the
+        /// VIP, if any. Requires Octavia **minor version 2.29 or later**.
+        /// </summary>
+        public readonly ImmutableArray<string> VipSgIds;
+        /// <summary>
         /// The subnet ID associated with the VIP.
         /// </summary>
         public readonly string VipSubnetId;
 
         [OutputConstructor]
         private GetLoadbalancerV2Result(
-            ImmutableArray<string> additionalVips,
+            ImmutableArray<Outputs.GetLoadbalancerV2AdditionalVipResult> additionalVips,
 
             bool adminStateUp,
 
@@ -407,6 +412,8 @@ namespace Pulumi.OpenStack.LoadBalancer
 
             string vipQosPolicyId,
 
+            ImmutableArray<string> vipSgIds,
+
             string vipSubnetId)
         {
             AdditionalVips = additionalVips;
@@ -432,6 +439,7 @@ namespace Pulumi.OpenStack.LoadBalancer
             VipNetworkId = vipNetworkId;
             VipPortId = vipPortId;
             VipQosPolicyId = vipQosPolicyId;
+            VipSgIds = vipSgIds;
             VipSubnetId = vipSubnetId;
         }
     }

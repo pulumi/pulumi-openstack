@@ -27,7 +27,7 @@ class GetLoadbalancerV2Result:
     """
     A collection of values returned by getLoadbalancerV2.
     """
-    def __init__(__self__, additional_vips=None, admin_state_up=None, availability_zone=None, description=None, flavor_id=None, id=None, listeners=None, loadbalancer_id=None, loadbalancer_provider=None, name=None, operating_status=None, pools=None, project_id=None, provisioning_status=None, region=None, tags=None, tags_anies=None, tags_not_anies=None, tags_nots=None, vip_address=None, vip_network_id=None, vip_port_id=None, vip_qos_policy_id=None, vip_subnet_id=None):
+    def __init__(__self__, additional_vips=None, admin_state_up=None, availability_zone=None, description=None, flavor_id=None, id=None, listeners=None, loadbalancer_id=None, loadbalancer_provider=None, name=None, operating_status=None, pools=None, project_id=None, provisioning_status=None, region=None, tags=None, tags_anies=None, tags_not_anies=None, tags_nots=None, vip_address=None, vip_network_id=None, vip_port_id=None, vip_qos_policy_id=None, vip_sg_ids=None, vip_subnet_id=None):
         if additional_vips and not isinstance(additional_vips, list):
             raise TypeError("Expected argument 'additional_vips' to be a list")
         pulumi.set(__self__, "additional_vips", additional_vips)
@@ -97,16 +97,19 @@ class GetLoadbalancerV2Result:
         if vip_qos_policy_id and not isinstance(vip_qos_policy_id, str):
             raise TypeError("Expected argument 'vip_qos_policy_id' to be a str")
         pulumi.set(__self__, "vip_qos_policy_id", vip_qos_policy_id)
+        if vip_sg_ids and not isinstance(vip_sg_ids, list):
+            raise TypeError("Expected argument 'vip_sg_ids' to be a list")
+        pulumi.set(__self__, "vip_sg_ids", vip_sg_ids)
         if vip_subnet_id and not isinstance(vip_subnet_id, str):
             raise TypeError("Expected argument 'vip_subnet_id' to be a str")
         pulumi.set(__self__, "vip_subnet_id", vip_subnet_id)
 
     @_builtins.property
     @pulumi.getter(name="additionalVips")
-    def additional_vips(self) -> Sequence[_builtins.str]:
+    def additional_vips(self) -> Sequence['outputs.GetLoadbalancerV2AdditionalVipResult']:
         """
-        A list of additional VIP IP addresses associated with
-        the loadbalancer.
+        A list of additional VIPs of the loadbalancer. Each
+        entry has a `subnet_id` and an `ip_address`.
         """
         return pulumi.get(self, "additional_vips")
 
@@ -273,6 +276,15 @@ class GetLoadbalancerV2Result:
         return pulumi.get(self, "vip_qos_policy_id")
 
     @_builtins.property
+    @pulumi.getter(name="vipSgIds")
+    def vip_sg_ids(self) -> Sequence[_builtins.str]:
+        """
+        The list of custom security group IDs Octavia applies to the
+        VIP, if any. Requires Octavia **minor version 2.29 or later**.
+        """
+        return pulumi.get(self, "vip_sg_ids")
+
+    @_builtins.property
     @pulumi.getter(name="vipSubnetId")
     def vip_subnet_id(self) -> _builtins.str:
         """
@@ -310,6 +322,7 @@ class AwaitableGetLoadbalancerV2Result(GetLoadbalancerV2Result):
             vip_network_id=self.vip_network_id,
             vip_port_id=self.vip_port_id,
             vip_qos_policy_id=self.vip_qos_policy_id,
+            vip_sg_ids=self.vip_sg_ids,
             vip_subnet_id=self.vip_subnet_id)
 
 
@@ -390,6 +403,7 @@ def get_loadbalancer_v2(description: Optional[_builtins.str] = None,
         vip_network_id=pulumi.get(__ret__, 'vip_network_id'),
         vip_port_id=pulumi.get(__ret__, 'vip_port_id'),
         vip_qos_policy_id=pulumi.get(__ret__, 'vip_qos_policy_id'),
+        vip_sg_ids=pulumi.get(__ret__, 'vip_sg_ids'),
         vip_subnet_id=pulumi.get(__ret__, 'vip_subnet_id'))
 def get_loadbalancer_v2_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                loadbalancer_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -467,4 +481,5 @@ def get_loadbalancer_v2_output(description: pulumi.Input[Optional[Optional[_buil
         vip_network_id=pulumi.get(__response__, 'vip_network_id'),
         vip_port_id=pulumi.get(__response__, 'vip_port_id'),
         vip_qos_policy_id=pulumi.get(__response__, 'vip_qos_policy_id'),
+        vip_sg_ids=pulumi.get(__response__, 'vip_sg_ids'),
         vip_subnet_id=pulumi.get(__response__, 'vip_subnet_id')))

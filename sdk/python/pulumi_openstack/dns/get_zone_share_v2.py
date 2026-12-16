@@ -85,7 +85,7 @@ class GetZoneShareV2Result:
     @pulumi.getter(name="shareId")
     def share_id(self) -> _builtins.str:
         """
-        The ID of the zone share.
+        See Argument Reference above.
         """
         return pulumi.get(self, "share_id")
 

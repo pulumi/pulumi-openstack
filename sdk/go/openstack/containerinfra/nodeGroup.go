@@ -52,7 +52,7 @@ import (
 // * `name` - See Argument Reference above.
 // * `projectId` - See Argument Reference above.
 // * `createdAt` - The time at which node group was created.
-// * `updatedAt` - The time at which node group was created.
+// * `updatedAt` - The time at which node group was last updated.
 // * `dockerVolumeSize` - See Argument Reference above.
 // * `role` - See Argument Reference above.
 // * `imageId` - See Argument Reference above.
@@ -61,7 +61,6 @@ import (
 // * `nodeCount` - See Argument Reference above.
 // * `minNodeCount` - See Argument Reference above.
 // * `maxNodeCount` - See Argument Reference above.
-// * `role` - See Argument Reference above.
 //
 // ## Import
 //

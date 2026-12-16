@@ -34,7 +34,7 @@ class TransferAcceptArgs:
                will be considered as created/updated if OpenStack accept returned success.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer accept.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer accept.
         """
@@ -91,7 +91,7 @@ class TransferAcceptArgs:
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer accept.
         """
         return pulumi.get(self, "region")
 
@@ -130,7 +130,7 @@ class _TransferAcceptState:
         :param pulumi.Input[_builtins.str] key: The transfer key.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer accept.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer accept.
         :param pulumi.Input[_builtins.str] zone_transfer_request_id: The ID of the zone transfer request.
@@ -178,7 +178,7 @@ class _TransferAcceptState:
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer accept.
         """
         return pulumi.get(self, "region")
 
@@ -266,7 +266,7 @@ class TransferAccept(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key: The transfer key.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer accept.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer accept.
         :param pulumi.Input[_builtins.str] zone_transfer_request_id: The ID of the zone transfer request.
@@ -377,7 +377,7 @@ class TransferAccept(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key: The transfer key.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer accept.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer accept.
         :param pulumi.Input[_builtins.str] zone_transfer_request_id: The ID of the zone transfer request.
@@ -433,7 +433,7 @@ class TransferAccept(pulumi.CustomResource):
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer accept.
         """
         return pulumi.get(self, "region")
 

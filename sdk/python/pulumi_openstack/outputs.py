@@ -16,6 +16,7 @@ from . import _utilities
 
 __all__ = [
     'BgpvpnPortAssociateV2Route',
+    'LbLoadbalancerV2AdditionalVip',
     'TaasTapMirrorV2Directions',
 ]
 
@@ -100,6 +101,57 @@ class BgpvpnPortAssociateV2Route(dict):
         if `type` is `prefix`. Conflicts with `bgpvpn_id`.
         """
         return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class LbLoadbalancerV2AdditionalVip(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "ipAddress":
+            suggest = "ip_address"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LbLoadbalancerV2AdditionalVip. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LbLoadbalancerV2AdditionalVip.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LbLoadbalancerV2AdditionalVip.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 subnet_id: _builtins.str,
+                 ip_address: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str subnet_id: The ID of the subnet for the additional VIP.
+        :param _builtins.str ip_address: The IP address of the additional VIP. If
+               omitted, an address is allocated from the subnet.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        The ID of the subnet for the additional VIP.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP address of the additional VIP. If
+        omitted, an address is allocated from the subnet.
+        """
+        return pulumi.get(self, "ip_address")
 
 
 @pulumi.output_type

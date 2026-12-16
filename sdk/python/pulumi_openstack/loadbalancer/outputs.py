@@ -15,11 +15,13 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'LoadBalancerAdditionalVip',
     'MembersMember',
     'PoolPersistence',
     'GetListenerV2L7policyResult',
     'GetListenerV2LoadbalancerResult',
     'GetListenerV2PoolResult',
+    'GetLoadbalancerV2AdditionalVipResult',
     'GetLoadbalancerV2ListenerResult',
     'GetLoadbalancerV2PoolResult',
     'GetMonitorV2PoolResult',
@@ -28,6 +30,57 @@ __all__ = [
     'GetPoolV2MemberResult',
     'GetPoolV2SessionPersistenceResult',
 ]
+
+@pulumi.output_type
+class LoadBalancerAdditionalVip(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "ipAddress":
+            suggest = "ip_address"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadBalancerAdditionalVip. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadBalancerAdditionalVip.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadBalancerAdditionalVip.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 subnet_id: _builtins.str,
+                 ip_address: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str subnet_id: The ID of the subnet for the additional VIP.
+        :param _builtins.str ip_address: The IP address of the additional VIP. If
+               omitted, an address is allocated from the subnet.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        The ID of the subnet for the additional VIP.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        The IP address of the additional VIP. If
+        omitted, an address is allocated from the subnet.
+        """
+        return pulumi.get(self, "ip_address")
+
 
 @pulumi.output_type
 class MembersMember(dict):
@@ -280,6 +333,25 @@ class GetListenerV2PoolResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetLoadbalancerV2AdditionalVipResult(dict):
+    def __init__(__self__, *,
+                 ip_address: _builtins.str,
+                 subnet_id: _builtins.str):
+        pulumi.set(__self__, "ip_address", ip_address)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> _builtins.str:
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        return pulumi.get(self, "subnet_id")
 
 
 @pulumi.output_type

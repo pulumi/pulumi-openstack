@@ -32,7 +32,11 @@ namespace Pulumi.OpenStack.Compute.Outputs
         public readonly string? Name;
         /// <summary>
         /// The port UUID of a
-        /// network to attach to the server. Changing this creates a new server.
+        /// network to attach to the server. Changing this creates a new server. A
+        /// change to the port itself, such as `MacAddress`, replaces the port and
+        /// therefore the server; attach the port with
+        /// `openstack.compute.InterfaceAttach` to replace it without recreating
+        /// the server.
         /// </summary>
         public readonly string? Port;
         /// <summary>

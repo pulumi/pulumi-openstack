@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['VolumeTypeV3Args', 'VolumeTypeV3']
 
@@ -20,6 +22,7 @@ __all__ = ['VolumeTypeV3Args', 'VolumeTypeV3']
 class VolumeTypeV3Args:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 encryption: pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']] = None,
                  extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -29,6 +32,10 @@ class VolumeTypeV3Args:
 
         :param pulumi.Input[_builtins.str] description: Human-readable description of the port. Changing
                this updates the `description` of an existing volume type.
+        :param pulumi.Input['VolumeTypeV3EncryptionArgs'] encryption: The encryption spec for volumes created from
+               this type. The `encryption` object structure is documented below.
+               Cinder rejects creating, changing or removing the spec while any volume
+               uses the type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_specs: Key/Value pairs of metadata for the volume type.
         :param pulumi.Input[_builtins.bool] is_public: Whether the volume type is public. Changing
                this updates the `is_public` of an existing volume type.
@@ -40,6 +47,8 @@ class VolumeTypeV3Args:
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if encryption is not None:
+            pulumi.set(__self__, "encryption", encryption)
         if extra_specs is not None:
             pulumi.set(__self__, "extra_specs", extra_specs)
         if is_public is not None:
@@ -61,6 +70,21 @@ class VolumeTypeV3Args:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']]:
+        """
+        The encryption spec for volumes created from
+        this type. The `encryption` object structure is documented below.
+        Cinder rejects creating, changing or removing the spec while any volume
+        uses the type.
+        """
+        return pulumi.get(self, "encryption")
+
+    @encryption.setter
+    def encryption(self, value: pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']]):
+        pulumi.set(self, "encryption", value)
 
     @_builtins.property
     @pulumi.getter(name="extraSpecs")
@@ -119,6 +143,7 @@ class VolumeTypeV3Args:
 class _VolumeTypeV3State:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 encryption: pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']] = None,
                  extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -128,6 +153,10 @@ class _VolumeTypeV3State:
 
         :param pulumi.Input[_builtins.str] description: Human-readable description of the port. Changing
                this updates the `description` of an existing volume type.
+        :param pulumi.Input['VolumeTypeV3EncryptionArgs'] encryption: The encryption spec for volumes created from
+               this type. The `encryption` object structure is documented below.
+               Cinder rejects creating, changing or removing the spec while any volume
+               uses the type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_specs: Key/Value pairs of metadata for the volume type.
         :param pulumi.Input[_builtins.bool] is_public: Whether the volume type is public. Changing
                this updates the `is_public` of an existing volume type.
@@ -139,6 +168,8 @@ class _VolumeTypeV3State:
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if encryption is not None:
+            pulumi.set(__self__, "encryption", encryption)
         if extra_specs is not None:
             pulumi.set(__self__, "extra_specs", extra_specs)
         if is_public is not None:
@@ -160,6 +191,21 @@ class _VolumeTypeV3State:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']]:
+        """
+        The encryption spec for volumes created from
+        this type. The `encryption` object structure is documented below.
+        Cinder rejects creating, changing or removing the spec while any volume
+        uses the type.
+        """
+        return pulumi.get(self, "encryption")
+
+    @encryption.setter
+    def encryption(self, value: pulumi.Input[Optional['VolumeTypeV3EncryptionArgs']]):
+        pulumi.set(self, "encryption", value)
 
     @_builtins.property
     @pulumi.getter(name="extraSpecs")
@@ -221,6 +267,7 @@ class VolumeTypeV3(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 encryption: pulumi.Input[Optional[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']]] = None,
                  extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -262,6 +309,22 @@ class VolumeTypeV3(pulumi.CustomResource):
             })
         ```
 
+        ### Encrypted Volume Type
+
+        ```python
+        import pulumi
+        import pulumi_openstack as openstack
+
+        encrypted = openstack.blockstorage.VolumeTypeV3("encrypted",
+            name="encrypted",
+            encryption={
+                "provider": "luks",
+                "cipher": "aes-xts-plain64",
+                "key_size": 256,
+                "control_location": "front-end",
+            })
+        ```
+
         ## Import
 
         Volume types can be imported using the `volume_type_id`, e.g.
@@ -275,6 +338,10 @@ class VolumeTypeV3(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Human-readable description of the port. Changing
                this updates the `description` of an existing volume type.
+        :param pulumi.Input[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']] encryption: The encryption spec for volumes created from
+               this type. The `encryption` object structure is documented below.
+               Cinder rejects creating, changing or removing the spec while any volume
+               uses the type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_specs: Key/Value pairs of metadata for the volume type.
         :param pulumi.Input[_builtins.bool] is_public: Whether the volume type is public. Changing
                this updates the `is_public` of an existing volume type.
@@ -326,6 +393,22 @@ class VolumeTypeV3(pulumi.CustomResource):
             })
         ```
 
+        ### Encrypted Volume Type
+
+        ```python
+        import pulumi
+        import pulumi_openstack as openstack
+
+        encrypted = openstack.blockstorage.VolumeTypeV3("encrypted",
+            name="encrypted",
+            encryption={
+                "provider": "luks",
+                "cipher": "aes-xts-plain64",
+                "key_size": 256,
+                "control_location": "front-end",
+            })
+        ```
+
         ## Import
 
         Volume types can be imported using the `volume_type_id`, e.g.
@@ -351,6 +434,7 @@ class VolumeTypeV3(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 encryption: pulumi.Input[Optional[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']]] = None,
                  extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_public: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -365,6 +449,7 @@ class VolumeTypeV3(pulumi.CustomResource):
             __props__ = VolumeTypeV3Args.__new__(VolumeTypeV3Args)
 
             __props__.__dict__["description"] = description
+            __props__.__dict__["encryption"] = encryption
             __props__.__dict__["extra_specs"] = extra_specs
             __props__.__dict__["is_public"] = is_public
             __props__.__dict__["name"] = name
@@ -380,6 +465,7 @@ class VolumeTypeV3(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            encryption: pulumi.Input[Optional[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']]] = None,
             extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_public: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -393,6 +479,10 @@ class VolumeTypeV3(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Human-readable description of the port. Changing
                this updates the `description` of an existing volume type.
+        :param pulumi.Input[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']] encryption: The encryption spec for volumes created from
+               this type. The `encryption` object structure is documented below.
+               Cinder rejects creating, changing or removing the spec while any volume
+               uses the type.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_specs: Key/Value pairs of metadata for the volume type.
         :param pulumi.Input[_builtins.bool] is_public: Whether the volume type is public. Changing
                this updates the `is_public` of an existing volume type.
@@ -407,6 +497,7 @@ class VolumeTypeV3(pulumi.CustomResource):
         __props__ = _VolumeTypeV3State.__new__(_VolumeTypeV3State)
 
         __props__.__dict__["description"] = description
+        __props__.__dict__["encryption"] = encryption
         __props__.__dict__["extra_specs"] = extra_specs
         __props__.__dict__["is_public"] = is_public
         __props__.__dict__["name"] = name
@@ -417,12 +508,14 @@ class VolumeTypeV3(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            encryption: pulumi.Input[Optional[Union['VolumeTypeV3EncryptionArgs', 'VolumeTypeV3EncryptionArgsDict', 'outputs.VolumeTypeV3Encryption']]] = None,
             extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_public: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
+        __props__["encryption"] = encryption
         __props__["extraSpecs"] = extra_specs
         __props__["isPublic"] = is_public
         __props__["name"] = name
@@ -437,6 +530,17 @@ class VolumeTypeV3(pulumi.CustomResource):
         this updates the `description` of an existing volume type.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> pulumi.Output[Optional['outputs.VolumeTypeV3Encryption']]:
+        """
+        The encryption spec for volumes created from
+        this type. The `encryption` object structure is documented below.
+        Cinder rejects creating, changing or removing the spec while any volume
+        uses the type.
+        """
+        return pulumi.get(self, "encryption")
 
     @_builtins.property
     @pulumi.getter(name="extraSpecs")

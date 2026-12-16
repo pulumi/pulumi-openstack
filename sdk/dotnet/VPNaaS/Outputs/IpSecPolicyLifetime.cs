@@ -13,6 +13,10 @@ namespace Pulumi.OpenStack.VPNaaS.Outputs
     [OutputType]
     public sealed class IpSecPolicyLifetime
     {
+        /// <summary>
+        /// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+        /// Default is seconds.
+        /// </summary>
         public readonly string? Units;
         /// <summary>
         /// The value for the lifetime of the security association. Must be a positive integer.

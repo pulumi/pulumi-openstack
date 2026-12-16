@@ -149,13 +149,15 @@ class GetQuotaV2Result:
     def subnet(self) -> _builtins.int:
         """
         The number of allowed subnets.
-        * `subnetpool-` - The number of allowed subnet pools.
         """
         return pulumi.get(self, "subnet")
 
     @_builtins.property
     @pulumi.getter
     def subnetpool(self) -> _builtins.int:
+        """
+        The number of allowed subnet pools.
+        """
         return pulumi.get(self, "subnetpool")
 
 

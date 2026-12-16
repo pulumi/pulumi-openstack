@@ -62,7 +62,7 @@ public final class GetQosPolicyResult {
     private Boolean shared;
     private @Nullable List<String> tags;
     /**
-     * @return The time at which QoS policy was created.
+     * @return The time at which QoS policy was last updated.
      * 
      */
     private String updatedAt;
@@ -138,7 +138,7 @@ public final class GetQosPolicyResult {
         return this.tags == null ? List.of() : this.tags;
     }
     /**
-     * @return The time at which QoS policy was created.
+     * @return The time at which QoS policy was last updated.
      * 
      */
     public String updatedAt() {

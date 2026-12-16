@@ -13,6 +13,115 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type LoadBalancerAdditionalVip struct {
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IpAddress *string `pulumi:"ipAddress"`
+	// The ID of the subnet for the additional VIP.
+	SubnetId string `pulumi:"subnetId"`
+}
+
+// LoadBalancerAdditionalVipInput is an input type that accepts LoadBalancerAdditionalVipArgs and LoadBalancerAdditionalVipOutput values.
+// You can construct a concrete instance of `LoadBalancerAdditionalVipInput` via:
+//
+//	LoadBalancerAdditionalVipArgs{...}
+type LoadBalancerAdditionalVipInput interface {
+	pulumi.Input
+
+	ToLoadBalancerAdditionalVipOutput() LoadBalancerAdditionalVipOutput
+	ToLoadBalancerAdditionalVipOutputWithContext(context.Context) LoadBalancerAdditionalVipOutput
+}
+
+type LoadBalancerAdditionalVipArgs struct {
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
+	// The ID of the subnet for the additional VIP.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (LoadBalancerAdditionalVipArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerAdditionalVip)(nil)).Elem()
+}
+
+func (i LoadBalancerAdditionalVipArgs) ToLoadBalancerAdditionalVipOutput() LoadBalancerAdditionalVipOutput {
+	return i.ToLoadBalancerAdditionalVipOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerAdditionalVipArgs) ToLoadBalancerAdditionalVipOutputWithContext(ctx context.Context) LoadBalancerAdditionalVipOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerAdditionalVipOutput)
+}
+
+// LoadBalancerAdditionalVipArrayInput is an input type that accepts LoadBalancerAdditionalVipArray and LoadBalancerAdditionalVipArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerAdditionalVipArrayInput` via:
+//
+//	LoadBalancerAdditionalVipArray{ LoadBalancerAdditionalVipArgs{...} }
+type LoadBalancerAdditionalVipArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerAdditionalVipArrayOutput() LoadBalancerAdditionalVipArrayOutput
+	ToLoadBalancerAdditionalVipArrayOutputWithContext(context.Context) LoadBalancerAdditionalVipArrayOutput
+}
+
+type LoadBalancerAdditionalVipArray []LoadBalancerAdditionalVipInput
+
+func (LoadBalancerAdditionalVipArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerAdditionalVip)(nil)).Elem()
+}
+
+func (i LoadBalancerAdditionalVipArray) ToLoadBalancerAdditionalVipArrayOutput() LoadBalancerAdditionalVipArrayOutput {
+	return i.ToLoadBalancerAdditionalVipArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerAdditionalVipArray) ToLoadBalancerAdditionalVipArrayOutputWithContext(ctx context.Context) LoadBalancerAdditionalVipArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerAdditionalVipArrayOutput)
+}
+
+type LoadBalancerAdditionalVipOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerAdditionalVipOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerAdditionalVip)(nil)).Elem()
+}
+
+func (o LoadBalancerAdditionalVipOutput) ToLoadBalancerAdditionalVipOutput() LoadBalancerAdditionalVipOutput {
+	return o
+}
+
+func (o LoadBalancerAdditionalVipOutput) ToLoadBalancerAdditionalVipOutputWithContext(ctx context.Context) LoadBalancerAdditionalVipOutput {
+	return o
+}
+
+// The IP address of the additional VIP. If
+// omitted, an address is allocated from the subnet.
+func (o LoadBalancerAdditionalVipOutput) IpAddress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerAdditionalVip) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the subnet for the additional VIP.
+func (o LoadBalancerAdditionalVipOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerAdditionalVip) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type LoadBalancerAdditionalVipArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerAdditionalVipArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerAdditionalVip)(nil)).Elem()
+}
+
+func (o LoadBalancerAdditionalVipArrayOutput) ToLoadBalancerAdditionalVipArrayOutput() LoadBalancerAdditionalVipArrayOutput {
+	return o
+}
+
+func (o LoadBalancerAdditionalVipArrayOutput) ToLoadBalancerAdditionalVipArrayOutputWithContext(ctx context.Context) LoadBalancerAdditionalVipArrayOutput {
+	return o
+}
+
+func (o LoadBalancerAdditionalVipArrayOutput) Index(i pulumi.IntInput) LoadBalancerAdditionalVipOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerAdditionalVip {
+		return vs[0].([]LoadBalancerAdditionalVip)[vs[1].(int)]
+	}).(LoadBalancerAdditionalVipOutput)
+}
+
 type MembersMember struct {
 	// The IP address of the members to receive traffic from
 	// the load balancer.
@@ -659,6 +768,106 @@ func (o GetListenerV2PoolArrayOutput) Index(i pulumi.IntInput) GetListenerV2Pool
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetListenerV2Pool {
 		return vs[0].([]GetListenerV2Pool)[vs[1].(int)]
 	}).(GetListenerV2PoolOutput)
+}
+
+type GetLoadbalancerV2AdditionalVip struct {
+	IpAddress string `pulumi:"ipAddress"`
+	SubnetId  string `pulumi:"subnetId"`
+}
+
+// GetLoadbalancerV2AdditionalVipInput is an input type that accepts GetLoadbalancerV2AdditionalVipArgs and GetLoadbalancerV2AdditionalVipOutput values.
+// You can construct a concrete instance of `GetLoadbalancerV2AdditionalVipInput` via:
+//
+//	GetLoadbalancerV2AdditionalVipArgs{...}
+type GetLoadbalancerV2AdditionalVipInput interface {
+	pulumi.Input
+
+	ToGetLoadbalancerV2AdditionalVipOutput() GetLoadbalancerV2AdditionalVipOutput
+	ToGetLoadbalancerV2AdditionalVipOutputWithContext(context.Context) GetLoadbalancerV2AdditionalVipOutput
+}
+
+type GetLoadbalancerV2AdditionalVipArgs struct {
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+	SubnetId  pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (GetLoadbalancerV2AdditionalVipArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (i GetLoadbalancerV2AdditionalVipArgs) ToGetLoadbalancerV2AdditionalVipOutput() GetLoadbalancerV2AdditionalVipOutput {
+	return i.ToGetLoadbalancerV2AdditionalVipOutputWithContext(context.Background())
+}
+
+func (i GetLoadbalancerV2AdditionalVipArgs) ToGetLoadbalancerV2AdditionalVipOutputWithContext(ctx context.Context) GetLoadbalancerV2AdditionalVipOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadbalancerV2AdditionalVipOutput)
+}
+
+// GetLoadbalancerV2AdditionalVipArrayInput is an input type that accepts GetLoadbalancerV2AdditionalVipArray and GetLoadbalancerV2AdditionalVipArrayOutput values.
+// You can construct a concrete instance of `GetLoadbalancerV2AdditionalVipArrayInput` via:
+//
+//	GetLoadbalancerV2AdditionalVipArray{ GetLoadbalancerV2AdditionalVipArgs{...} }
+type GetLoadbalancerV2AdditionalVipArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadbalancerV2AdditionalVipArrayOutput() GetLoadbalancerV2AdditionalVipArrayOutput
+	ToGetLoadbalancerV2AdditionalVipArrayOutputWithContext(context.Context) GetLoadbalancerV2AdditionalVipArrayOutput
+}
+
+type GetLoadbalancerV2AdditionalVipArray []GetLoadbalancerV2AdditionalVipInput
+
+func (GetLoadbalancerV2AdditionalVipArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (i GetLoadbalancerV2AdditionalVipArray) ToGetLoadbalancerV2AdditionalVipArrayOutput() GetLoadbalancerV2AdditionalVipArrayOutput {
+	return i.ToGetLoadbalancerV2AdditionalVipArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadbalancerV2AdditionalVipArray) ToGetLoadbalancerV2AdditionalVipArrayOutputWithContext(ctx context.Context) GetLoadbalancerV2AdditionalVipArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadbalancerV2AdditionalVipArrayOutput)
+}
+
+type GetLoadbalancerV2AdditionalVipOutput struct{ *pulumi.OutputState }
+
+func (GetLoadbalancerV2AdditionalVipOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (o GetLoadbalancerV2AdditionalVipOutput) ToGetLoadbalancerV2AdditionalVipOutput() GetLoadbalancerV2AdditionalVipOutput {
+	return o
+}
+
+func (o GetLoadbalancerV2AdditionalVipOutput) ToGetLoadbalancerV2AdditionalVipOutputWithContext(ctx context.Context) GetLoadbalancerV2AdditionalVipOutput {
+	return o
+}
+
+func (o GetLoadbalancerV2AdditionalVipOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadbalancerV2AdditionalVip) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+func (o GetLoadbalancerV2AdditionalVipOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadbalancerV2AdditionalVip) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type GetLoadbalancerV2AdditionalVipArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadbalancerV2AdditionalVipArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadbalancerV2AdditionalVip)(nil)).Elem()
+}
+
+func (o GetLoadbalancerV2AdditionalVipArrayOutput) ToGetLoadbalancerV2AdditionalVipArrayOutput() GetLoadbalancerV2AdditionalVipArrayOutput {
+	return o
+}
+
+func (o GetLoadbalancerV2AdditionalVipArrayOutput) ToGetLoadbalancerV2AdditionalVipArrayOutputWithContext(ctx context.Context) GetLoadbalancerV2AdditionalVipArrayOutput {
+	return o
+}
+
+func (o GetLoadbalancerV2AdditionalVipArrayOutput) Index(i pulumi.IntInput) GetLoadbalancerV2AdditionalVipOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadbalancerV2AdditionalVip {
+		return vs[0].([]GetLoadbalancerV2AdditionalVip)[vs[1].(int)]
+	}).(GetLoadbalancerV2AdditionalVipOutput)
 }
 
 type GetLoadbalancerV2Listener struct {
@@ -1443,6 +1652,8 @@ func (o GetPoolV2SessionPersistenceArrayOutput) Index(i pulumi.IntInput) GetPool
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAdditionalVipInput)(nil)).Elem(), LoadBalancerAdditionalVipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerAdditionalVipArrayInput)(nil)).Elem(), LoadBalancerAdditionalVipArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MembersMemberInput)(nil)).Elem(), MembersMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MembersMemberArrayInput)(nil)).Elem(), MembersMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PoolPersistenceInput)(nil)).Elem(), PoolPersistenceArgs{})
@@ -1453,6 +1664,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetListenerV2LoadbalancerArrayInput)(nil)).Elem(), GetListenerV2LoadbalancerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetListenerV2PoolInput)(nil)).Elem(), GetListenerV2PoolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetListenerV2PoolArrayInput)(nil)).Elem(), GetListenerV2PoolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2AdditionalVipInput)(nil)).Elem(), GetLoadbalancerV2AdditionalVipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2AdditionalVipArrayInput)(nil)).Elem(), GetLoadbalancerV2AdditionalVipArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2ListenerInput)(nil)).Elem(), GetLoadbalancerV2ListenerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2ListenerArrayInput)(nil)).Elem(), GetLoadbalancerV2ListenerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadbalancerV2PoolInput)(nil)).Elem(), GetLoadbalancerV2PoolArgs{})
@@ -1467,6 +1680,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2MemberArrayInput)(nil)).Elem(), GetPoolV2MemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2SessionPersistenceInput)(nil)).Elem(), GetPoolV2SessionPersistenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPoolV2SessionPersistenceArrayInput)(nil)).Elem(), GetPoolV2SessionPersistenceArray{})
+	pulumi.RegisterOutputType(LoadBalancerAdditionalVipOutput{})
+	pulumi.RegisterOutputType(LoadBalancerAdditionalVipArrayOutput{})
 	pulumi.RegisterOutputType(MembersMemberOutput{})
 	pulumi.RegisterOutputType(MembersMemberArrayOutput{})
 	pulumi.RegisterOutputType(PoolPersistenceOutput{})
@@ -1477,6 +1692,8 @@ func init() {
 	pulumi.RegisterOutputType(GetListenerV2LoadbalancerArrayOutput{})
 	pulumi.RegisterOutputType(GetListenerV2PoolOutput{})
 	pulumi.RegisterOutputType(GetListenerV2PoolArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadbalancerV2AdditionalVipOutput{})
+	pulumi.RegisterOutputType(GetLoadbalancerV2AdditionalVipArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerV2ListenerOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerV2ListenerArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadbalancerV2PoolOutput{})

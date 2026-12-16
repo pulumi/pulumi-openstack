@@ -190,7 +190,7 @@ export class SubnetPool extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
-     * The time at which subnetpool was created.
+     * The time at which subnetpool was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
@@ -360,7 +360,7 @@ export interface SubnetPoolState {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The time at which subnetpool was created.
+     * The time at which subnetpool was last updated.
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**

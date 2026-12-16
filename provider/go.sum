@@ -682,8 +682,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/teekennedy/goldmark-markdown v0.3.0 h1:ik9/biVGCwGWFg8dQ3KVm2pQ/wiiG0whYiUcz9xH0W8=
 github.com/teekennedy/goldmark-markdown v0.3.0/go.mod h1:kMhDz8La77A9UHvJGsxejd0QUflN9sS+QXCqnhmxmNo=
-github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.5.1 h1:Y+n1gXmoYb29Sy8d+ukW4yAghIJ1Lq3+zKYlooxj3Hc=
-github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.5.1/go.mod h1:Gfk9LcWGHzxWdL6xX0B9rNcjYr+P//MhSXz21hAKlB0=
+github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.6.0 h1:mHiGVkxqrUaJ3fv0yWFHIB9zanplOLv9TrjKDhhhs3A=
+github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.6.0/go.mod h1:c9OkiQwiQci4ecNuYDyArGU249WMUbHOE0MDC/6BDRI=
 github.com/terraform-provider-openstack/utils/v2 v2.0.0-20261201122719-ef06ce1e2b15 h1:1fYw9dfOCCN2myUUaRlq/FxtpdlwCb/MrwTaZKUP7eQ=
 github.com/terraform-provider-openstack/utils/v2 v2.0.0-20261201122719-ef06ce1e2b15/go.mod h1:dyjtS23cGLhyhByHg5vfj/An4CaMzB+kM2XVDNgNzns=
 github.com/texttheater/golang-levenshtein v1.0.1 h1:+cRNoVrfiwufQPhoMzB6N0Yf/Mqajr6t1lOv8GyGE2U=
@@ -694,8 +694,8 @@ github.com/uber/jaeger-lib v2.4.1+incompatible h1:td4jdvLcExb4cBISKIpHuGoVXh+dVK
 github.com/uber/jaeger-lib v2.4.1+incompatible/go.mod h1:ComeNDZlWwrWnDv8aPp0Ba6+uUTzImX/AauajbLI56U=
 github.com/ulikunitz/xz v0.5.5/go.mod h1:2bypXElzHzzJZwzH67Y6wb67pO62Rzfn7BSiF4ABRW8=
 github.com/ulikunitz/xz v0.5.7/go.mod h1:nbz6k7qbPmH4IRqmfOplQw/tblSgqTqBwxkY0oWt/14=
-github.com/ulikunitz/xz v0.5.17 h1:flR0y/x1hgM8EGV1AW3Xll6T413G0glV8UfBwR617V4=
-github.com/ulikunitz/xz v0.5.17/go.mod h1:H9Rt/W6/Qj27PGauhQc6nfCDy7vHpzsOThBSaYDoEhw=
+github.com/ulikunitz/xz v0.5.18 h1:N5hrSL8tezzRkkJpxFtrPuyyHI18rRDtjN/lbDhuKT0=
+github.com/ulikunitz/xz v0.5.18/go.mod h1:H9Rt/W6/Qj27PGauhQc6nfCDy7vHpzsOThBSaYDoEhw=
 github.com/vbauerster/cupwriter v0.0.4 h1:9sBPe0uXWLZuWQU5lqVbhyFlxX6c09asST/YfatFAys=
 github.com/vbauerster/cupwriter v0.0.4/go.mod h1:IFyzS6Xis5dnBH/rdAhrnuzg3c+KkUqEN6yE8lhJlDw=
 github.com/vbauerster/mpb/v8 v8.15.2 h1:hyIM0fSQn98i/9jz9Z0dpqhXQoSssgDN+6yXDidAx9k=

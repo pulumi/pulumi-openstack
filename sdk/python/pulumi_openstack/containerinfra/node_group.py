@@ -569,7 +569,7 @@ class NodeGroup(pulumi.CustomResource):
         * `name` - See Argument Reference above.
         * `project_id` - See Argument Reference above.
         * `created_at` - The time at which node group was created.
-        * `updated_at` - The time at which node group was created.
+        * `updated_at` - The time at which node group was last updated.
         * `docker_volume_size` - See Argument Reference above.
         * `role` - See Argument Reference above.
         * `image_id` - See Argument Reference above.
@@ -578,7 +578,6 @@ class NodeGroup(pulumi.CustomResource):
         * `node_count` - See Argument Reference above.
         * `min_node_count` - See Argument Reference above.
         * `max_node_count` - See Argument Reference above.
-        * `role` - See Argument Reference above.
 
         ## Import
 
@@ -651,7 +650,7 @@ class NodeGroup(pulumi.CustomResource):
         * `name` - See Argument Reference above.
         * `project_id` - See Argument Reference above.
         * `created_at` - The time at which node group was created.
-        * `updated_at` - The time at which node group was created.
+        * `updated_at` - The time at which node group was last updated.
         * `docker_volume_size` - See Argument Reference above.
         * `role` - See Argument Reference above.
         * `image_id` - See Argument Reference above.
@@ -660,7 +659,6 @@ class NodeGroup(pulumi.CustomResource):
         * `node_count` - See Argument Reference above.
         * `min_node_count` - See Argument Reference above.
         * `max_node_count` - See Argument Reference above.
-        * `role` - See Argument Reference above.
 
         ## Import
 

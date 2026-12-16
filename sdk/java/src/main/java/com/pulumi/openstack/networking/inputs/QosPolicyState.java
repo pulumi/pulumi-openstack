@@ -192,14 +192,14 @@ public final class QosPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time at which QoS policy was created.
+     * The time at which QoS policy was last updated.
      * 
      */
     @Import(name="updatedAt")
     private @Nullable Output<String> updatedAt;
 
     /**
-     * @return The time at which QoS policy was created.
+     * @return The time at which QoS policy was last updated.
      * 
      */
     public Optional<Output<String>> updatedAt() {
@@ -510,7 +510,7 @@ public final class QosPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The time at which QoS policy was created.
+         * @param updatedAt The time at which QoS policy was last updated.
          * 
          * @return builder
          * 
@@ -521,7 +521,7 @@ public final class QosPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The time at which QoS policy was created.
+         * @param updatedAt The time at which QoS policy was last updated.
          * 
          * @return builder
          * 

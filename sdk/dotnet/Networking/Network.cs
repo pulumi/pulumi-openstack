@@ -144,8 +144,12 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specifies whether the network resource has the
-        /// external routing facility. Valid values are true and false. Defaults to
-        /// false. Changing this updates the external attribute of the existing network.
+        /// external routing facility. Valid values are true and false. If not set,
+        /// the value reported by Neutron is used (false for new networks). Changing
+        /// this updates the external attribute of the existing network. Don't set
+        /// this when sharing the network as external with specific projects using an
+        /// `AccessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+        /// note there.
         /// </summary>
         [Output("external")]
         public Output<bool> External { get; private set; } = null!;
@@ -322,8 +326,12 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specifies whether the network resource has the
-        /// external routing facility. Valid values are true and false. Defaults to
-        /// false. Changing this updates the external attribute of the existing network.
+        /// external routing facility. Valid values are true and false. If not set,
+        /// the value reported by Neutron is used (false for new networks). Changing
+        /// this updates the external attribute of the existing network. Don't set
+        /// this when sharing the network as external with specific projects using an
+        /// `AccessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+        /// note there.
         /// </summary>
         [Input("external")]
         public Input<bool>? External { get; set; }
@@ -493,8 +501,12 @@ namespace Pulumi.OpenStack.Networking
 
         /// <summary>
         /// Specifies whether the network resource has the
-        /// external routing facility. Valid values are true and false. Defaults to
-        /// false. Changing this updates the external attribute of the existing network.
+        /// external routing facility. Valid values are true and false. If not set,
+        /// the value reported by Neutron is used (false for new networks). Changing
+        /// this updates the external attribute of the existing network. Don't set
+        /// this when sharing the network as external with specific projects using an
+        /// `AccessAsExternal` `openstack.networking.RbacPolicyV2`, see the
+        /// note there.
         /// </summary>
         [Input("external")]
         public Input<bool>? External { get; set; }

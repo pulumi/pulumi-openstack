@@ -214,7 +214,7 @@ namespace Pulumi.OpenStack.Dns
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// The ID of the zone share.
+        /// See Argument Reference above.
         /// </summary>
         public readonly string ShareId;
         /// <summary>

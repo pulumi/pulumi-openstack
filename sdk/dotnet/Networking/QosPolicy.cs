@@ -116,7 +116,7 @@ namespace Pulumi.OpenStack.Networking
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The time at which QoS policy was created.
+        /// The time at which QoS policy was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -335,7 +335,7 @@ namespace Pulumi.OpenStack.Networking
         }
 
         /// <summary>
-        /// The time at which QoS policy was created.
+        /// The time at which QoS policy was last updated.
         /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }

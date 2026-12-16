@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -70,6 +72,14 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
     }
 
     /**
+     * A list of additional VIPs for the
+     * loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+     * must be on the same network as the primary VIP. Changing this creates a
+     * new loadbalancer. Available only for Octavia **minor version 2.26 or
+     * later**. Each entry supports:
+     */
+    declare public readonly additionalVips: pulumi.Output<outputs.LbLoadbalancerV2AdditionalVip[]>;
+    /**
      * The administrative state of the Loadbalancer.
      * A valid value is true (UP) or false (DOWN).
      */
@@ -110,6 +120,11 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
      * A list of security group IDs to apply to the
      * loadbalancer. The security groups must be specified by ID and not name (as
      * opposed to how they are configured with the Compute Instance).
+     *
+     * > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+     * With the `amphora` provider the VIP port is unbound and traffic reaches the
+     * amphora through its VRRP port, so these security groups may not filter
+     * traffic. Use `vipSgIds` instead.
      */
     declare public readonly securityGroupIds: pulumi.Output<string[]>;
     /**
@@ -148,6 +163,18 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
      */
     declare public readonly vipQosPolicyId: pulumi.Output<string | undefined>;
     /**
+     * A list of security group IDs that Octavia applies
+     * to the load balancer's VIP. Setting an empty list removes the custom
+     * security groups. Available only for Octavia **minor version 2.29 or
+     * later**.
+     *
+     * > **Note:** The security groups must explicitly allow traffic to the
+     * listener ports. According to Octavia, `vipSgIds` is incompatible with
+     * the `allowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+     * supported with SR-IOV VIPs or by some provider drivers.
+     */
+    declare public readonly vipSgIds: pulumi.Output<string[] | undefined>;
+    /**
      * The subnet on which to allocate the
      * Loadbalancer's address. A tenant can only create Loadbalancers on networks
      * authorized by policy (e.g. networks that belong to them or networks that
@@ -172,6 +199,7 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LbLoadbalancerV2State | undefined;
+            resourceInputs["additionalVips"] = state?.additionalVips;
             resourceInputs["adminStateUp"] = state?.adminStateUp;
             resourceInputs["availabilityZone"] = state?.availabilityZone;
             resourceInputs["description"] = state?.description;
@@ -186,9 +214,11 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
             resourceInputs["vipNetworkId"] = state?.vipNetworkId;
             resourceInputs["vipPortId"] = state?.vipPortId;
             resourceInputs["vipQosPolicyId"] = state?.vipQosPolicyId;
+            resourceInputs["vipSgIds"] = state?.vipSgIds;
             resourceInputs["vipSubnetId"] = state?.vipSubnetId;
         } else {
             const args = argsOrState as LbLoadbalancerV2Args | undefined;
+            resourceInputs["additionalVips"] = args?.additionalVips;
             resourceInputs["adminStateUp"] = args?.adminStateUp;
             resourceInputs["availabilityZone"] = args?.availabilityZone;
             resourceInputs["description"] = args?.description;
@@ -203,6 +233,7 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
             resourceInputs["vipNetworkId"] = args?.vipNetworkId;
             resourceInputs["vipPortId"] = args?.vipPortId;
             resourceInputs["vipQosPolicyId"] = args?.vipQosPolicyId;
+            resourceInputs["vipSgIds"] = args?.vipSgIds;
             resourceInputs["vipSubnetId"] = args?.vipSubnetId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -214,6 +245,14 @@ export class LbLoadbalancerV2 extends pulumi.CustomResource {
  * Input properties used for looking up and filtering LbLoadbalancerV2 resources.
  */
 export interface LbLoadbalancerV2State {
+    /**
+     * A list of additional VIPs for the
+     * loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+     * must be on the same network as the primary VIP. Changing this creates a
+     * new loadbalancer. Available only for Octavia **minor version 2.26 or
+     * later**. Each entry supports:
+     */
+    additionalVips?: pulumi.Input<pulumi.Input<inputs.LbLoadbalancerV2AdditionalVip>[] | undefined>;
     /**
      * The administrative state of the Loadbalancer.
      * A valid value is true (UP) or false (DOWN).
@@ -255,6 +294,11 @@ export interface LbLoadbalancerV2State {
      * A list of security group IDs to apply to the
      * loadbalancer. The security groups must be specified by ID and not name (as
      * opposed to how they are configured with the Compute Instance).
+     *
+     * > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+     * With the `amphora` provider the VIP port is unbound and traffic reaches the
+     * amphora through its VRRP port, so these security groups may not filter
+     * traffic. Use `vipSgIds` instead.
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -292,6 +336,18 @@ export interface LbLoadbalancerV2State {
      * be applied to the Virtual IP (VIP).
      */
     vipQosPolicyId?: pulumi.Input<string | undefined>;
+    /**
+     * A list of security group IDs that Octavia applies
+     * to the load balancer's VIP. Setting an empty list removes the custom
+     * security groups. Available only for Octavia **minor version 2.29 or
+     * later**.
+     *
+     * > **Note:** The security groups must explicitly allow traffic to the
+     * listener ports. According to Octavia, `vipSgIds` is incompatible with
+     * the `allowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+     * supported with SR-IOV VIPs or by some provider drivers.
+     */
+    vipSgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The subnet on which to allocate the
      * Loadbalancer's address. A tenant can only create Loadbalancers on networks
@@ -307,6 +363,14 @@ export interface LbLoadbalancerV2State {
  */
 export interface LbLoadbalancerV2Args {
     /**
+     * A list of additional VIPs for the
+     * loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+     * must be on the same network as the primary VIP. Changing this creates a
+     * new loadbalancer. Available only for Octavia **minor version 2.26 or
+     * later**. Each entry supports:
+     */
+    additionalVips?: pulumi.Input<pulumi.Input<inputs.LbLoadbalancerV2AdditionalVip>[] | undefined>;
+    /**
      * The administrative state of the Loadbalancer.
      * A valid value is true (UP) or false (DOWN).
      */
@@ -347,6 +411,11 @@ export interface LbLoadbalancerV2Args {
      * A list of security group IDs to apply to the
      * loadbalancer. The security groups must be specified by ID and not name (as
      * opposed to how they are configured with the Compute Instance).
+     *
+     * > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+     * With the `amphora` provider the VIP port is unbound and traffic reaches the
+     * amphora through its VRRP port, so these security groups may not filter
+     * traffic. Use `vipSgIds` instead.
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -384,6 +453,18 @@ export interface LbLoadbalancerV2Args {
      * be applied to the Virtual IP (VIP).
      */
     vipQosPolicyId?: pulumi.Input<string | undefined>;
+    /**
+     * A list of security group IDs that Octavia applies
+     * to the load balancer's VIP. Setting an empty list removes the custom
+     * security groups. Available only for Octavia **minor version 2.29 or
+     * later**.
+     *
+     * > **Note:** The security groups must explicitly allow traffic to the
+     * listener ports. According to Octavia, `vipSgIds` is incompatible with
+     * the `allowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+     * supported with SR-IOV VIPs or by some provider drivers.
+     */
+    vipSgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The subnet on which to allocate the
      * Loadbalancer's address. A tenant can only create Loadbalancers on networks

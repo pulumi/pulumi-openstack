@@ -72,7 +72,7 @@ type TransferRequest struct {
 	Key                pulumi.StringOutput  `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer request.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// The target Project ID to transfer to.
 	TargetProjectId pulumi.StringOutput `pulumi:"targetProjectId"`
@@ -126,7 +126,7 @@ type transferRequestState struct {
 	Key                *string `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer request.
 	Region *string `pulumi:"region"`
 	// The target Project ID to transfer to.
 	TargetProjectId *string `pulumi:"targetProjectId"`
@@ -148,7 +148,7 @@ type TransferRequestState struct {
 	Key                pulumi.StringPtrInput
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer request.
 	Region pulumi.StringPtrInput
 	// The target Project ID to transfer to.
 	TargetProjectId pulumi.StringPtrInput
@@ -180,7 +180,7 @@ type transferRequestArgs struct {
 	Key                *string `pulumi:"key"`
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer request.
 	Region *string `pulumi:"region"`
 	// The target Project ID to transfer to.
 	TargetProjectId *string `pulumi:"targetProjectId"`
@@ -203,7 +203,7 @@ type TransferRequestArgs struct {
 	Key                pulumi.StringPtrInput
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the `region` argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer request.
 	Region pulumi.StringPtrInput
 	// The target Project ID to transfer to.
 	TargetProjectId pulumi.StringPtrInput
@@ -320,7 +320,7 @@ func (o TransferRequestOutput) Key() pulumi.StringOutput {
 
 // The region in which to obtain the V2 DNS client.
 // If omitted, the `region` argument of the provider is used.
-// Changing this creates a new DNS zone zone transfer accept.
+// Changing this creates a new DNS zone transfer request.
 func (o TransferRequestOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransferRequest) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }

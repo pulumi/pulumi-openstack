@@ -59,7 +59,7 @@ namespace Pulumi.OpenStack.ContainerInfra
     /// * `Name` - See Argument Reference above.
     /// * `ProjectId` - See Argument Reference above.
     /// * `CreatedAt` - The time at which cluster template was created.
-    /// * `UpdatedAt` - The time at which cluster template was created.
+    /// * `UpdatedAt` - The time at which cluster template was last updated.
     /// * `ApiserverPort` - See Argument Reference above.
     /// * `Coe` - See Argument Reference above.
     /// * `ClusterDistro` - See Argument Reference above.
@@ -78,7 +78,6 @@ namespace Pulumi.OpenStack.ContainerInfra
     /// * `InsecureRegistry` - See Argument Reference above.
     /// * `KeypairId` - See Argument Reference above.
     /// * `Labels` - See Argument Reference above.
-    /// * `Links` - A list containing associated cluster template links.
     /// * `MasterLbEnabled` - See Argument Reference above.
     /// * `NetworkDriver` - See Argument Reference above.
     /// * `NoProxy` - See Argument Reference above.

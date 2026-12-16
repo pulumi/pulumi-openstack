@@ -42,7 +42,7 @@ namespace Pulumi.OpenStack.ContainerInfra
     /// * `Name` - See Argument Reference above.
     /// * `ProjectId` - See Argument Reference above.
     /// * `CreatedAt` - The time at which node group was created.
-    /// * `UpdatedAt` - The time at which node group was created.
+    /// * `UpdatedAt` - The time at which node group was last updated.
     /// * `DockerVolumeSize` - See Argument Reference above.
     /// * `Role` - See Argument Reference above.
     /// * `ImageId` - See Argument Reference above.
@@ -51,7 +51,6 @@ namespace Pulumi.OpenStack.ContainerInfra
     /// * `NodeCount` - See Argument Reference above.
     /// * `MinNodeCount` - See Argument Reference above.
     /// * `MaxNodeCount` - See Argument Reference above.
-    /// * `Role` - See Argument Reference above.
     /// 
     /// ## Import
     /// 

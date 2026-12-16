@@ -5,7 +5,7 @@ go 1.26.11
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
 	github.com/pulumi/pulumi/sdk/v3 v3.280.0
-	github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.5.1
+	github.com/terraform-provider-openstack/terraform-provider-openstack/v3 v3.6.0
 )
 
 replace (
@@ -191,7 +191,7 @@ require (
 	github.com/texttheater/golang-levenshtein v1.0.1 // indirect
 	github.com/uber/jaeger-client-go v2.30.0+incompatible // indirect
 	github.com/uber/jaeger-lib v2.4.1+incompatible // indirect
-	github.com/ulikunitz/xz v0.5.17 // indirect
+	github.com/ulikunitz/xz v0.5.18 // indirect
 	github.com/vmihailenco/msgpack v4.0.4+incompatible // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect

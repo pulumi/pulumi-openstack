@@ -37,6 +37,15 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ## Notes
+ *
+ * > **Note:** Neutron automatically makes a network external when an
+ * `accessAsExternal` policy is created for it, and setting `external = false`
+ * on the network deletes all of its `accessAsExternal` policies. When using
+ * this action, don't set `external` on the `openstack.networking.Network`
+ * resource: `external = false` removes the policy again on the next apply, and
+ * `external = true` also makes the network external for all projects.
+ *
  * ## Import
  *
  * RBAC policies can be imported using the `id`, e.g.
@@ -101,6 +110,9 @@ export class RbacPolicyV2 extends pulumi.CustomResource {
      * `network`, `qosPolicy`, `securityGroup`, `subnetpool` or `bgpvpn`.
      */
     declare public readonly objectType: pulumi.Output<string>;
+    /**
+     * The owner of the RBAC policy.
+     */
     declare public /*out*/ readonly projectId: pulumi.Output<string>;
     /**
      * The region in which to obtain the V2 networking client.
@@ -181,6 +193,9 @@ export interface RbacPolicyV2State {
      * `network`, `qosPolicy`, `securityGroup`, `subnetpool` or `bgpvpn`.
      */
     objectType?: pulumi.Input<string | undefined>;
+    /**
+     * The owner of the RBAC policy.
+     */
     projectId?: pulumi.Input<string | undefined>;
     /**
      * The region in which to obtain the V2 networking client.

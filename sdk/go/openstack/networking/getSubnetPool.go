@@ -120,7 +120,7 @@ type LookupSubnetPoolResult struct {
 	// See Argument Reference above.
 	Shared bool     `pulumi:"shared"`
 	Tags   []string `pulumi:"tags"`
-	// The time at which subnetpool was created.
+	// The time at which subnetpool was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 }
 
@@ -272,7 +272,7 @@ func (o LookupSubnetPoolResultOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupSubnetPoolResult) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// The time at which subnetpool was created.
+// The time at which subnetpool was last updated.
 func (o LookupSubnetPoolResultOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSubnetPoolResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }

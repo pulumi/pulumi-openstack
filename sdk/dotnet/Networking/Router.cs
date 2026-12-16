@@ -157,7 +157,7 @@ namespace Pulumi.OpenStack.Networking
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The owner of the floating IP. Required if admin wants
+        /// The owner of the router. Required if admin wants
         /// to create a router for another tenant. Changing this creates a new router.
         /// </summary>
         [Output("tenantId")]
@@ -353,7 +353,7 @@ namespace Pulumi.OpenStack.Networking
         }
 
         /// <summary>
-        /// The owner of the floating IP. Required if admin wants
+        /// The owner of the router. Required if admin wants
         /// to create a router for another tenant. Changing this creates a new router.
         /// </summary>
         [Input("tenantId")]
@@ -530,7 +530,7 @@ namespace Pulumi.OpenStack.Networking
         }
 
         /// <summary>
-        /// The owner of the floating IP. Required if admin wants
+        /// The owner of the router. Required if admin wants
         /// to create a router for another tenant. Changing this creates a new router.
         /// </summary>
         [Input("tenantId")]

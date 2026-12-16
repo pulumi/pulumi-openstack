@@ -36,7 +36,7 @@ import * as utilities from "../utilities";
  * * `name` - See Argument Reference above.
  * * `projectId` - See Argument Reference above.
  * * `createdAt` - The time at which cluster was created.
- * * `updatedAt` - The time at which cluster was created.
+ * * `updatedAt` - The time at which cluster was last updated.
  * * `apiAddress` - COE API address.
  * * `coeVersion` - COE software version.
  * * `clusterTemplateId` - See Argument Reference above.

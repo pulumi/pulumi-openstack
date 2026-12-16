@@ -6,6 +6,7 @@ package com.pulumi.openstack.sharedfilesystem.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -82,6 +83,25 @@ public final class ShareAccessState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     * 
+     */
+    @Import(name="metadata")
+    private @Nullable Output<Map<String,String>> metadata;
+
+    /**
+     * @return One or more metadata key and value pairs for the share
+     * access rule as a dictionary of strings. Requires an OpenStack environment that
+     * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+     * 
+     */
+    public Optional<Output<Map<String,String>>> metadata() {
+        return Optional.ofNullable(this.metadata);
+    }
+
+    /**
      * The region in which to obtain the V2 Shared File System
      * client. A Shared File System client is needed to create a share access.
      * Changing this creates a new share access.
@@ -137,6 +157,7 @@ public final class ShareAccessState extends com.pulumi.resources.ResourceArgs {
         this.accessLevel = $.accessLevel;
         this.accessTo = $.accessTo;
         this.accessType = $.accessType;
+        this.metadata = $.metadata;
         this.region = $.region;
         this.shareId = $.shareId;
         this.state = $.state;
@@ -248,6 +269,31 @@ public final class ShareAccessState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder accessType(String accessType) {
             return accessType(Output.of(accessType));
+        }
+
+        /**
+         * @param metadata One or more metadata key and value pairs for the share
+         * access rule as a dictionary of strings. Requires an OpenStack environment that
+         * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadata(@Nullable Output<Map<String,String>> metadata) {
+            $.metadata = metadata;
+            return this;
+        }
+
+        /**
+         * @param metadata One or more metadata key and value pairs for the share
+         * access rule as a dictionary of strings. Requires an OpenStack environment that
+         * supports Shared Filesystem microversion 2.45 (Antelope) or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metadata(Map<String,String> metadata) {
+            return metadata(Output.of(metadata));
         }
 
         /**

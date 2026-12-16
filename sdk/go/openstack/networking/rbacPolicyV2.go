@@ -62,6 +62,15 @@ import (
 //
 // ```
 //
+// ## Notes
+//
+// > **Note:** Neutron automatically makes a network external when an
+// `accessAsExternal` policy is created for it, and setting `external = false`
+// on the network deletes all of its `accessAsExternal` policies. When using
+// this action, don't set `external` on the `networking.Network`
+// resource: `external = false` removes the policy again on the next apply, and
+// `external = true` also makes the network external for all projects.
+//
 // ## Import
 //
 // RBAC policies can be imported using the `id`, e.g.
@@ -83,7 +92,8 @@ type RbacPolicyV2 struct {
 	// affects. Can be one of the following: `addressScope`, `addressGroup`,
 	// `network`, `qosPolicy`, `securityGroup`, `subnetpool` or `bgpvpn`.
 	ObjectType pulumi.StringOutput `pulumi:"objectType"`
-	ProjectId  pulumi.StringOutput `pulumi:"projectId"`
+	// The owner of the RBAC policy.
+	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// The region in which to obtain the V2 networking client.
 	// A networking client is needed to configure a routing entry on a subnet. If omitted, the
 	// `region` argument of the provider is used. Changing this creates a new
@@ -147,7 +157,8 @@ type rbacPolicyV2State struct {
 	// affects. Can be one of the following: `addressScope`, `addressGroup`,
 	// `network`, `qosPolicy`, `securityGroup`, `subnetpool` or `bgpvpn`.
 	ObjectType *string `pulumi:"objectType"`
-	ProjectId  *string `pulumi:"projectId"`
+	// The owner of the RBAC policy.
+	ProjectId *string `pulumi:"projectId"`
 	// The region in which to obtain the V2 networking client.
 	// A networking client is needed to configure a routing entry on a subnet. If omitted, the
 	// `region` argument of the provider is used. Changing this creates a new
@@ -170,7 +181,8 @@ type RbacPolicyV2State struct {
 	// affects. Can be one of the following: `addressScope`, `addressGroup`,
 	// `network`, `qosPolicy`, `securityGroup`, `subnetpool` or `bgpvpn`.
 	ObjectType pulumi.StringPtrInput
-	ProjectId  pulumi.StringPtrInput
+	// The owner of the RBAC policy.
+	ProjectId pulumi.StringPtrInput
 	// The region in which to obtain the V2 networking client.
 	// A networking client is needed to configure a routing entry on a subnet. If omitted, the
 	// `region` argument of the provider is used. Changing this creates a new
@@ -343,6 +355,7 @@ func (o RbacPolicyV2Output) ObjectType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RbacPolicyV2) pulumi.StringOutput { return v.ObjectType }).(pulumi.StringOutput)
 }
 
+// The owner of the RBAC policy.
 func (o RbacPolicyV2Output) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RbacPolicyV2) pulumi.StringOutput { return v.ProjectId }).(pulumi.StringOutput)
 }

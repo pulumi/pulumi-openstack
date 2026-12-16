@@ -127,7 +127,7 @@ namespace Pulumi.OpenStack.Networking
         public string? Region { get; set; }
 
         /// <summary>
-        /// See Argument Reference above.
+        /// The revision number of the network segment.
         /// </summary>
         [Input("revisionNumber")]
         public int? RevisionNumber { get; set; }
@@ -192,7 +192,7 @@ namespace Pulumi.OpenStack.Networking
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// See Argument Reference above.
+        /// The revision number of the network segment.
         /// </summary>
         [Input("revisionNumber")]
         public Input<int>? RevisionNumber { get; set; }

@@ -48,7 +48,7 @@ namespace Pulumi.OpenStack.ContainerInfra
     /// * `Name` - See Argument Reference above.
     /// * `ProjectId` - See Argument Reference above.
     /// * `CreatedAt` - The time at which cluster was created.
-    /// * `UpdatedAt` - The time at which cluster was created.
+    /// * `UpdatedAt` - The time at which cluster was last updated.
     /// * `ApiAddress` - COE API address.
     /// * `CoeVersion` - COE software version.
     /// * `ClusterTemplateId` - See Argument Reference above.

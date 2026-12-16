@@ -83,7 +83,11 @@ public final class InstanceNetworkArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The port UUID of a
-     * network to attach to the server. Changing this creates a new server.
+     * network to attach to the server. Changing this creates a new server. A
+     * change to the port itself, such as `macAddress`, replaces the port and
+     * therefore the server; attach the port with
+     * `openstack.compute.InterfaceAttach` to replace it without recreating
+     * the server.
      * 
      */
     @Import(name="port")
@@ -91,7 +95,11 @@ public final class InstanceNetworkArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The port UUID of a
-     * network to attach to the server. Changing this creates a new server.
+     * network to attach to the server. Changing this creates a new server. A
+     * change to the port itself, such as `macAddress`, replaces the port and
+     * therefore the server; attach the port with
+     * `openstack.compute.InterfaceAttach` to replace it without recreating
+     * the server.
      * 
      */
     public Optional<Output<String>> port() {
@@ -234,7 +242,11 @@ public final class InstanceNetworkArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param port The port UUID of a
-         * network to attach to the server. Changing this creates a new server.
+         * network to attach to the server. Changing this creates a new server. A
+         * change to the port itself, such as `macAddress`, replaces the port and
+         * therefore the server; attach the port with
+         * `openstack.compute.InterfaceAttach` to replace it without recreating
+         * the server.
          * 
          * @return builder
          * 
@@ -246,7 +258,11 @@ public final class InstanceNetworkArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param port The port UUID of a
-         * network to attach to the server. Changing this creates a new server.
+         * network to attach to the server. Changing this creates a new server. A
+         * change to the port itself, such as `macAddress`, replaces the port and
+         * therefore the server; attach the port with
+         * `openstack.compute.InterfaceAttach` to replace it without recreating
+         * the server.
          * 
          * @return builder
          * 

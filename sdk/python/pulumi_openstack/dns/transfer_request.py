@@ -37,7 +37,7 @@ class TransferRequestArgs:
                will be considered as created/updated if OpenStack request returned success.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer request.
         :param pulumi.Input[_builtins.str] target_project_id: The target Project ID to transfer to.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer request.
@@ -110,7 +110,7 @@ class TransferRequestArgs:
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer request.
         """
         return pulumi.get(self, "region")
 
@@ -163,7 +163,7 @@ class _TransferRequestState:
                will be considered as created/updated if OpenStack request returned success.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer request.
         :param pulumi.Input[_builtins.str] target_project_id: The target Project ID to transfer to.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer request.
@@ -226,7 +226,7 @@ class _TransferRequestState:
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer request.
         """
         return pulumi.get(self, "region")
 
@@ -326,7 +326,7 @@ class TransferRequest(pulumi.CustomResource):
                will be considered as created/updated if OpenStack request returned success.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer request.
         :param pulumi.Input[_builtins.str] target_project_id: The target Project ID to transfer to.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer request.
@@ -440,7 +440,7 @@ class TransferRequest(pulumi.CustomResource):
                will be considered as created/updated if OpenStack request returned success.
         :param pulumi.Input[_builtins.str] region: The region in which to obtain the V2 DNS client.
                If omitted, the `region` argument of the provider is used.
-               Changing this creates a new DNS zone zone transfer accept.
+               Changing this creates a new DNS zone transfer request.
         :param pulumi.Input[_builtins.str] target_project_id: The target Project ID to transfer to.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] value_specs: Map of additional options. Changing this creates a
                new transfer request.
@@ -509,7 +509,7 @@ class TransferRequest(pulumi.CustomResource):
         """
         The region in which to obtain the V2 DNS client.
         If omitted, the `region` argument of the provider is used.
-        Changing this creates a new DNS zone zone transfer accept.
+        Changing this creates a new DNS zone transfer request.
         """
         return pulumi.get(self, "region")
 

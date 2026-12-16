@@ -33,7 +33,7 @@ public final class GetZoneShareV2Result {
      */
     private String region;
     /**
-     * @return The ID of the zone share.
+     * @return See Argument Reference above.
      * 
      */
     private String shareId;
@@ -78,7 +78,7 @@ public final class GetZoneShareV2Result {
         return this.region;
     }
     /**
-     * @return The ID of the zone share.
+     * @return See Argument Reference above.
      * 
      */
     public String shareId() {

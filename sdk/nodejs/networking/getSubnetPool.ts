@@ -175,7 +175,7 @@ export interface GetSubnetPoolResult {
     readonly shared: boolean;
     readonly tags?: string[];
     /**
-     * The time at which subnetpool was created.
+     * The time at which subnetpool was last updated.
      */
     readonly updatedAt: string;
 }

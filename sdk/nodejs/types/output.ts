@@ -29,6 +29,18 @@ export interface BgpvpnPortAssociateV2Route {
     type: string;
 }
 
+export interface LbLoadbalancerV2AdditionalVip {
+    /**
+     * The IP address of the additional VIP. If
+     * omitted, an address is allocated from the subnet.
+     */
+    ipAddress: string;
+    /**
+     * The ID of the subnet for the additional VIP.
+     */
+    subnetId: string;
+}
+
 export interface TaasTapMirrorV2Directions {
     /**
      * Declares ingress traffic to the port will be mirrored. The value
@@ -117,6 +129,29 @@ export namespace blockstorage {
          * scheduled on the same host as another volume specified in the list provided.
          */
         sameHosts?: string[];
+    }
+
+    export interface VolumeTypeV3Encryption {
+        /**
+         * The encryption algorithm or mode, such as
+         * `aes-xts-plain64`. If omitted, the provider's default is used.
+         */
+        cipher?: string;
+        /**
+         * Notional service where encryption is
+         * performed. Valid values are `front-end` and `back-end`.
+         */
+        controlLocation: string;
+        /**
+         * Size of the encryption key, in bits. If omitted,
+         * the provider's default is used.
+         */
+        keySize?: number;
+        /**
+         * The class that provides encryption support, such
+         * as `luks` or `plain`.
+         */
+        provider: string;
     }
 
 }
@@ -241,7 +276,11 @@ export namespace compute {
         name: string;
         /**
          * The port UUID of a
-         * network to attach to the server. Changing this creates a new server.
+         * network to attach to the server. Changing this creates a new server. A
+         * change to the port itself, such as `macAddress`, replaces the port and
+         * therefore the server; attach the port with
+         * `openstack.compute.InterfaceAttach` to replace it without recreating
+         * the server.
          */
         port: string;
         /**
@@ -732,6 +771,11 @@ export namespace loadbalancer {
         id: string;
     }
 
+    export interface GetLoadbalancerV2AdditionalVip {
+        ipAddress: string;
+        subnetId: string;
+    }
+
     export interface GetLoadbalancerV2Listener {
         id: string;
     }
@@ -798,6 +842,18 @@ export namespace loadbalancer {
     export interface GetPoolV2SessionPersistence {
         cookieName: string;
         type: string;
+    }
+
+    export interface LoadBalancerAdditionalVip {
+        /**
+         * The IP address of the additional VIP. If
+         * omitted, an address is allocated from the subnet.
+         */
+        ipAddress: string;
+        /**
+         * The ID of the subnet for the additional VIP.
+         */
+        subnetId: string;
     }
 
     export interface MembersMember {
@@ -1160,6 +1216,10 @@ export namespace sharedfilesystem {
 
 export namespace vpnaas {
     export interface IkePolicyLifetime {
+        /**
+         * The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         */
         units: string;
         /**
          * The value for the lifetime of the security association. Must be a positive integer.
@@ -1169,6 +1229,10 @@ export namespace vpnaas {
     }
 
     export interface IpSecPolicyLifetime {
+        /**
+         * The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         */
         units: string;
         /**
          * The value for the lifetime of the security association. Must be a positive integer.

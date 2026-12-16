@@ -131,8 +131,12 @@ type Network struct {
 	// service when Neutron is configured to integrate with such a service.
 	DnsDomain pulumi.StringOutput `pulumi:"dnsDomain"`
 	// Specifies whether the network resource has the
-	// external routing facility. Valid values are true and false. Defaults to
-	// false. Changing this updates the external attribute of the existing network.
+	// external routing facility. Valid values are true and false. If not set,
+	// the value reported by Neutron is used (false for new networks). Changing
+	// this updates the external attribute of the existing network. Don't set
+	// this when sharing the network as external with specific projects using an
+	// `accessAsExternal` `networking.RbacPolicyV2`, see the
+	// note there.
 	External pulumi.BoolOutput `pulumi:"external"`
 	// The network MTU. Available for read-only, when Neutron
 	// `net-mtu` extension is enabled. Available for the modification, when
@@ -228,8 +232,12 @@ type networkState struct {
 	// service when Neutron is configured to integrate with such a service.
 	DnsDomain *string `pulumi:"dnsDomain"`
 	// Specifies whether the network resource has the
-	// external routing facility. Valid values are true and false. Defaults to
-	// false. Changing this updates the external attribute of the existing network.
+	// external routing facility. Valid values are true and false. If not set,
+	// the value reported by Neutron is used (false for new networks). Changing
+	// this updates the external attribute of the existing network. Don't set
+	// this when sharing the network as external with specific projects using an
+	// `accessAsExternal` `networking.RbacPolicyV2`, see the
+	// note there.
 	External *bool `pulumi:"external"`
 	// The network MTU. Available for read-only, when Neutron
 	// `net-mtu` extension is enabled. Available for the modification, when
@@ -296,8 +304,12 @@ type NetworkState struct {
 	// service when Neutron is configured to integrate with such a service.
 	DnsDomain pulumi.StringPtrInput
 	// Specifies whether the network resource has the
-	// external routing facility. Valid values are true and false. Defaults to
-	// false. Changing this updates the external attribute of the existing network.
+	// external routing facility. Valid values are true and false. If not set,
+	// the value reported by Neutron is used (false for new networks). Changing
+	// this updates the external attribute of the existing network. Don't set
+	// this when sharing the network as external with specific projects using an
+	// `accessAsExternal` `networking.RbacPolicyV2`, see the
+	// note there.
 	External pulumi.BoolPtrInput
 	// The network MTU. Available for read-only, when Neutron
 	// `net-mtu` extension is enabled. Available for the modification, when
@@ -371,8 +383,12 @@ type networkArgs struct {
 	// service when Neutron is configured to integrate with such a service.
 	DnsDomain *string `pulumi:"dnsDomain"`
 	// Specifies whether the network resource has the
-	// external routing facility. Valid values are true and false. Defaults to
-	// false. Changing this updates the external attribute of the existing network.
+	// external routing facility. Valid values are true and false. If not set,
+	// the value reported by Neutron is used (false for new networks). Changing
+	// this updates the external attribute of the existing network. Don't set
+	// this when sharing the network as external with specific projects using an
+	// `accessAsExternal` `networking.RbacPolicyV2`, see the
+	// note there.
 	External *bool `pulumi:"external"`
 	// The network MTU. Available for read-only, when Neutron
 	// `net-mtu` extension is enabled. Available for the modification, when
@@ -437,8 +453,12 @@ type NetworkArgs struct {
 	// service when Neutron is configured to integrate with such a service.
 	DnsDomain pulumi.StringPtrInput
 	// Specifies whether the network resource has the
-	// external routing facility. Valid values are true and false. Defaults to
-	// false. Changing this updates the external attribute of the existing network.
+	// external routing facility. Valid values are true and false. If not set,
+	// the value reported by Neutron is used (false for new networks). Changing
+	// this updates the external attribute of the existing network. Don't set
+	// this when sharing the network as external with specific projects using an
+	// `accessAsExternal` `networking.RbacPolicyV2`, see the
+	// note there.
 	External pulumi.BoolPtrInput
 	// The network MTU. Available for read-only, when Neutron
 	// `net-mtu` extension is enabled. Available for the modification, when
@@ -606,8 +626,12 @@ func (o NetworkOutput) DnsDomain() pulumi.StringOutput {
 }
 
 // Specifies whether the network resource has the
-// external routing facility. Valid values are true and false. Defaults to
-// false. Changing this updates the external attribute of the existing network.
+// external routing facility. Valid values are true and false. If not set,
+// the value reported by Neutron is used (false for new networks). Changing
+// this updates the external attribute of the existing network. Don't set
+// this when sharing the network as external with specific projects using an
+// `accessAsExternal` `networking.RbacPolicyV2`, see the
+// note there.
 func (o NetworkOutput) External() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Network) pulumi.BoolOutput { return v.External }).(pulumi.BoolOutput)
 }

@@ -429,7 +429,11 @@ public class Port extends com.pulumi.resources.CustomResource {
     }
     /**
      * Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      * 
      */
     @Export(name="macAddress", refs={String.class}, tree="[0]")
@@ -437,7 +441,11 @@ public class Port extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      * 
      */
     public Output<String> macAddress() {

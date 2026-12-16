@@ -231,14 +231,14 @@ public class QosPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The time at which QoS policy was created.
+     * The time at which QoS policy was last updated.
      * 
      */
     @Export(name="updatedAt", refs={String.class}, tree="[0]")
     private Output<String> updatedAt;
 
     /**
-     * @return The time at which QoS policy was created.
+     * @return The time at which QoS policy was last updated.
      * 
      */
     public Output<String> updatedAt() {

@@ -87,9 +87,11 @@ export interface GetQuotaV2Result {
     readonly securityGroupRule: number;
     /**
      * The number of allowed subnets.
-     * * `subnetpool-` - The number of allowed subnet pools.
      */
     readonly subnet: number;
+    /**
+     * The number of allowed subnet pools.
+     */
     readonly subnetpool: number;
 }
 /**

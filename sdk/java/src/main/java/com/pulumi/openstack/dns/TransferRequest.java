@@ -117,7 +117,7 @@ public class TransferRequest extends com.pulumi.resources.CustomResource {
     /**
      * The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer request.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
@@ -126,7 +126,7 @@ public class TransferRequest extends com.pulumi.resources.CustomResource {
     /**
      * @return The region in which to obtain the V2 DNS client.
      * If omitted, the `region` argument of the provider is used.
-     * Changing this creates a new DNS zone zone transfer accept.
+     * Changing this creates a new DNS zone transfer request.
      * 
      */
     public Output<String> region() {

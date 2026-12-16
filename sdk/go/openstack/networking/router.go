@@ -108,7 +108,7 @@ type Router struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// A set of string tags for the router.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantId pulumi.StringOutput `pulumi:"tenantId"`
 	// Map of additional driver-specific options.
@@ -205,7 +205,7 @@ type routerState struct {
 	Region *string `pulumi:"region"`
 	// A set of string tags for the router.
 	Tags []string `pulumi:"tags"`
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantId *string `pulumi:"tenantId"`
 	// Map of additional driver-specific options.
@@ -273,7 +273,7 @@ type RouterState struct {
 	Region pulumi.StringPtrInput
 	// A set of string tags for the router.
 	Tags pulumi.StringArrayInput
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantId pulumi.StringPtrInput
 	// Map of additional driver-specific options.
@@ -348,7 +348,7 @@ type routerArgs struct {
 	Region *string `pulumi:"region"`
 	// A set of string tags for the router.
 	Tags []string `pulumi:"tags"`
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantId *string `pulumi:"tenantId"`
 	// Map of additional driver-specific options.
@@ -414,7 +414,7 @@ type RouterArgs struct {
 	Region pulumi.StringPtrInput
 	// A set of string tags for the router.
 	Tags pulumi.StringArrayInput
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantId pulumi.StringPtrInput
 	// Map of additional driver-specific options.
@@ -610,7 +610,7 @@ func (o RouterOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Router) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// The owner of the floating IP. Required if admin wants
+// The owner of the router. Required if admin wants
 // to create a router for another tenant. Changing this creates a new router.
 func (o RouterOutput) TenantId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Router) pulumi.StringOutput { return v.TenantId }).(pulumi.StringOutput)

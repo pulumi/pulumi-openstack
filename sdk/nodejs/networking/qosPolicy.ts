@@ -120,7 +120,7 @@ export class QosPolicy extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
-     * The time at which QoS policy was created.
+     * The time at which QoS policy was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
@@ -229,7 +229,7 @@ export interface QosPolicyState {
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The time at which QoS policy was created.
+     * The time at which QoS policy was last updated.
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**

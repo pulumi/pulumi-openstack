@@ -46,6 +46,16 @@ namespace Pulumi.OpenStack
     public partial class LbLoadbalancerV2 : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// A list of additional VIPs for the
+        /// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        /// must be on the same network as the primary VIP. Changing this creates a
+        /// new loadbalancer. Available only for Octavia **minor version 2.26 or
+        /// later**. Each entry supports:
+        /// </summary>
+        [Output("additionalVips")]
+        public Output<ImmutableArray<Outputs.LbLoadbalancerV2AdditionalVip>> AdditionalVips { get; private set; } = null!;
+
+        /// <summary>
         /// The administrative state of the Loadbalancer.
         /// A valid value is true (UP) or false (DOWN).
         /// </summary>
@@ -100,6 +110,11 @@ namespace Pulumi.OpenStack
         /// A list of security group IDs to apply to the
         /// loadbalancer. The security groups must be specified by ID and not name (as
         /// opposed to how they are configured with the Compute Instance).
+        /// 
+        /// &gt; **Note:** `SecurityGroupIds` modifies the Neutron VIP port directly.
+        /// With the `Amphora` provider the VIP port is unbound and traffic reaches the
+        /// amphora through its VRRP port, so these security groups may not filter
+        /// traffic. Use `VipSgIds` instead.
         /// </summary>
         [Output("securityGroupIds")]
         public Output<ImmutableArray<string>> SecurityGroupIds { get; private set; } = null!;
@@ -150,6 +165,20 @@ namespace Pulumi.OpenStack
         /// </summary>
         [Output("vipQosPolicyId")]
         public Output<string?> VipQosPolicyId { get; private set; } = null!;
+
+        /// <summary>
+        /// A list of security group IDs that Octavia applies
+        /// to the load balancer's VIP. Setting an empty list removes the custom
+        /// security groups. Available only for Octavia **minor version 2.29 or
+        /// later**.
+        /// 
+        /// &gt; **Note:** The security groups must explicitly allow traffic to the
+        /// listener ports. According to Octavia, `VipSgIds` is incompatible with
+        /// the `AllowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+        /// supported with SR-IOV VIPs or by some provider drivers.
+        /// </summary>
+        [Output("vipSgIds")]
+        public Output<ImmutableArray<string>> VipSgIds { get; private set; } = null!;
 
         /// <summary>
         /// The subnet on which to allocate the
@@ -207,6 +236,22 @@ namespace Pulumi.OpenStack
 
     public sealed class LbLoadbalancerV2Args : global::Pulumi.ResourceArgs
     {
+        [Input("additionalVips")]
+        private InputList<Inputs.LbLoadbalancerV2AdditionalVipArgs>? _additionalVips;
+
+        /// <summary>
+        /// A list of additional VIPs for the
+        /// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        /// must be on the same network as the primary VIP. Changing this creates a
+        /// new loadbalancer. Available only for Octavia **minor version 2.26 or
+        /// later**. Each entry supports:
+        /// </summary>
+        public InputList<Inputs.LbLoadbalancerV2AdditionalVipArgs> AdditionalVips
+        {
+            get => _additionalVips ?? (_additionalVips = new InputList<Inputs.LbLoadbalancerV2AdditionalVipArgs>());
+            set => _additionalVips = value;
+        }
+
         /// <summary>
         /// The administrative state of the Loadbalancer.
         /// A valid value is true (UP) or false (DOWN).
@@ -265,6 +310,11 @@ namespace Pulumi.OpenStack
         /// A list of security group IDs to apply to the
         /// loadbalancer. The security groups must be specified by ID and not name (as
         /// opposed to how they are configured with the Compute Instance).
+        /// 
+        /// &gt; **Note:** `SecurityGroupIds` modifies the Neutron VIP port directly.
+        /// With the `Amphora` provider the VIP port is unbound and traffic reaches the
+        /// amphora through its VRRP port, so these security groups may not filter
+        /// traffic. Use `VipSgIds` instead.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -324,6 +374,26 @@ namespace Pulumi.OpenStack
         /// </summary>
         [Input("vipQosPolicyId")]
         public Input<string>? VipQosPolicyId { get; set; }
+
+        [Input("vipSgIds")]
+        private InputList<string>? _vipSgIds;
+
+        /// <summary>
+        /// A list of security group IDs that Octavia applies
+        /// to the load balancer's VIP. Setting an empty list removes the custom
+        /// security groups. Available only for Octavia **minor version 2.29 or
+        /// later**.
+        /// 
+        /// &gt; **Note:** The security groups must explicitly allow traffic to the
+        /// listener ports. According to Octavia, `VipSgIds` is incompatible with
+        /// the `AllowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+        /// supported with SR-IOV VIPs or by some provider drivers.
+        /// </summary>
+        public InputList<string> VipSgIds
+        {
+            get => _vipSgIds ?? (_vipSgIds = new InputList<string>());
+            set => _vipSgIds = value;
+        }
 
         /// <summary>
         /// The subnet on which to allocate the
@@ -343,6 +413,22 @@ namespace Pulumi.OpenStack
 
     public sealed class LbLoadbalancerV2State : global::Pulumi.ResourceArgs
     {
+        [Input("additionalVips")]
+        private InputList<Inputs.LbLoadbalancerV2AdditionalVipGetArgs>? _additionalVips;
+
+        /// <summary>
+        /// A list of additional VIPs for the
+        /// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+        /// must be on the same network as the primary VIP. Changing this creates a
+        /// new loadbalancer. Available only for Octavia **minor version 2.26 or
+        /// later**. Each entry supports:
+        /// </summary>
+        public InputList<Inputs.LbLoadbalancerV2AdditionalVipGetArgs> AdditionalVips
+        {
+            get => _additionalVips ?? (_additionalVips = new InputList<Inputs.LbLoadbalancerV2AdditionalVipGetArgs>());
+            set => _additionalVips = value;
+        }
+
         /// <summary>
         /// The administrative state of the Loadbalancer.
         /// A valid value is true (UP) or false (DOWN).
@@ -401,6 +487,11 @@ namespace Pulumi.OpenStack
         /// A list of security group IDs to apply to the
         /// loadbalancer. The security groups must be specified by ID and not name (as
         /// opposed to how they are configured with the Compute Instance).
+        /// 
+        /// &gt; **Note:** `SecurityGroupIds` modifies the Neutron VIP port directly.
+        /// With the `Amphora` provider the VIP port is unbound and traffic reaches the
+        /// amphora through its VRRP port, so these security groups may not filter
+        /// traffic. Use `VipSgIds` instead.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -460,6 +551,26 @@ namespace Pulumi.OpenStack
         /// </summary>
         [Input("vipQosPolicyId")]
         public Input<string>? VipQosPolicyId { get; set; }
+
+        [Input("vipSgIds")]
+        private InputList<string>? _vipSgIds;
+
+        /// <summary>
+        /// A list of security group IDs that Octavia applies
+        /// to the load balancer's VIP. Setting an empty list removes the custom
+        /// security groups. Available only for Octavia **minor version 2.29 or
+        /// later**.
+        /// 
+        /// &gt; **Note:** The security groups must explicitly allow traffic to the
+        /// listener ports. According to Octavia, `VipSgIds` is incompatible with
+        /// the `AllowedCidrs` argument of `openstack.loadbalancer.Listener`, and is not
+        /// supported with SR-IOV VIPs or by some provider drivers.
+        /// </summary>
+        public InputList<string> VipSgIds
+        {
+            get => _vipSgIds ?? (_vipSgIds = new InputList<string>());
+            set => _vipSgIds = value;
+        }
 
         /// <summary>
         /// The subnet on which to allocate the

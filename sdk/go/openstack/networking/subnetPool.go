@@ -163,7 +163,7 @@ type SubnetPool struct {
 	Shared pulumi.BoolPtrOutput `pulumi:"shared"`
 	// A set of string tags for the subnetpool.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
-	// The time at which subnetpool was created.
+	// The time at which subnetpool was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// Map of additional options.
 	ValueSpecs pulumi.StringMapOutput `pulumi:"valueSpecs"`
@@ -263,7 +263,7 @@ type subnetPoolState struct {
 	Shared *bool `pulumi:"shared"`
 	// A set of string tags for the subnetpool.
 	Tags []string `pulumi:"tags"`
-	// The time at which subnetpool was created.
+	// The time at which subnetpool was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// Map of additional options.
 	ValueSpecs map[string]string `pulumi:"valueSpecs"`
@@ -331,7 +331,7 @@ type SubnetPoolState struct {
 	Shared pulumi.BoolPtrInput
 	// A set of string tags for the subnetpool.
 	Tags pulumi.StringArrayInput
-	// The time at which subnetpool was created.
+	// The time at which subnetpool was last updated.
 	UpdatedAt pulumi.StringPtrInput
 	// Map of additional options.
 	ValueSpecs pulumi.StringMapInput
@@ -665,7 +665,7 @@ func (o SubnetPoolOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SubnetPool) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-// The time at which subnetpool was created.
+// The time at which subnetpool was last updated.
 func (o SubnetPoolOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *SubnetPool) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

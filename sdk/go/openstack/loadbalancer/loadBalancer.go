@@ -52,6 +52,12 @@ import (
 type LoadBalancer struct {
 	pulumi.CustomResourceState
 
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia **minor version 2.26 or
+	// later**. Each entry supports:
+	AdditionalVips LoadBalancerAdditionalVipArrayOutput `pulumi:"additionalVips"`
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
 	AdminStateUp pulumi.BoolPtrOutput `pulumi:"adminStateUp"`
@@ -78,6 +84,11 @@ type LoadBalancer struct {
 	// A list of security group IDs to apply to the
 	// loadbalancer. The security groups must be specified by ID and not name (as
 	// opposed to how they are configured with the Compute Instance).
+	//
+	// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+	// With the `amphora` provider the VIP port is unbound and traffic reaches the
+	// amphora through its VRRP port, so these security groups may not filter
+	// traffic. Use `vipSgIds` instead.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
 	// A list of simple strings assigned to the loadbalancer.
 	// Available only for Octavia **minor version 2.5 or later**.
@@ -102,6 +113,16 @@ type LoadBalancer struct {
 	// The ID of the QoS Policy which will
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyId pulumi.StringPtrOutput `pulumi:"vipQosPolicyId"`
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia **minor version 2.29 or
+	// later**.
+	//
+	// > **Note:** The security groups must explicitly allow traffic to the
+	// listener ports. According to Octavia, `vipSgIds` is incompatible with
+	// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+	// supported with SR-IOV VIPs or by some provider drivers.
+	VipSgIds pulumi.StringArrayOutput `pulumi:"vipSgIds"`
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -146,6 +167,12 @@ func GetLoadBalancer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LoadBalancer resources.
 type loadBalancerState struct {
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia **minor version 2.26 or
+	// later**. Each entry supports:
+	AdditionalVips []LoadBalancerAdditionalVip `pulumi:"additionalVips"`
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
 	AdminStateUp *bool `pulumi:"adminStateUp"`
@@ -172,6 +199,11 @@ type loadBalancerState struct {
 	// A list of security group IDs to apply to the
 	// loadbalancer. The security groups must be specified by ID and not name (as
 	// opposed to how they are configured with the Compute Instance).
+	//
+	// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+	// With the `amphora` provider the VIP port is unbound and traffic reaches the
+	// amphora through its VRRP port, so these security groups may not filter
+	// traffic. Use `vipSgIds` instead.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// A list of simple strings assigned to the loadbalancer.
 	// Available only for Octavia **minor version 2.5 or later**.
@@ -196,6 +228,16 @@ type loadBalancerState struct {
 	// The ID of the QoS Policy which will
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyId *string `pulumi:"vipQosPolicyId"`
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia **minor version 2.29 or
+	// later**.
+	//
+	// > **Note:** The security groups must explicitly allow traffic to the
+	// listener ports. According to Octavia, `vipSgIds` is incompatible with
+	// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+	// supported with SR-IOV VIPs or by some provider drivers.
+	VipSgIds []string `pulumi:"vipSgIds"`
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -205,6 +247,12 @@ type loadBalancerState struct {
 }
 
 type LoadBalancerState struct {
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia **minor version 2.26 or
+	// later**. Each entry supports:
+	AdditionalVips LoadBalancerAdditionalVipArrayInput
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
 	AdminStateUp pulumi.BoolPtrInput
@@ -231,6 +279,11 @@ type LoadBalancerState struct {
 	// A list of security group IDs to apply to the
 	// loadbalancer. The security groups must be specified by ID and not name (as
 	// opposed to how they are configured with the Compute Instance).
+	//
+	// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+	// With the `amphora` provider the VIP port is unbound and traffic reaches the
+	// amphora through its VRRP port, so these security groups may not filter
+	// traffic. Use `vipSgIds` instead.
 	SecurityGroupIds pulumi.StringArrayInput
 	// A list of simple strings assigned to the loadbalancer.
 	// Available only for Octavia **minor version 2.5 or later**.
@@ -255,6 +308,16 @@ type LoadBalancerState struct {
 	// The ID of the QoS Policy which will
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyId pulumi.StringPtrInput
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia **minor version 2.29 or
+	// later**.
+	//
+	// > **Note:** The security groups must explicitly allow traffic to the
+	// listener ports. According to Octavia, `vipSgIds` is incompatible with
+	// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+	// supported with SR-IOV VIPs or by some provider drivers.
+	VipSgIds pulumi.StringArrayInput
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -274,6 +337,12 @@ func LoadBalancerExists(ctx *pulumi.Context,
 }
 
 type loadBalancerArgs struct {
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia **minor version 2.26 or
+	// later**. Each entry supports:
+	AdditionalVips []LoadBalancerAdditionalVip `pulumi:"additionalVips"`
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
 	AdminStateUp *bool `pulumi:"adminStateUp"`
@@ -300,6 +369,11 @@ type loadBalancerArgs struct {
 	// A list of security group IDs to apply to the
 	// loadbalancer. The security groups must be specified by ID and not name (as
 	// opposed to how they are configured with the Compute Instance).
+	//
+	// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+	// With the `amphora` provider the VIP port is unbound and traffic reaches the
+	// amphora through its VRRP port, so these security groups may not filter
+	// traffic. Use `vipSgIds` instead.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// A list of simple strings assigned to the loadbalancer.
 	// Available only for Octavia **minor version 2.5 or later**.
@@ -324,6 +398,16 @@ type loadBalancerArgs struct {
 	// The ID of the QoS Policy which will
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyId *string `pulumi:"vipQosPolicyId"`
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia **minor version 2.29 or
+	// later**.
+	//
+	// > **Note:** The security groups must explicitly allow traffic to the
+	// listener ports. According to Octavia, `vipSgIds` is incompatible with
+	// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+	// supported with SR-IOV VIPs or by some provider drivers.
+	VipSgIds []string `pulumi:"vipSgIds"`
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -334,6 +418,12 @@ type loadBalancerArgs struct {
 
 // The set of arguments for constructing a LoadBalancer resource.
 type LoadBalancerArgs struct {
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia **minor version 2.26 or
+	// later**. Each entry supports:
+	AdditionalVips LoadBalancerAdditionalVipArrayInput
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
 	AdminStateUp pulumi.BoolPtrInput
@@ -360,6 +450,11 @@ type LoadBalancerArgs struct {
 	// A list of security group IDs to apply to the
 	// loadbalancer. The security groups must be specified by ID and not name (as
 	// opposed to how they are configured with the Compute Instance).
+	//
+	// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+	// With the `amphora` provider the VIP port is unbound and traffic reaches the
+	// amphora through its VRRP port, so these security groups may not filter
+	// traffic. Use `vipSgIds` instead.
 	SecurityGroupIds pulumi.StringArrayInput
 	// A list of simple strings assigned to the loadbalancer.
 	// Available only for Octavia **minor version 2.5 or later**.
@@ -384,6 +479,16 @@ type LoadBalancerArgs struct {
 	// The ID of the QoS Policy which will
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyId pulumi.StringPtrInput
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia **minor version 2.29 or
+	// later**.
+	//
+	// > **Note:** The security groups must explicitly allow traffic to the
+	// listener ports. According to Octavia, `vipSgIds` is incompatible with
+	// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+	// supported with SR-IOV VIPs or by some provider drivers.
+	VipSgIds pulumi.StringArrayInput
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -479,6 +584,15 @@ func (o LoadBalancerOutput) ToLoadBalancerOutputWithContext(ctx context.Context)
 	return o
 }
 
+// A list of additional VIPs for the
+// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+// must be on the same network as the primary VIP. Changing this creates a
+// new loadbalancer. Available only for Octavia **minor version 2.26 or
+// later**. Each entry supports:
+func (o LoadBalancerOutput) AdditionalVips() LoadBalancerAdditionalVipArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerAdditionalVipArrayOutput { return v.AdditionalVips }).(LoadBalancerAdditionalVipArrayOutput)
+}
+
 // The administrative state of the Loadbalancer.
 // A valid value is true (UP) or false (DOWN).
 func (o LoadBalancerOutput) AdminStateUp() pulumi.BoolPtrOutput {
@@ -526,6 +640,11 @@ func (o LoadBalancerOutput) Region() pulumi.StringOutput {
 // A list of security group IDs to apply to the
 // loadbalancer. The security groups must be specified by ID and not name (as
 // opposed to how they are configured with the Compute Instance).
+//
+// > **Note:** `securityGroupIds` modifies the Neutron VIP port directly.
+// With the `amphora` provider the VIP port is unbound and traffic reaches the
+// amphora through its VRRP port, so these security groups may not filter
+// traffic. Use `vipSgIds` instead.
 func (o LoadBalancerOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
@@ -569,6 +688,19 @@ func (o LoadBalancerOutput) VipPortId() pulumi.StringOutput {
 // be applied to the Virtual IP (VIP).
 func (o LoadBalancerOutput) VipQosPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.VipQosPolicyId }).(pulumi.StringPtrOutput)
+}
+
+// A list of security group IDs that Octavia applies
+// to the load balancer's VIP. Setting an empty list removes the custom
+// security groups. Available only for Octavia **minor version 2.29 or
+// later**.
+//
+// > **Note:** The security groups must explicitly allow traffic to the
+// listener ports. According to Octavia, `vipSgIds` is incompatible with
+// the `allowedCidrs` argument of `loadbalancer.Listener`, and is not
+// supported with SR-IOV VIPs or by some provider drivers.
+func (o LoadBalancerOutput) VipSgIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.VipSgIds }).(pulumi.StringArrayOutput)
 }
 
 // The subnet on which to allocate the

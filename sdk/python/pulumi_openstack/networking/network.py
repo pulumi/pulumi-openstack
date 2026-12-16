@@ -54,8 +54,12 @@ class NetworkArgs:
                `dns_name` attribute of its ports will be published in an external DNS
                service when Neutron is configured to integrate with such a service.
         :param pulumi.Input[_builtins.bool] external: Specifies whether the network resource has the
-               external routing facility. Valid values are true and false. Defaults to
-               false. Changing this updates the external attribute of the existing network.
+               external routing facility. Valid values are true and false. If not set,
+               the value reported by Neutron is used (false for new networks). Changing
+               this updates the external attribute of the existing network. Don't set
+               this when sharing the network as external with specific projects using an
+               `access_as_external` `networking.RbacPolicyV2`, see the
+               note there.
         :param pulumi.Input[_builtins.int] mtu: The network MTU. Available for read-only, when Neutron
                `net-mtu` extension is enabled. Available for the modification, when
                Neutron `net-mtu-writable` extension is enabled.
@@ -182,8 +186,12 @@ class NetworkArgs:
     def external(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether the network resource has the
-        external routing facility. Valid values are true and false. Defaults to
-        false. Changing this updates the external attribute of the existing network.
+        external routing facility. Valid values are true and false. If not set,
+        the value reported by Neutron is used (false for new networks). Changing
+        this updates the external attribute of the existing network. Don't set
+        this when sharing the network as external with specific projects using an
+        `access_as_external` `networking.RbacPolicyV2`, see the
+        note there.
         """
         return pulumi.get(self, "external")
 
@@ -382,8 +390,12 @@ class _NetworkState:
                `dns_name` attribute of its ports will be published in an external DNS
                service when Neutron is configured to integrate with such a service.
         :param pulumi.Input[_builtins.bool] external: Specifies whether the network resource has the
-               external routing facility. Valid values are true and false. Defaults to
-               false. Changing this updates the external attribute of the existing network.
+               external routing facility. Valid values are true and false. If not set,
+               the value reported by Neutron is used (false for new networks). Changing
+               this updates the external attribute of the existing network. Don't set
+               this when sharing the network as external with specific projects using an
+               `access_as_external` `networking.RbacPolicyV2`, see the
+               note there.
         :param pulumi.Input[_builtins.int] mtu: The network MTU. Available for read-only, when Neutron
                `net-mtu` extension is enabled. Available for the modification, when
                Neutron `net-mtu-writable` extension is enabled.
@@ -525,8 +537,12 @@ class _NetworkState:
     def external(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether the network resource has the
-        external routing facility. Valid values are true and false. Defaults to
-        false. Changing this updates the external attribute of the existing network.
+        external routing facility. Valid values are true and false. If not set,
+        the value reported by Neutron is used (false for new networks). Changing
+        this updates the external attribute of the existing network. Don't set
+        this when sharing the network as external with specific projects using an
+        `access_as_external` `networking.RbacPolicyV2`, see the
+        note there.
         """
         return pulumi.get(self, "external")
 
@@ -779,8 +795,12 @@ class Network(pulumi.CustomResource):
                `dns_name` attribute of its ports will be published in an external DNS
                service when Neutron is configured to integrate with such a service.
         :param pulumi.Input[_builtins.bool] external: Specifies whether the network resource has the
-               external routing facility. Valid values are true and false. Defaults to
-               false. Changing this updates the external attribute of the existing network.
+               external routing facility. Valid values are true and false. If not set,
+               the value reported by Neutron is used (false for new networks). Changing
+               this updates the external attribute of the existing network. Don't set
+               this when sharing the network as external with specific projects using an
+               `access_as_external` `networking.RbacPolicyV2`, see the
+               note there.
         :param pulumi.Input[_builtins.int] mtu: The network MTU. Available for read-only, when Neutron
                `net-mtu` extension is enabled. Available for the modification, when
                Neutron `net-mtu-writable` extension is enabled.
@@ -979,8 +999,12 @@ class Network(pulumi.CustomResource):
                `dns_name` attribute of its ports will be published in an external DNS
                service when Neutron is configured to integrate with such a service.
         :param pulumi.Input[_builtins.bool] external: Specifies whether the network resource has the
-               external routing facility. Valid values are true and false. Defaults to
-               false. Changing this updates the external attribute of the existing network.
+               external routing facility. Valid values are true and false. If not set,
+               the value reported by Neutron is used (false for new networks). Changing
+               this updates the external attribute of the existing network. Don't set
+               this when sharing the network as external with specific projects using an
+               `access_as_external` `networking.RbacPolicyV2`, see the
+               note there.
         :param pulumi.Input[_builtins.int] mtu: The network MTU. Available for read-only, when Neutron
                `net-mtu` extension is enabled. Available for the modification, when
                Neutron `net-mtu-writable` extension is enabled.
@@ -1130,8 +1154,12 @@ class Network(pulumi.CustomResource):
     def external(self) -> pulumi.Output[_builtins.bool]:
         """
         Specifies whether the network resource has the
-        external routing facility. Valid values are true and false. Defaults to
-        false. Changing this updates the external attribute of the existing network.
+        external routing facility. Valid values are true and false. If not set,
+        the value reported by Neutron is used (false for new networks). Changing
+        this updates the external attribute of the existing network. Don't set
+        this when sharing the network as external with specific projects using an
+        `access_as_external` `networking.RbacPolicyV2`, see the
+        note there.
         """
         return pulumi.get(self, "external")
 

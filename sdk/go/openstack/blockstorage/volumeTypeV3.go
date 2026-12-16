@@ -78,6 +78,38 @@ import (
 //
 // ```
 //
+// ### Encrypted Volume Type
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-openstack/sdk/v5/go/openstack/blockstorage"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := blockstorage.NewVolumeTypeV3(ctx, "encrypted", &blockstorage.VolumeTypeV3Args{
+//				Name: pulumi.String("encrypted"),
+//				Encryption: &blockstorage.VolumeTypeV3EncryptionArgs{
+//					Provider:        pulumi.String("luks"),
+//					Cipher:          pulumi.String("aes-xts-plain64"),
+//					KeySize:         pulumi.Int(256),
+//					ControlLocation: pulumi.String("front-end"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Volume types can be imported using the `volumeTypeId`, e.g.
@@ -91,6 +123,11 @@ type VolumeTypeV3 struct {
 	// Human-readable description of the port. Changing
 	// this updates the `description` of an existing volume type.
 	Description pulumi.StringOutput `pulumi:"description"`
+	// The encryption spec for volumes created from
+	// this type. The `encryption` object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption VolumeTypeV3EncryptionPtrOutput `pulumi:"encryption"`
 	// Key/Value pairs of metadata for the volume type.
 	ExtraSpecs pulumi.StringMapOutput `pulumi:"extraSpecs"`
 	// Whether the volume type is public. Changing
@@ -138,6 +175,11 @@ type volumeTypeV3State struct {
 	// Human-readable description of the port. Changing
 	// this updates the `description` of an existing volume type.
 	Description *string `pulumi:"description"`
+	// The encryption spec for volumes created from
+	// this type. The `encryption` object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption *VolumeTypeV3Encryption `pulumi:"encryption"`
 	// Key/Value pairs of metadata for the volume type.
 	ExtraSpecs map[string]string `pulumi:"extraSpecs"`
 	// Whether the volume type is public. Changing
@@ -156,6 +198,11 @@ type VolumeTypeV3State struct {
 	// Human-readable description of the port. Changing
 	// this updates the `description` of an existing volume type.
 	Description pulumi.StringPtrInput
+	// The encryption spec for volumes created from
+	// this type. The `encryption` object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption VolumeTypeV3EncryptionPtrInput
 	// Key/Value pairs of metadata for the volume type.
 	ExtraSpecs pulumi.StringMapInput
 	// Whether the volume type is public. Changing
@@ -184,6 +231,11 @@ type volumeTypeV3Args struct {
 	// Human-readable description of the port. Changing
 	// this updates the `description` of an existing volume type.
 	Description *string `pulumi:"description"`
+	// The encryption spec for volumes created from
+	// this type. The `encryption` object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption *VolumeTypeV3Encryption `pulumi:"encryption"`
 	// Key/Value pairs of metadata for the volume type.
 	ExtraSpecs map[string]string `pulumi:"extraSpecs"`
 	// Whether the volume type is public. Changing
@@ -203,6 +255,11 @@ type VolumeTypeV3Args struct {
 	// Human-readable description of the port. Changing
 	// this updates the `description` of an existing volume type.
 	Description pulumi.StringPtrInput
+	// The encryption spec for volumes created from
+	// this type. The `encryption` object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption VolumeTypeV3EncryptionPtrInput
 	// Key/Value pairs of metadata for the volume type.
 	ExtraSpecs pulumi.StringMapInput
 	// Whether the volume type is public. Changing
@@ -308,6 +365,14 @@ func (o VolumeTypeV3Output) ToVolumeTypeV3OutputWithContext(ctx context.Context)
 // this updates the `description` of an existing volume type.
 func (o VolumeTypeV3Output) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *VolumeTypeV3) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
+}
+
+// The encryption spec for volumes created from
+// this type. The `encryption` object structure is documented below.
+// Cinder rejects creating, changing or removing the spec while any volume
+// uses the type.
+func (o VolumeTypeV3Output) Encryption() VolumeTypeV3EncryptionPtrOutput {
+	return o.ApplyT(func(v *VolumeTypeV3) VolumeTypeV3EncryptionPtrOutput { return v.Encryption }).(VolumeTypeV3EncryptionPtrOutput)
 }
 
 // Key/Value pairs of metadata for the volume type.

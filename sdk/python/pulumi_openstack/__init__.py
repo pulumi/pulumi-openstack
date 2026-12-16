@@ -420,6 +420,14 @@ _utilities.register(
  },
  {
   "pkg": "openstack",
+  "mod": "identity/mappingV3",
+  "fqn": "pulumi_openstack.identity",
+  "classes": {
+   "openstack:identity/mappingV3:MappingV3": "MappingV3"
+  }
+ },
+ {
+  "pkg": "openstack",
   "mod": "identity/project",
   "fqn": "pulumi_openstack.identity",
   "classes": {

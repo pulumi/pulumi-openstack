@@ -224,7 +224,11 @@ export class Port extends pulumi.CustomResource {
     declare public readonly fixedIps: pulumi.Output<outputs.networking.PortFixedIp[] | undefined>;
     /**
      * Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      */
     declare public readonly macAddress: pulumi.Output<string>;
     /**
@@ -439,7 +443,11 @@ export interface PortState {
     fixedIps?: pulumi.Input<pulumi.Input<inputs.networking.PortFixedIp>[] | undefined>;
     /**
      * Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      */
     macAddress?: pulumi.Input<string | undefined>;
     /**
@@ -562,7 +570,11 @@ export interface PortArgs {
     fixedIps?: pulumi.Input<pulumi.Input<inputs.networking.PortFixedIp>[] | undefined>;
     /**
      * Specify a specific MAC address for the port. Changing
-     * this creates a new port.
+     * this creates a new port. Neutron rejects MAC changes on a bound port
+     * (`PortBound`), and the default policy limits `update_port:mac_address` to
+     * the admin and network-owner manager roles. Use
+     * `openstack.compute.InterfaceAttach` to replace the port without
+     * recreating the instance.
      */
     macAddress?: pulumi.Input<string | undefined>;
     /**

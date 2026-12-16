@@ -76,7 +76,7 @@ namespace Pulumi.OpenStack.Dns
         /// <summary>
         /// The region in which to obtain the V2 DNS client.
         /// If omitted, the `Region` argument of the provider is used.
-        /// Changing this creates a new DNS zone zone transfer accept.
+        /// Changing this creates a new DNS zone transfer accept.
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
@@ -157,7 +157,7 @@ namespace Pulumi.OpenStack.Dns
         /// <summary>
         /// The region in which to obtain the V2 DNS client.
         /// If omitted, the `Region` argument of the provider is used.
-        /// Changing this creates a new DNS zone zone transfer accept.
+        /// Changing this creates a new DNS zone transfer accept.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -206,7 +206,7 @@ namespace Pulumi.OpenStack.Dns
         /// <summary>
         /// The region in which to obtain the V2 DNS client.
         /// If omitted, the `Region` argument of the provider is used.
-        /// Changing this creates a new DNS zone zone transfer accept.
+        /// Changing this creates a new DNS zone transfer accept.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }

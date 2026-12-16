@@ -200,6 +200,10 @@ type ShareAccess struct {
 	// cert, or cephx. cephx support requires an OpenStack environment that supports
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType pulumi.StringOutput `pulumi:"accessType"`
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -267,6 +271,10 @@ type shareAccessState struct {
 	// cert, or cephx. cephx support requires an OpenStack environment that supports
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType *string `pulumi:"accessType"`
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	Metadata map[string]string `pulumi:"metadata"`
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -289,6 +297,10 @@ type ShareAccessState struct {
 	// cert, or cephx. cephx support requires an OpenStack environment that supports
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType pulumi.StringPtrInput
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	Metadata pulumi.StringMapInput
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -319,6 +331,10 @@ type shareAccessArgs struct {
 	// cert, or cephx. cephx support requires an OpenStack environment that supports
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType string `pulumi:"accessType"`
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	Metadata map[string]string `pulumi:"metadata"`
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -338,6 +354,10 @@ type ShareAccessArgs struct {
 	// cert, or cephx. cephx support requires an OpenStack environment that supports
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType pulumi.StringInput
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	Metadata pulumi.StringMapInput
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -454,6 +474,13 @@ func (o ShareAccessOutput) AccessTo() pulumi.StringOutput {
 // Shared Filesystem microversion 2.13 (Mitaka) or later.
 func (o ShareAccessOutput) AccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShareAccess) pulumi.StringOutput { return v.AccessType }).(pulumi.StringOutput)
+}
+
+// One or more metadata key and value pairs for the share
+// access rule as a dictionary of strings. Requires an OpenStack environment that
+// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+func (o ShareAccessOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ShareAccess) pulumi.StringMapOutput { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
 // The region in which to obtain the V2 Shared File System

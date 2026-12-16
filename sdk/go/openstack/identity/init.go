@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &InheritRoleAssignment{}
 	case "openstack:identity/limitV3:LimitV3":
 		r = &LimitV3{}
+	case "openstack:identity/mappingV3:MappingV3":
+		r = &MappingV3{}
 	case "openstack:identity/project:Project":
 		r = &Project{}
 	case "openstack:identity/registeredLimitV3:RegisteredLimitV3":
@@ -88,6 +90,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openstack",
 		"identity/limitV3",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openstack",
+		"identity/mappingV3",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

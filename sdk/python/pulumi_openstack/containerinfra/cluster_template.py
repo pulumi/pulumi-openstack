@@ -1318,7 +1318,7 @@ class ClusterTemplate(pulumi.CustomResource):
         * `name` - See Argument Reference above.
         * `project_id` - See Argument Reference above.
         * `created_at` - The time at which cluster template was created.
-        * `updated_at` - The time at which cluster template was created.
+        * `updated_at` - The time at which cluster template was last updated.
         * `apiserver_port` - See Argument Reference above.
         * `coe` - See Argument Reference above.
         * `cluster_distro` - See Argument Reference above.
@@ -1337,7 +1337,6 @@ class ClusterTemplate(pulumi.CustomResource):
         * `insecure_registry` - See Argument Reference above.
         * `keypair_id` - See Argument Reference above.
         * `labels` - See Argument Reference above.
-        * `links` - A list containing associated cluster template links.
         * `master_lb_enabled` - See Argument Reference above.
         * `network_driver` - See Argument Reference above.
         * `no_proxy` - See Argument Reference above.
@@ -1490,7 +1489,7 @@ class ClusterTemplate(pulumi.CustomResource):
         * `name` - See Argument Reference above.
         * `project_id` - See Argument Reference above.
         * `created_at` - The time at which cluster template was created.
-        * `updated_at` - The time at which cluster template was created.
+        * `updated_at` - The time at which cluster template was last updated.
         * `apiserver_port` - See Argument Reference above.
         * `coe` - See Argument Reference above.
         * `cluster_distro` - See Argument Reference above.
@@ -1509,7 +1508,6 @@ class ClusterTemplate(pulumi.CustomResource):
         * `insecure_registry` - See Argument Reference above.
         * `keypair_id` - See Argument Reference above.
         * `labels` - See Argument Reference above.
-        * `links` - A list containing associated cluster template links.
         * `master_lb_enabled` - See Argument Reference above.
         * `network_driver` - See Argument Reference above.
         * `no_proxy` - See Argument Reference above.

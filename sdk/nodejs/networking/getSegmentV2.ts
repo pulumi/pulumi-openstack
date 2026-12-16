@@ -66,7 +66,7 @@ export interface GetSegmentV2Args {
      */
     region?: string;
     /**
-     * See Argument Reference above.
+     * The revision number of the network segment.
      */
     revisionNumber?: number;
     /**
@@ -191,7 +191,7 @@ export interface GetSegmentV2OutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * See Argument Reference above.
+     * The revision number of the network segment.
      */
     revisionNumber?: pulumi.Input<number | undefined>;
     /**

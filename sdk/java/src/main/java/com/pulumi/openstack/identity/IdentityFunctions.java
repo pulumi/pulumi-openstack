@@ -15,6 +15,8 @@ import com.pulumi.openstack.identity.inputs.GetEndpointArgs;
 import com.pulumi.openstack.identity.inputs.GetEndpointPlainArgs;
 import com.pulumi.openstack.identity.inputs.GetGroupArgs;
 import com.pulumi.openstack.identity.inputs.GetGroupPlainArgs;
+import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+import com.pulumi.openstack.identity.inputs.GetMappingV3PlainArgs;
 import com.pulumi.openstack.identity.inputs.GetProjectArgs;
 import com.pulumi.openstack.identity.inputs.GetProjectIdsV3Args;
 import com.pulumi.openstack.identity.inputs.GetProjectIdsV3PlainArgs;
@@ -28,6 +30,7 @@ import com.pulumi.openstack.identity.inputs.GetUserPlainArgs;
 import com.pulumi.openstack.identity.outputs.GetAuthScopeResult;
 import com.pulumi.openstack.identity.outputs.GetEndpointResult;
 import com.pulumi.openstack.identity.outputs.GetGroupResult;
+import com.pulumi.openstack.identity.outputs.GetMappingV3Result;
 import com.pulumi.openstack.identity.outputs.GetProjectIdsV3Result;
 import com.pulumi.openstack.identity.outputs.GetProjectResult;
 import com.pulumi.openstack.identity.outputs.GetRoleResult;
@@ -984,6 +987,226 @@ public final class IdentityFunctions {
      */
     public static CompletableFuture<GetGroupResult> getGroupPlain(GetGroupPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("openstack:identity/getGroup:getGroup", TypeShape.of(GetGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a V3 federation mapping from OpenStack
+     * Keystone.
+     * 
+     * &gt; **Note:** You _must_ have admin privileges in your OpenStack cloud and the
+     * OS-FEDERATION extension must be enabled to use this data source.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.identity.IdentityFunctions;
+     * import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var oidc = IdentityFunctions.getMappingV3(GetMappingV3Args.builder()
+     *             .mappingId("oidc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMappingV3Result> getMappingV3(GetMappingV3Args args) {
+        return getMappingV3(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve a V3 federation mapping from OpenStack
+     * Keystone.
+     * 
+     * &gt; **Note:** You _must_ have admin privileges in your OpenStack cloud and the
+     * OS-FEDERATION extension must be enabled to use this data source.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.identity.IdentityFunctions;
+     * import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var oidc = IdentityFunctions.getMappingV3(GetMappingV3Args.builder()
+     *             .mappingId("oidc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMappingV3Result> getMappingV3Plain(GetMappingV3PlainArgs args) {
+        return getMappingV3Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve a V3 federation mapping from OpenStack
+     * Keystone.
+     * 
+     * &gt; **Note:** You _must_ have admin privileges in your OpenStack cloud and the
+     * OS-FEDERATION extension must be enabled to use this data source.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.identity.IdentityFunctions;
+     * import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var oidc = IdentityFunctions.getMappingV3(GetMappingV3Args.builder()
+     *             .mappingId("oidc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMappingV3Result> getMappingV3(GetMappingV3Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("openstack:identity/getMappingV3:getMappingV3", TypeShape.of(GetMappingV3Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a V3 federation mapping from OpenStack
+     * Keystone.
+     * 
+     * &gt; **Note:** You _must_ have admin privileges in your OpenStack cloud and the
+     * OS-FEDERATION extension must be enabled to use this data source.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.identity.IdentityFunctions;
+     * import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var oidc = IdentityFunctions.getMappingV3(GetMappingV3Args.builder()
+     *             .mappingId("oidc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMappingV3Result> getMappingV3(GetMappingV3Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("openstack:identity/getMappingV3:getMappingV3", TypeShape.of(GetMappingV3Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a V3 federation mapping from OpenStack
+     * Keystone.
+     * 
+     * &gt; **Note:** You _must_ have admin privileges in your OpenStack cloud and the
+     * OS-FEDERATION extension must be enabled to use this data source.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.openstack.identity.IdentityFunctions;
+     * import com.pulumi.openstack.identity.inputs.GetMappingV3Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var oidc = IdentityFunctions.getMappingV3(GetMappingV3Args.builder()
+     *             .mappingId("oidc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMappingV3Result> getMappingV3Plain(GetMappingV3PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("openstack:identity/getMappingV3:getMappingV3", TypeShape.of(GetMappingV3Result.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to get the ID of an OpenStack project.

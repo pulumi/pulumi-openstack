@@ -16,9 +16,19 @@ public final class IkePolicyLifetimeArgs extends com.pulumi.resources.ResourceAr
 
     public static final IkePolicyLifetimeArgs Empty = new IkePolicyLifetimeArgs();
 
+    /**
+     * The units for the lifetime of the security association. Can be either seconds or kilobytes.
+     * Default is seconds.
+     * 
+     */
     @Import(name="units")
     private @Nullable Output<String> units;
 
+    /**
+     * @return The units for the lifetime of the security association. Can be either seconds or kilobytes.
+     * Default is seconds.
+     * 
+     */
     public Optional<Output<String>> units() {
         return Optional.ofNullable(this.units);
     }
@@ -65,11 +75,25 @@ public final class IkePolicyLifetimeArgs extends com.pulumi.resources.ResourceAr
             $ = new IkePolicyLifetimeArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param units The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder units(@Nullable Output<String> units) {
             $.units = units;
             return this;
         }
 
+        /**
+         * @param units The units for the lifetime of the security association. Can be either seconds or kilobytes.
+         * Default is seconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder units(String units) {
             return units(Output.of(units));
         }

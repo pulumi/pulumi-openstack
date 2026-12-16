@@ -83,7 +83,7 @@ type LookupZoneShareV2Result struct {
 	ProjectId *string `pulumi:"projectId"`
 	// See Argument Reference above.
 	Region string `pulumi:"region"`
-	// The ID of the zone share.
+	// See Argument Reference above.
 	ShareId string `pulumi:"shareId"`
 	// See Argument Reference above.
 	TargetProjectId *string `pulumi:"targetProjectId"`
@@ -158,7 +158,7 @@ func (o LookupZoneShareV2ResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupZoneShareV2Result) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of the zone share.
+// See Argument Reference above.
 func (o LookupZoneShareV2ResultOutput) ShareId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupZoneShareV2Result) string { return v.ShareId }).(pulumi.StringOutput)
 }
