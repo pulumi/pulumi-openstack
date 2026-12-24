@@ -314,9 +314,9 @@ def get_instance_v2(id: Optional[_builtins.str] = None,
         updated=pulumi.get(__ret__, 'updated'),
         user_data=pulumi.get(__ret__, 'user_data'))
 def get_instance_v2_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                           networks: pulumi.Input[Optional[Optional[Sequence[Union['GetInstanceV2NetworkArgs', 'GetInstanceV2NetworkArgsDict', 'outputs.GetInstanceV2NetworkResult']]]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           user_data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           networks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstanceV2NetworkArgs', 'GetInstanceV2NetworkArgsDict', 'outputs.GetInstanceV2NetworkResult']]]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
+                           user_data: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceV2Result]:
     """
     Use this data source to get the details of a running server

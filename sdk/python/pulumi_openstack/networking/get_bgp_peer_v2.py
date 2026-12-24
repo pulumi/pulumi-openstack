@@ -166,9 +166,9 @@ def get_bgp_peer_v2(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         remote_as=pulumi.get(__ret__, 'remote_as'),
         tenant_id=pulumi.get(__ret__, 'tenant_id'))
-def get_bgp_peer_v2_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           peer_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_bgp_peer_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                           peer_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBgpPeerV2Result]:
     """
     Use this data source to get the ID of an available OpenStack BGP peer.

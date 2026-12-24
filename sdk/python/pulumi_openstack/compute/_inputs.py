@@ -867,27 +867,27 @@ class VolumeAttachVendorOptionsArgs:
 
 
 class GetInstanceV2NetworkArgsDict(TypedDict):
-    fixed_ip_v4: _builtins.str
+    fixed_ip_v4: pulumi.Input[_builtins.str]
     """
     The IPv4 address assigned to this network port.
     """
-    fixed_ip_v6: _builtins.str
+    fixed_ip_v6: pulumi.Input[_builtins.str]
     """
     The IPv6 address assigned to this network port.
     """
-    mac: _builtins.str
+    mac: pulumi.Input[_builtins.str]
     """
     The MAC address assigned to this network interface.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the network
     """
-    port: _builtins.str
+    port: pulumi.Input[_builtins.str]
     """
     The port UUID for this network
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     The UUID of the network
     """
@@ -895,19 +895,19 @@ class GetInstanceV2NetworkArgsDict(TypedDict):
 @pulumi.input_type
 class GetInstanceV2NetworkArgs:
     def __init__(__self__, *,
-                 fixed_ip_v4: _builtins.str,
-                 fixed_ip_v6: _builtins.str,
-                 mac: _builtins.str,
-                 name: _builtins.str,
-                 port: _builtins.str,
-                 uuid: _builtins.str):
+                 fixed_ip_v4: pulumi.Input[_builtins.str],
+                 fixed_ip_v6: pulumi.Input[_builtins.str],
+                 mac: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 port: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str fixed_ip_v4: The IPv4 address assigned to this network port.
-        :param _builtins.str fixed_ip_v6: The IPv6 address assigned to this network port.
-        :param _builtins.str mac: The MAC address assigned to this network interface.
-        :param _builtins.str name: The name of the network
-        :param _builtins.str port: The port UUID for this network
-        :param _builtins.str uuid: The UUID of the network
+        :param pulumi.Input[_builtins.str] fixed_ip_v4: The IPv4 address assigned to this network port.
+        :param pulumi.Input[_builtins.str] fixed_ip_v6: The IPv6 address assigned to this network port.
+        :param pulumi.Input[_builtins.str] mac: The MAC address assigned to this network interface.
+        :param pulumi.Input[_builtins.str] name: The name of the network
+        :param pulumi.Input[_builtins.str] port: The port UUID for this network
+        :param pulumi.Input[_builtins.str] uuid: The UUID of the network
         """
         pulumi.set(__self__, "fixed_ip_v4", fixed_ip_v4)
         pulumi.set(__self__, "fixed_ip_v6", fixed_ip_v6)
@@ -918,74 +918,74 @@ class GetInstanceV2NetworkArgs:
 
     @_builtins.property
     @pulumi.getter(name="fixedIpV4")
-    def fixed_ip_v4(self) -> _builtins.str:
+    def fixed_ip_v4(self) -> pulumi.Input[_builtins.str]:
         """
         The IPv4 address assigned to this network port.
         """
         return pulumi.get(self, "fixed_ip_v4")
 
     @fixed_ip_v4.setter
-    def fixed_ip_v4(self, value: _builtins.str):
+    def fixed_ip_v4(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "fixed_ip_v4", value)
 
     @_builtins.property
     @pulumi.getter(name="fixedIpV6")
-    def fixed_ip_v6(self) -> _builtins.str:
+    def fixed_ip_v6(self) -> pulumi.Input[_builtins.str]:
         """
         The IPv6 address assigned to this network port.
         """
         return pulumi.get(self, "fixed_ip_v6")
 
     @fixed_ip_v6.setter
-    def fixed_ip_v6(self, value: _builtins.str):
+    def fixed_ip_v6(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "fixed_ip_v6", value)
 
     @_builtins.property
     @pulumi.getter
-    def mac(self) -> _builtins.str:
+    def mac(self) -> pulumi.Input[_builtins.str]:
         """
         The MAC address assigned to this network interface.
         """
         return pulumi.get(self, "mac")
 
     @mac.setter
-    def mac(self, value: _builtins.str):
+    def mac(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "mac", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the network
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> _builtins.str:
+    def port(self) -> pulumi.Input[_builtins.str]:
         """
         The port UUID for this network
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: _builtins.str):
+    def port(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of the network
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
 
