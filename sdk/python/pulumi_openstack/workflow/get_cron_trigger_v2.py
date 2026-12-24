@@ -188,10 +188,10 @@ def get_cron_trigger_v2(name: Optional[_builtins.str] = None,
         workflow_id=pulumi.get(__ret__, 'workflow_id'),
         workflow_input=pulumi.get(__ret__, 'workflow_input'),
         workflow_params=pulumi.get(__ret__, 'workflow_params'))
-def get_cron_trigger_v2_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               workflow_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cron_trigger_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                               project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
+                               workflow_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCronTriggerV2Result]:
     """
     Use this data source to retrieve information about an existing Mistral Cron Trigger.

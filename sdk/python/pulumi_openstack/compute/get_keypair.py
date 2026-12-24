@@ -148,8 +148,8 @@ def get_keypair(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         user_id=pulumi.get(__ret__, 'user_id'))
 def get_keypair_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       user_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeypairResult]:
     """
     Use this data source to get the ID and public key of an OpenStack keypair.

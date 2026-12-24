@@ -184,11 +184,11 @@ def get_volume_type_v3(description: Optional[_builtins.str] = None,
         public_access=pulumi.get(__ret__, 'public_access'),
         qos_specs_id=pulumi.get(__ret__, 'qos_specs_id'),
         region=pulumi.get(__ret__, 'region'))
-def get_volume_type_v3_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              extra_specs: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                              is_public: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_volume_type_v3_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                              extra_specs: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                              is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              region: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeTypeV3Result]:
     """
     Use this data source to get information about an existing volume type.

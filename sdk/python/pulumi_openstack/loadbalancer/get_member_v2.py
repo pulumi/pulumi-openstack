@@ -298,13 +298,13 @@ def get_member_v2(address: Optional[_builtins.str] = None,
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         tags=pulumi.get(__ret__, 'tags'),
         weight=pulumi.get(__ret__, 'weight'))
-def get_member_v2_output(address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         member_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_member_v2_output(address: pulumi.Input[Optional[_builtins.str]] = None,
+                         member_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         name: pulumi.Input[Optional[_builtins.str]] = None,
                          pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         weight: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
+                         tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         weight: pulumi.Input[Optional[_builtins.int]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMemberV2Result]:
     """
     Use this data source to get the ID of an OpenStack Load Balancer member.

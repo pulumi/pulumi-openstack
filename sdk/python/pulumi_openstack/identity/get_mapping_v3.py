@@ -121,7 +121,7 @@ def get_mapping_v3(mapping_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         rules=pulumi.get(__ret__, 'rules'))
 def get_mapping_v3_output(mapping_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMappingV3Result]:
     """
     Use this data source to retrieve a V3 federation mapping from OpenStack
